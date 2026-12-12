@@ -15,14 +15,14 @@ class PushIdentityTests(unittest.TestCase):
 
     @patch.object(identity, 'git')
     def test_local_work_account_override_is_rejected(self, git):
-        git.return_value = 'y-w-r <work@example.invalid> 1 +0000\n'
+        git.return_value = 'example-work-user <work@example.invalid> 1 +0000\n'
         with self.assertRaisesRegex(ValueError, 'author identity'):
             identity.require_local_identity()
 
     @patch.object(identity, 'commit_metadata')
     def test_wrong_outgoing_author_is_rejected(self, metadata):
         metadata.return_value = (
-            'y-w-r <work@example.invalid>', CANONICAL, [CANONICAL]
+            'example-work-user <work@example.invalid>', CANONICAL, [CANONICAL]
         )
         with self.assertRaisesRegex(ValueError, 'author must be'):
             identity.require_commit_identity('a' * 40)
@@ -30,7 +30,7 @@ class PushIdentityTests(unittest.TestCase):
     @patch.object(identity, 'commit_metadata')
     def test_wrong_dco_signoff_is_rejected(self, metadata):
         metadata.return_value = (
-            CANONICAL, CANONICAL, ['y-w-r <work@example.invalid>']
+            CANONICAL, CANONICAL, ['example-work-user <work@example.invalid>']
         )
         with self.assertRaisesRegex(ValueError, 'noncanonical DCO'):
             identity.require_commit_identity('a' * 40)
