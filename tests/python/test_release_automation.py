@@ -135,7 +135,7 @@ class ReleaseAutomationTests(unittest.TestCase):
         def fake_gh(*args, **kwargs):
             calls.append(args)
             if args == ('api', 'user'):
-                return json.dumps({'login': 'y-w-r'})
+                return json.dumps({'login': 'example-work-user'})
             raise AssertionError(f'unexpected GitHub call: {args}')
 
         with patch.dict(os.environ, {'RELEASE_TAG': 'v0.3.0', 'RELEASE_COMMIT': 'a' * 40,
@@ -147,7 +147,7 @@ class ReleaseAutomationTests(unittest.TestCase):
         self.assertEqual(calls, [('api', 'user')])
 
     def test_publish_rejects_wrong_commit_identity_before_mutation(self):
-        candidate = self._candidate(author_name='y-w-r', author_login='y-w-r')
+        candidate = self._candidate(author_name='example-work-user', author_login='example-work-user')
         calls = []
 
         def fake_gh(*args, **kwargs):
@@ -167,7 +167,7 @@ class ReleaseAutomationTests(unittest.TestCase):
         self.assertFalse(any(call and call[0] == 'release' for call in calls))
 
     def test_workflow_identity_uses_run_api_and_rejects_wrong_actor(self):
-        run = {'actor': {'login': 'y-w-r'}, 'triggering_actor': {'login': 'wayri'},
+        run = {'actor': {'login': 'example-work-user'}, 'triggering_actor': {'login': 'wayri'},
                'repository': {'full_name': release.CANONICAL_REPOSITORY}, 'head_sha': 'a' * 40}
         with patch.dict(os.environ, {'GITHUB_ACTIONS': 'true', 'GITHUB_RUN_ID': '123'}, clear=True), \
                 patch.object(release, 'gh', return_value=json.dumps(run)) as github:
@@ -212,7 +212,7 @@ class ReleaseAutomationTests(unittest.TestCase):
                                committer_email='noreply@github.com', committer_login='web-flow')
         base['commit']['verification'] = {'verified': True, 'reason': 'valid'}
         mutations = [
-            ('author', 'login', 'y-w-r'), ('author', 'login', None),
+            ('author', 'login', 'example-work-user'), ('author', 'login', None),
             ('commit.author', 'email', 'wrong@example.com'),
             ('committer', 'login', 'wayri'), ('commit.committer', 'name', 'Other'),
             ('commit.committer', 'email', 'wrong@example.com'),
