@@ -1,0 +1,21 @@
+{
+  "name": "spike",
+  "displayName": "SPIKE Multiphysics & PCB Integrity",
+  "version": "0.5.4",
+  "description": "Public Apache-2.0 Antigravity plugin for wayri/SPIKE: headless PCB PI/SI/Thermal analysis, Multi-Board Auto-Link, native v3 .spike packages, opt-in Gmsh 5.0.0 / Elmer FEM / EMerge 3.0.10 / Optycal 0.2.0 engines, and an offline interactive inspector.",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "wayri",
+    "url": "https://github.com/wayri"
+  },
+  "homepage": "https://github.com/wayri/SPIKE",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/wayri/SPIKE"
+  },
+  "suggestedPrompts": [
+    "Inspect a native v3 .spike package and summarize its boards, Auto-Link connections, and embedded results",
+    "Probe installed opt-in external engines (Gmsh 5.0.0, Elmer FEM, EMerge 3.0.10, Optycal 0.2.0) and list available SPIKE capabilities",
+    "Open the SPIKE Inspector to review .spike v3 packages, Multi-Board Auto-Link graphs, S11/pattern summaries, and PI/Thermal metrics"
+  ]
+}

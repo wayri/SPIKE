@@ -1,5 +1,5 @@
 <!-- SPDX-License-Identifier: MIT -->
-<!-- Copyright (c) 2026 SigHarmonic -->
+<!-- Copyright (c) 2026 Yawar B (wayri) and SPIKE contributors -->
 
 # SPIKE capability tutorial atlas
 

@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-# Copyright (c) 2026 SigHarmonic
+# Copyright (c) 2026 Yawar B (wayri) and SPIKE contributors
 """Analytical and admission tests for integrated local track mesh controls."""
 import copy
 import math
@@ -149,6 +149,12 @@ class LocalMeshControlsTests(unittest.TestCase):
         for endpoint in ((0, 0), (float("inf"), 0)):
             with self.assertRaises(ValueError):
                 c.fractions("t1", (0, 0), endpoint, 1, 100)
+
+    def test_auto_required_splits_coalesce_without_weakening_manual_checks(self):
+        c = control(request())
+        # Two auto-junctions separated by 0.0005 mm (<= 2 * 0.001 mm tolerance) and one near start.
+        f = c.fractions("t1", (0, 0), (10, 0), 20, 100, required_splits=(0.00005, 0.5, 0.50005, 0.99995), coalesce_required_splits=True)
+        self.assertEqual(f, [0.5, 1.0])
 
 
 if __name__ == "__main__":

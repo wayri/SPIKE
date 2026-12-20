@@ -23,8 +23,10 @@ root; a compatible native runtime is required for native cases.
 | Thermal | [Thermal requests](thermal/README.md) and [retained assembly fields](assembly_field/README.md) | Temperature with units, boundary heat flows, energy residuals and thermal contacts. |
 | Hybrid multi-solve | [Co-simulation](cosimulation/README.md), [electrothermal example](assembly_field/run_electrothermal.py) | Coupling order, exchanged quantities, time-grid/relaxation assumptions, iteration convergence and balance. |
 | CFD | [Internal airflow](assembly_field/run_internal_airflow.py) and [thermal/flow requests](thermal/README.md) | Velocity/pressure, residuals, mass balance, admitted laminar geometry and boundary conditions. |
-| CHT | [Laminar channel request](thermal/laminar_channel_cht_request.json) and [SU2 CHT guide](../docs/SU2_CHT.md) | Solid/fluid temperatures, transferred heat and energy closure; reduced/native channel and external adapters are distinct. |
-| Multiboard | [Curated board assemblies](multiboard/README.md) and [interboard harness](high_speed_si/harness/README.md) | Instance IDs, connector mapping, supply/return topology, reduced PI/SI/Thermal results and interconnect parameters. |
+| CHT | [Laminar channel request](thermal/laminar_channel_cht_request.json) | Solid/fluid temperatures, transferred heat and energy closure; reduced/native channel and external adapters are distinct. |
+| Multiboard | [Mezzanine power/SI](multiboard/mezzanine_power_si/example_a_mezzanine.py), [harness power/SI](multiboard/harness_power_si/example_b_harness.py), [curated assemblies](multiboard/README.md) | Auto-Link discovery, connector/pin mapping, supply/return topology, DC IR drop, GND bounce, and coupled SI/thermal networks. |
+| Public benchmarks | [Balanis patch, mast interference & USB-PD buck](public_benchmarks/README.md) | Literature-grounded clean-room Apache-2.0 benchmarks for EMerge 3.0.10, Optycal 0.2.0, Gmsh 5.0.0, and Elmer FEM. |
+| Native `.spike` v3 packages | [Six desktop-openable archives](packages/) | `mezzanine_power_si`, `harness_power_si`, `balanis_245ghz_inset_patch`, `patch_on_mast_structural_interference`, `usb_pd_buck_thermal_pi`, `esp32_airflow_thermal`. |
 
 ## Board and circuit walkthroughs
 

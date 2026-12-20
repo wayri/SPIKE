@@ -1,5 +1,85 @@
 # SPIKE Release Notes
 
+## SPIKE desktop 0.5.4 — native `.spike` v3 pack, Elmer fix, polished docs & cleanup
+
+**Channel:** engineering preview (unsigned source preparation; not production
+or physics-signoff qualified). Knowledgeable human numerical and firmware review
+remains pending.
+
+### Highlights
+- **Native `.spike` (`spike-project-package/v3`) standardization:** added
+  `python/spike_core/spike_package_io.py` and `tests/python/test_spike_package_io.py`
+  for round-trip-verified portable project archives and result bundles, ready for
+  CLI `--out-spike` and MCP `out_spike_path` integration.
+- **Six directly desktop-openable `.spike` v3 examples (`examples/packages/`):**
+  - `mezzanine_power_si.spike` (`57 KB` / `12` members) — 2-board `8.5 mm`
+    10-pin mezzanine Auto-Link, DC IR drop & GND bounce, SPI AC SI
+  - `harness_power_si.spike` (`36 KB` / `12` members) — 2-board `22 AWG`
+    `250 mm` 6-pin harness DC IR drop & differential CAN SI
+  - `balanis_245ghz_inset_patch.spike` (`140 KB` / `12` members) — `2.45 GHz`
+    inset-fed microstrip patch (`EMerge 3.0.10` + KiCad)
+  - `patch_on_mast_structural_interference.spike` (`229 KB` / `13` members) —
+    `2.45 GHz` patch + PEC mast/reflector STEP (`EMerge 3.0.10` + `Optycal 0.2.0`)
+  - `usb_pd_buck_thermal_pi.spike` (`11 KB` / `11` members) — `20 V -> 5 V / 5 A`
+    USB-PD buck PCB (`DC PI` + `SI` + thermal + `Gmsh 5` / `Elmer`)
+  - `esp32_airflow_thermal.spike` (`1.58 MB` / `11` members) — public ESP32
+    thermal and airflow reference
+- **Multi-board Auto-Link:** deterministic connector/pin discovery, relation
+  builder, CLI (`multiboard-autolink`, `multiboard-link`, `multiboard-pi-si`),
+  MCP (`spike_multiboard_autolink`, `spike_multiboard_link`,
+  `spike_multiboard_pi_si`), and one-click **Auto-Link Boards** / batch Apply UI.
+- **Elmer FEM volumetric heat-source fix:** updated
+  `python/spike_core/elmer/thermal_case.py` to emit material `Density` and
+  convert volumetric heat generation `q (W/m^3)` to specific power `q / rho
+  (W/kg)` so Elmer's `HeatSolve` matches `rho * Heat Source == q_val` (both
+  `thermal` and `thermoelastic` modes verified with updated unit/live tests).
+- **General repository cleanup & privacy gate closure:**
+  - Replaced `README.md` with the streamlined `0.5.4` documentation (updated
+    badges, `## Highlights`, `.spike` v3 package table, CLI/MCP quickstarts,
+    external runtime license table, and Acknowledgements).
+  - Updated `docs/PLATFORM_PACKAGES.md` (`0.4.0-alpha.1` / `Gamma` / `0.3.5` ->
+    `0.5.4`) and `examples/README.md`.
+  - Normalized `3` pre-existing `SigHarmonic` copyright headers to
+    `Yawar B (wayri) and SPIKE contributors`.
+  - Retired `scripts/multiboard_em_acceptance.py` and decoupled the `3`
+    remaining `openems_suite` script imports (`run_interboard_field_capture.py`,
+    `run_arduino_routed_em.py`, `validate_retained_em_field_scaling.py`).
+  - Pruned `27` unlinked dated validation docs (`149.8 KB`) and removed the `13`
+    pre-existing native-optics/particle paths (`93.8 KB`) plus their
+    `docs/SUBSYSTEM_INDEX.md` entry so `check_private_research.py --repo D:\SPIKE`
+    exits `0`.
+- **Public Antigravity Plugin, refined CLI & MCP (`110` tools):**
+  - Added `antigravity-plugin/spike/` (Apache-2.0, `plugin.json` `0.5.4`,
+    `mcp_config.json` portable `${PLUGIN_ROOT}`, `rules/AGENTS.md`, `6` skills,
+    `server/spike_public_mcp.py`, and prebuilt offline `458 kB` MCP App inspector
+    at `app/dist/index.html` with zero `node_modules`).
+  - Added `python/spike_core/{cli_refined,mcp_refined_tools,quick_suite_bridge}.py`
+    and `docs/WAYRICAD_QUICK_SUITE_CAPABILITY_MATRIX.md`, wired into
+    `python/spike_core/cli.py` (`package`, `engine`, `antenna`, `thermal-elmer`,
+    `batch`, `quick-pi`, `quick-therm`, `quick-emerge`, `quick-si`,
+    `quick-trace-z0`, `quick-multiboard`) and `python/spike_core/mcp_server.py`
+    (`21` refined tools -> `110` total, `4` guided prompts, and
+    `spike://engines`, `spike://examples`, `spike://package/<path>` resources).
+  - Added `6` PyInstaller `--hidden-import` entries in
+    `scripts/build_packaged_worker.py` for `spike_package_io`, `cli_refined`,
+    `mcp_refined_tools`, `quick_suite_bridge`, `multiboard_autolink`, and
+    `multiboard_autolink_cli`.
+  - Aligned external-engine license strings across the plugin, CLI catalog, and
+    matrix with `THIRD_PARTY_NOTICES.md` (`Gmsh` SDK GPL-2.0 / PyPI AGPL-3.0,
+    `Elmer` GPL-2.0/LGPL-2.1, `EMerge` GPL-2.0, `Optycal` MIT beta).
+- **Filled-GND-plane DC IR fix:** added `python/spike_core/filled_cell_regions.py`
+  and `python/spike_core/track_junctions.py` plus spatial-indexed active-edge
+  sweep clipping (`boundary_spatial_index.py`, `source_filled_boundary.py`,
+  `filled_copper_path.py`, `local_mesh_controls.py`, `hybrid_mesh.py`) so holed
+  filled copper planes aggregate connected trapezoid slabs per cell with exact
+  area conservation and `O(B)` 1D boundary-interval conductance links (verified
+  on real ZSWatch Dock/Watch & ESP32-ETH-IND boards to `~1e-17` residual; dense
+  10–12L `67k`-pt planes remain an active optimization target).
+- **External engine compatibility & licensing:** SPIKE host code, adapters, UI
+  panels, and workflows are `Apache-2.0`. Optional external engines remain
+  user-installed subprocesses (`Gmsh 5.0.0`, `Elmer FEM`, `EMerge 3.0.10`,
+  `Optycal 0.2.0`) and are not redistributed inside installers.
+
 ## SPIKE desktop 0.5.3 — cross-platform Gmsh probe fix
 
 **Channel:** engineering preview (unsigned source preparation; not production

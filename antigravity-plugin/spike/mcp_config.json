@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "runtime": {
+      "command": "python",
+      "args": [
+        "-B",
+        "${PLUGIN_ROOT}/server/spike_public_mcp.py"
+      ],
+      "env": {
+        "PYTHONDONTWRITEBYTECODE": "1"
+      }
+    }
+  }
+}

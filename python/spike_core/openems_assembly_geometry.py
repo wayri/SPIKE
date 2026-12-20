@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-# Copyright (c) 2026 SigHarmonic
+# Copyright (c) 2026 Yawar B (wayri) and SPIKE contributors
 """Exact orthogonal-box assembly lowering; no inferred PCB or port geometry.
 
 The vacuum between separate board dielectric volumes is not replaced by a

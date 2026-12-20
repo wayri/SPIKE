@@ -13,6 +13,7 @@ from .contracts import AnalysisSpec, SpiDeR, ValidationIssue
 from .dc_result_utils import stratified_sample_records
 from .layers import copper_stack_profile
 from .local_mesh_controls import LocalTrackControls
+from .track_junctions import track_endpoint_splits
 from .planar_polygon_topology import first_non_simple_edge_pair
 from .filled_copper_path import FilledCopperPath, FilledPathBudgetError, FilledPathError, prepare_filled_path
 from .source_filled_boundary import SourceFilledBoundary
@@ -308,10 +309,21 @@ class _PolygonContainmentCache:
         cached = self.segment_results.get(key)
         if cached is not None:
             return cached
+        if hasattr(self.polygon, "query_edges"):
+            dx, dy = end[0] - start[0], end[1] - start[1]
+            pad = self.tolerance * max(hypot(dx, dy), 1.0) * 2.0 + 1e-6
+            edges: Iterable[Tuple[Point2D, Point2D]] = self.polygon.query_edges((
+                min(start[0], end[0]) - pad,
+                min(start[1], end[1]) - pad,
+                max(start[0], end[0]) + pad,
+                max(start[1], end[1]) + pad,
+            ))
+        else:
+            edges = self.edges
         result = _segment_inside_polygon_with_predicate(
             start,
             end,
-            self.edges,
+            edges,
             self.tolerance,
             self.point_inside,
         )
@@ -1536,6 +1548,7 @@ class _Builder:
 
     def tracks(self) -> None:
         endpoint_caps: Dict[Tuple[int, int, str, str], Dict[str, Any]] = {}
+        junctions = track_endpoint_splits(self.design.tracks, self.requested)
         for index, track in enumerate(self.design.tracks):
             net = _net(track)
             if not net or (self.requested and net not in self.requested):
@@ -1578,7 +1591,9 @@ class _Builder:
                         local_target,
                     )
             fractions = self.local_controls.fractions(source_id, start, end, local_target,
-                min(1_000_000, max(1, self.max_branches - len(self.mesh.branches))))
+                min(1_000_000, max(1, self.max_branches - len(self.mesh.branches))),
+                required_splits=junctions.get(index, ()),
+                coalesce_required_splits=True)
             if fractions is not None and len(fractions) > self.max_branches - len(self.mesh.branches):
                 raise ValueError("Local mesh controls exceed remaining branch capacity")
             count = max(1, int(ceil(length / local_target))) if fractions is None else len(fractions)
@@ -1792,7 +1807,12 @@ class _Builder:
             )
             grid: Dict[Tuple[int, int], List[int]] = {}
             fragment_polygons: Dict[Tuple[int, int], List[List[Point2D]]] = {}
+            cell_region_map: Dict[Tuple[int, int], List[Tuple[Any, Tuple[float, float, float, float]]]] = {}
+            use_cell_regions = isinstance(polygon, FilledCopperPath) and not self.owned_shared_faces
+            if use_cell_regions:
+                from .filled_cell_regions import build_cell_regions, interval_overlap_stats
             retained_fragments = 0
+            raw_fragment_count = 0
             filled_path_input_area = 0.0
             filled_path_retained_area = 0.0
             z = self.layer_z.get(layer, 0.0)
@@ -1815,7 +1835,45 @@ class _Builder:
                         ))
                         self.mesh.branches.clear()
                         return
+                    if use_cell_regions:
+                        raw_fragment_count += len(fragments)
+                        filled_path_input_area += sum(_polygon_area(fragment) for fragment in fragments)
+                        regions = build_cell_regions(fragments, x0, y0, x1, y1)
+                        retained_fragments += len(regions)
+                        if retained_fragments > min(self.max_zone_cells, self.max_branches):
+                            self.mesh.issues.append(ValidationIssue(
+                                "FILLED_COPPER_PATH_BUDGET", "error",
+                                f"{source_id} exceeds the admitted retained-fragment budget.",
+                                path=f"design.zones[{source_id}]", status="failed",
+                            ))
+                            self.mesh.branches.clear()
+                            return
+                        key = (column, row)
+                        for region_index, region in enumerate(regions):
+                            if region.area_mm2 <= max(1e-12, cell * cell * 1e-10):
+                                continue
+                            owning_node = self.zone_node(region.center, layer, net)
+                            grid.setdefault(key, []).append(owning_node)
+                            fragment_polygons.setdefault(key, []).append(region.representative_polygon)
+                            cell_region_map.setdefault(key, []).append((region, (x0, y0, x1, y1)))
+                            meta: Dict[str, Any] = {"node_id": owning_node}
+                            if len(region.fragments) > 1:
+                                meta["area_mm2"] = region.area_mm2
+                                meta["fragment_count"] = len(region.fragments)
+                                meta["aggregated_region"] = True
+                            self.add_cell(
+                                f"{source_id}:cell:{column}:{row}:fragment:{region_index}",
+                                "zone",
+                                source_id,
+                                layer,
+                                net,
+                                [(x, y, z) for x, y in region.representative_polygon],
+                                metadata=meta,
+                            )
+                            filled_path_retained_area += region.area_mm2
+                        continue
                     if isinstance(polygon, FilledCopperPath):
+                        raw_fragment_count += len(fragments)
                         retained_fragments += len(fragments)
                         filled_path_input_area += sum(_polygon_area(fragment) for fragment in fragments)
                         if retained_fragments > min(self.max_zone_cells, self.max_branches):
@@ -1867,6 +1925,7 @@ class _Builder:
                     "retained_area_error_mm2": retained_error,
                     "area_tolerance_mm2": tolerance_area,
                     "retained_fragments": retained_fragments,
+                    "raw_fragment_count": raw_fragment_count,
                     "physical_boundary_edges": len(polygon.edges),
                     "retraced_bridges_are_conductors": False,
                 })
@@ -1899,42 +1958,75 @@ class _Builder:
             thickness = self.thickness.get(layer, DEFAULT_COPPER_THICKNESS_MM)
             for (column, row), current_nodes in grid.items():
                 current_polygons = fragment_polygons[(column, row)]
-                for left_index, left_node in enumerate(current_nodes):
-                    for right_index in range(left_index + 1, len(current_nodes)):
-                        face_width = _shared_polygon_face_length(
-                            current_polygons[left_index],
-                            current_polygons[right_index],
-                            containment_cache.tolerance,
-                        )
-                        if face_width <= 1e-7:
-                            continue
-                        left_point = self.mesh.nodes[left_node]
-                        right_point = self.mesh.nodes[current_nodes[right_index]]
-                        if not containment_cache.segment_inside(
-                            (left_point.x_mm, left_point.y_mm),
-                            (right_point.x_mm, right_point.y_mm),
-                        ):
-                            if self.owned_shared_faces or isinstance(polygon, FilledCopperPath):
-                                from .hybrid_owned_copper import bent_zone_link
-                                bent_zone_link(self,f"{source_id}:fragment-link:{column}:{row}:{left_index}:{right_index}",
-                                    left_node,current_nodes[right_index],face_width,thickness,layer,net,source_id,
-                                    current_polygons[left_index],current_polygons[right_index],
-                                    face_tolerance=containment_cache.tolerance)
-                            continue
-                        self.add_branch(
-                            f"{source_id}:fragment-link:{column}:{row}:{left_index}:{right_index}",
-                            "zone",
-                            left_node,
-                            current_nodes[right_index],
-                            face_width,
-                            thickness,
-                            layer,
-                            net,
-                            source_id,
-                        )
+                if not use_cell_regions:
+                    for left_index, left_node in enumerate(current_nodes):
+                        for right_index in range(left_index + 1, len(current_nodes)):
+                            face_width = _shared_polygon_face_length(
+                                current_polygons[left_index],
+                                current_polygons[right_index],
+                                containment_cache.tolerance,
+                            )
+                            if face_width <= 1e-7:
+                                continue
+                            left_point = self.mesh.nodes[left_node]
+                            right_point = self.mesh.nodes[current_nodes[right_index]]
+                            if not containment_cache.segment_inside(
+                                (left_point.x_mm, left_point.y_mm),
+                                (right_point.x_mm, right_point.y_mm),
+                            ):
+                                if self.owned_shared_faces or isinstance(polygon, FilledCopperPath):
+                                    from .hybrid_owned_copper import bent_zone_link
+                                    bent_zone_link(self,f"{source_id}:fragment-link:{column}:{row}:{left_index}:{right_index}",
+                                        left_node,current_nodes[right_index],face_width,thickness,layer,net,source_id,
+                                        current_polygons[left_index],current_polygons[right_index],
+                                        face_tolerance=containment_cache.tolerance)
+                                continue
+                            self.add_branch(
+                                f"{source_id}:fragment-link:{column}:{row}:{left_index}:{right_index}",
+                                "zone",
+                                left_node,
+                                current_nodes[right_index],
+                                face_width,
+                                thickness,
+                                layer,
+                                net,
+                                source_id,
+                            )
                 for neighbor_key in ((column + 1, row), (column, row + 1)):
                     neighbor_nodes = grid.get(neighbor_key, [])
                     neighbor_polygons = fragment_polygons.get(neighbor_key, [])
+                    if use_cell_regions:
+                        cur_regs = cell_region_map[(column, row)]
+                        nbr_regs = cell_region_map.get(neighbor_key, [])
+                        is_right = neighbor_key[0] == column + 1
+                        for current_index, current in enumerate(current_nodes):
+                            a_reg, a_box = cur_regs[current_index]
+                            a_iv = a_reg.right_intervals if is_right else a_reg.top_intervals
+                            if not a_iv:
+                                continue
+                            for neighbor_index, neighbor in enumerate(neighbor_nodes):
+                                b_reg, _ = nbr_regs[neighbor_index]
+                                b_iv = b_reg.left_intervals if is_right else b_reg.bottom_intervals
+                                if not b_iv:
+                                    continue
+                                face_width, mid_coord = interval_overlap_stats(a_iv, b_iv)
+                                if face_width <= 1e-7:
+                                    continue
+                                current_point = self.mesh.nodes[current]
+                                neighbor_point = self.mesh.nodes[neighbor]
+                                link_id = f"{source_id}:link:{column}:{row}:{current_index}:{neighbor_key[0]}:{neighbor_key[1]}:{neighbor_index}"
+                                if not containment_cache.segment_inside(
+                                    (current_point.x_mm, current_point.y_mm),
+                                    (neighbor_point.x_mm, neighbor_point.y_mm),
+                                ):
+                                    face_pt = (a_box[2], mid_coord) if is_right else (mid_coord, a_box[3])
+                                    fnode = self.zone_node(face_pt, layer, net)
+                                    self.owned_face_nodes[fnode] = (current, neighbor)
+                                    self.add_branch(link_id + ":half-a", "zone", current, fnode, face_width, thickness, layer, net, source_id)
+                                    self.add_branch(link_id + ":half-b", "zone", fnode, neighbor, face_width, thickness, layer, net, source_id)
+                                    continue
+                                self.add_branch(link_id, "zone", current, neighbor, face_width, thickness, layer, net, source_id)
+                        continue
                     for current_index, current in enumerate(current_nodes):
                         for neighbor_index, neighbor in enumerate(neighbor_nodes):
                             face_width = _shared_polygon_face_length(

@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-# Copyright (c) 2026 SigHarmonic
+# Copyright (c) 2026 Yawar B (wayri) and SPIKE contributors
 """Build and optionally execute the full retained Arduino copper study.
 
 Uses prepared native derivative snapshots and the original planar meshes.
@@ -115,7 +115,25 @@ def build(prepared):
             'verified_terminal_contact_area_mm2':{'uno':contact_area(jobs['uno'],a,1.656,1.2),
                 'shield':contact_area(jobs['shield'],b,0.,1.2)},
             'provenance':'Explicit idealized square contact column between board copper surfaces; not manufacturer connector geometry.'})
-    from extensions.openems_suite.retained_volume_geometry import _inside_triangle
+    def _inside_triangle(point, triangle):
+        import numpy as _np
+        a, b, c = (_np.asarray(v, dtype=float) for v in triangle)
+        p = _np.asarray(point, dtype=float)
+        n = _np.cross(b - a, c - a)
+        norm = float(_np.linalg.norm(n))
+        if norm == 0.0:
+            return False
+        if abs(float(_np.dot(p - a, n)) / norm) > 1e-7:
+            return False
+        v0, v1, v2 = c - a, b - a, p - a
+        d00, d01, d11 = float(_np.dot(v0, v0)), float(_np.dot(v0, v1)), float(_np.dot(v1, v1))
+        d20, d21 = float(_np.dot(v2, v0)), float(_np.dot(v2, v1))
+        denom = d00 * d11 - d01 * d01
+        if abs(denom) < 1e-24:
+            return False
+        u = (d11 * d20 - d01 * d21) / denom
+        v = (d00 * d21 - d01 * d20) / denom
+        return u >= -1e-9 and v >= -1e-9 and (u + v) <= 1.0 + 1e-9
     # A line lumped port completely inside the inter-pin air gap. Native grid
     # checks decide representability; no transverse solid is fabricated.
     y=129.2336;z=5.0

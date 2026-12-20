@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-# Copyright (c) 2026 SigHarmonic
+# Copyright (c) 2026 Yawar B (wayri) and SPIKE contributors
 """Bounded assembly field methods; no solver process/executable overrides."""
 from .service_helpers import error_response, operation_id
 
