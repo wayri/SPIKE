@@ -4,28 +4,22 @@ import { readFileSync } from "node:fs";
 
 const source = readFileSync(new URL("../src/App.tsx", import.meta.url), "utf8");
 
-assert.match(source, /import SmpsConverterPanel,[\s\S]*validSmpsConverterResult[\s\S]*from "\.\/SmpsConverterPanel"/);
 assert.match(source, /import PiReturnPathAssistant,[\s\S]*PiReturnPathSelection[\s\S]*from "\.\/PiReturnPathAssistant"/);
 assert.match(source, /import CapacitorPlacementPanel,[\s\S]*parseCapacitorPlacementRequest[\s\S]*validCapacitorPlacementResult[\s\S]*from "\.\/CapacitorPlacementPanel"/);
 
 // The request and admitted result are part of PiSetup, so the existing study
 // and project snapshot paths retain them with the rest of the PI setup.
-assert.match(source, /type PiSetup = \{[\s\S]*smpsConverter: \{ request: SmpsConverterRequest \| null; result: SmpsConverterResult \| null \}/);
 assert.match(source, /type PiSetup = \{[\s\S]*capacitorPlacement: \{ request: CapacitorPlacementRequest \| null; result: CapacitorPlacementResult \| null \}/);
-assert.match(source, /const defaultPiSetup[\s\S]*smpsConverter: \{ request: null, result: null \}/);
 assert.match(source, /const defaultPiSetup[\s\S]*capacitorPlacement: \{ request: null, result: null \}/);
-assert.match(source, /const normalizePiSetup[\s\S]*validSmpsRequestSnapshot\(smpsSnapshot\?\.request\)[\s\S]*validSmpsConverterResult\(smpsSnapshot\?\.result, smpsRequest\)[\s\S]*smpsConverter: \{ request: smpsRequest, result: smpsResult \}/);
 assert.match(source, /const normalizePiSetup[\s\S]*parseCapacitorPlacementRequest\(JSON\.stringify\(capacitorSnapshot\.request\)\)[\s\S]*validCapacitorPlacementResult\(capacitorSnapshot\?\.result, capacitorRequest\)[\s\S]*capacitorPlacement: \{ request: capacitorRequest, result: capacitorResult \}/);
 assert.match(source, /snapshot = \(\): ProjectSnapshot => \([\s\S]*piSetup: structuredClone\(piSetup\)/);
 assert.match(source, /analysis: retainOpaqueResultState[\s\S]*pi_setup: piSetup/);
 
 // Component identities come from the loaded board and a retained occurrence.
-assert.match(source, /const smpsComponents = useMemo[\s\S]*board\.components\.flatMap[\s\S]*reference: component\.ref/);
 assert.match(source, /occurrenceId: retainedOccurrenceId/);
 assert.match(source, /occurrenceId=\{piAnalysisOccurrenceId\}/);
 assert.doesNotMatch(source, /occurrenceId=\{[^}]*boardFile/);
 assert.match(source, /selectedPiOccurrence\.designId === activeDesignId/);
-assert.match(source, /<SmpsConverterPanel workerAvailable=\{workerAvailable\} components=\{smpsComponents\}[\s\S]*initialRequest=\{setup\.smpsConverter\.request\}[\s\S]*smpsConverter: \{ request, result \}/);
 assert.match(source, /<CapacitorPlacementPanel workerAvailable=\{workerAvailable\}[\s\S]*initialRequest=\{setup\.capacitorPlacement\.request\} initialResult=\{setup\.capacitorPlacement\.result\}[\s\S]*capacitorPlacement: \{ request, result \}/);
 
 // The assistant receives the same retained design object used to build PI

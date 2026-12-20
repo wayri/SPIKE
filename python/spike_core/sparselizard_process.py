@@ -48,6 +48,8 @@ def _adapter_environment() -> Dict[str, str]:
     allowed = (
         "PATH", "SYSTEMROOT", "WINDIR", "COMSPEC", "TEMP", "TMP", "HOME",
         "USERPROFILE", "LOCALAPPDATA", "APPDATA", "PROGRAMDATA", "LANG", "LC_ALL",
+        "SPIKE_GMSH5_MANIFEST", "SPIKE_HOME", "SPIKE_STATE_HOME",
+        "SPIKE_SCRATCH_ROOT", "SPIKE_RUNTIME_ROOT",
     )
     return {key: os.environ[key] for key in allowed if os.environ.get(key)}
 

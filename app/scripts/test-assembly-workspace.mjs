@@ -9,6 +9,7 @@ import {importTestTypescript} from './import-test-typescript.mjs';
 const api=await importTestTypescript('assemblyBoardManagerModel');
 const presentation=await importTestTypescript('assemblyManagerPresentation');
 const layerInventory=await importTestTypescript('layerInventory');
+const autolinkUi=await importTestTypescript('multiboardAutolinkUi');
 const layerPalette=await importTestTypescript('layerPalette');
 const stackupVisual=await importTestTypescript('stackupVisual');
 const require=createRequire(import.meta.url);
@@ -20,7 +21,7 @@ function load(name,react=React) {
  const source=readFileSync(new URL(`../src/${name}.tsx`,import.meta.url),'utf8');
  const js=ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,jsx:ts.JsxEmit.ReactJSX}}).outputText;
  const module={exports:{}};
- new Function('require','module','exports',js)(name=>name==='react'?react:name==='./assemblyBoardManagerModel'?api:name==='./assemblyManagerPresentation'?presentation:name==='./layerInventory'?layerInventory:name==='./layerPalette'?layerPalette:name==='./stackupVisual'?stackupVisual:name==='./icons'?new Proxy({},{get:()=>()=>null}):['./NetCatalog','./LayerManager','./AssemblyConnectorLinks'].includes(name)?{default:load(name.slice(2),react)}:name==='./AssemblyStructureEditor'?{default:()=>React.createElement('div',{'data-editor':'retained'})}:name==='./AssemblyHandlingBar'?{default:()=>React.createElement('div',{'data-handling':'retained'})}:name==='./AssemblyWorkspaceViewport'?{default:()=>React.createElement('div',{'data-viewport':'retained'})}:name==='./DataTable'?{default:({children})=>React.createElement('table',null,children)}:name.endsWith('.css')?{}:require(name),module,module.exports);
+ new Function('require','module','exports',js)(name=>name==='react'?react:name==='./assemblyBoardManagerModel'?api:name==='./assemblyManagerPresentation'?presentation:name==='./layerInventory'?layerInventory:name==='./layerPalette'?layerPalette:name==='./stackupVisual'?stackupVisual:name==='./multiboardAutolinkUi'?autolinkUi:name==='./icons'?new Proxy({},{get:()=>()=>null}):['./NetCatalog','./LayerManager','./AssemblyConnectorLinks'].includes(name)?{default:load(name.slice(2),react)}:name==='./AssemblyStructureEditor'?{default:()=>React.createElement('div',{'data-editor':'retained'})}:name==='./AssemblyHandlingBar'?{default:()=>React.createElement('div',{'data-handling':'retained'})}:name==='./AssemblyWorkspaceViewport'?{default:()=>React.createElement('div',{'data-viewport':'retained'})}:name==='./DataTable'?{default:({children})=>React.createElement('table',null,children)}:name.endsWith('.css')?{}:require(name),module,module.exports);
  return module.exports.default;
 }
 const assembly={contract:'spike/assembly-ir/v1',boards:[{id:'A',name:'Controller',design_id:'a'},{id:'B',name:'Power',design_id:'b'}],parts:[]};

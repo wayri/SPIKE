@@ -1,0 +1,27 @@
+{
+  "contract": "spike/public-benchmark-reference/v1",
+  "license": "Apache-2.0",
+  "citation": "C. A. Balanis, Antenna Theory: Analysis and Design, 4th ed., Ch. 4 (Image Theory) & Ch. 15 (Reflectors); R. F. Harrington, Time-Harmonic Electromagnetic Fields.",
+  "frequency_hz": 2450000000.0,
+  "wavelength_mm": 122.364,
+  "structure": {
+    "step_file": "mast_reflector.step",
+    "dimensions_mm": [
+      240.0,
+      240.0,
+      8.0
+    ],
+    "material": "PEC",
+    "translation_mm": [
+      0.0,
+      0.0,
+      800.0
+    ]
+  },
+  "far_zone_check": {
+    "antenna_aperture_mm": 60.0,
+    "fraunhofer_2d2_over_lambda_mm": 58.84,
+    "separation_mm": 800.0
+  },
+  "expected_physics": "Coherent direct + PEC-scattered field produces measurable boresight and off-axis standing-wave interference fringes (nonzero delta_db and interference_cross_term)."
+}

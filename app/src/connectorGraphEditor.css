@@ -43,4 +43,27 @@
 .connector-graph-selected-link span { color: var(--spike-text); }
 .connector-graph-manual { margin-top: 14px; }
 .connector-graph-manual summary { cursor: pointer; }
+.connector-graph-head-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.connector-graph-autolink-btn { background: var(--spike-table-choice-bg); border: 1px solid var(--spike-table-choice-border); color: var(--spike-accent-text); font-weight: 600; }
+.connector-graph-autolink-panel { display: grid; gap: 10px; margin: 12px 0; padding: 12px; border: 1px solid var(--spike-table-choice-border); border-radius: 7px; background: var(--spike-surface-raised); }
+.connector-graph-autolink-panel > header { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.connector-graph-autolink-panel > header small { display: block; color: var(--spike-text-muted); font-size: 10px; margin-top: 2px; }
+.connector-graph-autolink-list { display: grid; gap: 8px; }
+.connector-graph-autolink-card { border: 1px solid var(--spike-border-subtle); border-radius: 6px; padding: 8px 10px; background: var(--spike-surface-panel); }
+.connector-graph-autolink-card.is-selected { border-color: var(--spike-table-choice-border); }
+.connector-graph-autolink-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.connector-graph-autolink-check { display: inline-flex; align-items: center; gap: 6px; flex: 1 1 220px; min-width: 0; font-size: 11px; color: var(--spike-text-strong); cursor: pointer; }
+.connector-graph-pill { display: inline-flex; align-items: center; gap: 4px; padding: 2px 7px; border-radius: 999px; border: 1px solid var(--spike-border-subtle); background: var(--spike-surface-field); color: var(--spike-text-muted); font-size: 10px; white-space: nowrap; }
+.connector-graph-pill.confidence { border-color: var(--spike-table-choice-border); color: var(--spike-accent-text); font-weight: 600; }
+.connector-graph-pill.kind-mate { border-color: var(--spike-accent-strong); color: var(--spike-accent-text); }
+.connector-graph-pill.kind-harness { border-color: var(--spike-status-warning); color: var(--spike-status-warning); }
+.connector-graph-pill.return-ok { border-color: var(--spike-status-success); color: var(--spike-status-success); }
+.connector-graph-pill.return-warning, .connector-graph-pill.return-missing { border-color: var(--spike-status-warning); color: var(--spike-status-warning); }
+.connector-graph-autolink-detail { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--spike-border-subtle); display: grid; gap: 8px; }
+.connector-graph-mini-pins { width: 100%; border-collapse: collapse; font-size: 11px; }
+.connector-graph-mini-pins th, .connector-graph-mini-pins td { padding: 4px 6px; text-align: left; border-bottom: 1px solid var(--spike-border-subtle); }
+.connector-graph-mini-pins td small { color: var(--spike-text-muted); margin-left: 4px; }
+.connector-graph-mode-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin: 8px 0; }
+.connector-graph-mode-bar button[aria-pressed="true"] { background: var(--spike-table-choice-bg); border-color: var(--spike-table-choice-border); color: var(--spike-accent-text); font-weight: 600; }
+.connector-graph-pin-actions { display: flex; align-items: center; gap: 4px; }
 @media (max-width: 950px) { .connector-graph-workspace { grid-template-columns: 1fr; } .connector-graph-editor > header, .connector-graph-toolbar { flex-direction: column; align-items: stretch; } }

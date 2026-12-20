@@ -1,0 +1,171 @@
+{
+  "assembly_id": "asm-psu-controller-harness",
+  "name": "PSU to Controller 22 AWG Harness Assembly",
+  "contract": "spike/assembly-ir/v1",
+  "frame": {
+    "frame_id": "assembly",
+    "parent_frame_id": "",
+    "units": "mm",
+    "handedness": "right",
+    "transform": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  },
+  "boards": [
+    {
+      "id": "psu",
+      "source_id": "",
+      "name": "Battery PSU Board",
+      "extensions": {},
+      "design_id": "des-psu",
+      "frame": {
+        "frame_id": "f-psu",
+        "parent_frame_id": "assembly",
+        "units": "mm",
+        "handedness": "right",
+        "transform": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "id": "ctrl",
+      "source_id": "",
+      "name": "Controller Board",
+      "extensions": {},
+      "design_id": "des-ctrl",
+      "frame": {
+        "frame_id": "f-ctrl",
+        "parent_frame_id": "assembly",
+        "units": "mm",
+        "handedness": "right",
+        "transform": [
+          1.0,
+          0.0,
+          0.0,
+          250.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    }
+  ],
+  "harnesses": [
+    {
+      "id": "harness-22awg-250mm",
+      "source_id": "",
+      "name": "harness-22awg-250mm",
+      "extensions": {},
+      "endpoint_a": "psu::J10",
+      "endpoint_b": "ctrl::J20",
+      "length_mm": 250.0,
+      "conductor_material_id": "copper",
+      "gauge_awg": 22.0,
+      "pin_map": {
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6"
+      }
+    }
+  ],
+  "connector_mappings": [
+    {
+      "id": "conn:psu:J10",
+      "source_id": "",
+      "name": "",
+      "extensions": {},
+      "kind": "connector",
+      "data": {
+        "board_id": "psu",
+        "connector_id": "J10",
+        "position_mm": [
+          50.0,
+          20.0,
+          0
+        ],
+        "pins": {
+          "1": "VBAT",
+          "2": "PGND",
+          "3": "CAN_H",
+          "4": "CAN_L",
+          "5": "UART_TX",
+          "6": "UART_RX"
+        }
+      }
+    },
+    {
+      "id": "conn:ctrl:J20",
+      "source_id": "",
+      "name": "",
+      "extensions": {},
+      "kind": "connector",
+      "data": {
+        "board_id": "ctrl",
+        "connector_id": "J20",
+        "position_mm": [
+          0.0,
+          20.0,
+          0
+        ],
+        "pins": {
+          "1": "VBAT",
+          "2": "GND",
+          "3": "CAN_H",
+          "4": "CAN_L",
+          "5": "UART_TX",
+          "6": "UART_RX"
+        }
+      }
+    }
+  ],
+  "rigid_flex_links": [],
+  "parts": [],
+  "materials": [],
+  "thermal_contacts": [],
+  "electrical_bonds": [],
+  "extensions": {},
+  "metadata": {}
+}

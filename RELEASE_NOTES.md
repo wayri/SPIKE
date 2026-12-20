@@ -30,9 +30,26 @@ remains pending.
   `commandHistory`, `commandRegistry` (`5` menus, max depth `4`),
   `SelectSearchLayer.css` dropdown border fix, expanded Apache-2.0 icon set
   (`226` exports), and Phase D CSS grid fixes.
-- **Extension schema compatibility:** `ExtensionManifest` and
+- **Multi-board Auto-Link & connector/pin workflow:** clean-room
+  `multiboard_autolink.py` and `multiboard_autolink_cli.py` wired into CLI
+  (`multiboard-autolink`, `multiboard-link`, `multiboard-pi-si`), MCP stdio
+  (`spike_multiboard_autolink`, `spike_multiboard_link`,
+  `spike_multiboard_pi_si`), and UI (`multiboardAutolinkUi.ts`,
+  `AssemblyConnectorLinks.tsx`, `ConnectorGraphEditor.tsx`, batch Apply via
+  `AssemblyBoardManagers.tsx`).
+- **Curated Apache-2.0 examples & public benchmarks:** added
+  `examples/multiboard/mezzanine_power_si/` (`8.5 mm` 10-pin mezzanine IR drop
+  + SPI AC SI), `examples/multiboard/harness_power_si/` (`22 AWG` `250 mm`
+  6-pin harness IR drop + differential CAN AC SI), and
+  `examples/public_benchmarks/` (`balanis_245ghz_inset_patch`,
+  `patch_on_mast_structural_interference`, `opensource_usb_pd_buck_pcb`).
+- **Extension schema & subprocess environment fixes:** `ExtensionManifest` and
   `extension_workflows.py` accept `capabilities`, `ipc`,
-  `runtime_requirements`, `solver_domains`, and `role`. Retained extensions:
+  `runtime_requirements`, `solver_domains`, and `role`; fixed
+  `external_engine_catalog(refresh=...)`, `ProcessExtension.invoke()` env
+  forwarding (`SPIKE_GMSH5_MANIFEST`, `SPIKE_ELMER_HOME`, `SPIKE_HOME`,
+  `SPIKE_SCRATCH_ROOT`, `SPIKE_RUNTIME_ROOT`, `PYTHONDONTWRITEBYTECODE`), and
+  `sparselizard_process._adapter_environment()`. Retained extensions:
   `elmer_suite`, `gmsh_suite`, `emerge_suite`, `optycal_suite`, `mcad-export`
   (`Apache-2.0`), `odb-import` (`Apache-2.0`), and `net-inventory`.
 

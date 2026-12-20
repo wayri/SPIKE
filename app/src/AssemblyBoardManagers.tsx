@@ -77,7 +77,8 @@ export default function AssemblyBoardManagers({ embedded = false, nativeWindow =
           });
         }} onApply={apply} onSave={save} onRemove={original => { onUpdated(removeExplicitNetLink(assembly, original)); setEdits(current => { const next = { ...current }; delete next[original.id]; return next; }); }}
         onDiscard={original => { if (original.applied) setEdits(current => { const next = { ...current }; delete next[original.id]; return next; }); else setDrafts(current => current.filter(row => row.id !== original.id)); }}
-        onAdd={() => setDrafts(items => [...items, blank()])}/>}
+        onAdd={() => setDrafts(items => [...items, blank()])}
+        onApplyBatch={(next, msg) => { onUpdated(next); onStatus(msg); }}/>}
     </div>
   </section></div>;
 }

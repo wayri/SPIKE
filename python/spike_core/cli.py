@@ -1096,6 +1096,8 @@ def build_parser() -> argparse.ArgumentParser:
     sub = parser.add_subparsers(dest="command", required=True)
     from .cluster_cli import register_commands
     register_commands(sub)
+    from .multiboard_autolink_cli import register_cli_subparsers
+    register_cli_subparsers(sub)
 
     for name, help_text in (
         ("worker-call", "Run any registered worker operation without the GUI; explicit writes retain worker admission"),
@@ -1498,6 +1500,9 @@ def dispatch(args: argparse.Namespace) -> tuple[Any, int]:
                      for job in result.get("jobs", result.get("outcomes", [])))
         failed = failed or any(node.get("state") != "ready" for node in result.get("nodes", []))
         return result, EXIT_ANALYSIS if failed else EXIT_OK
+    if args.command in {"multiboard-autolink", "multiboard-link", "multiboard-pi-si"}:
+        from .multiboard_autolink_cli import run_cli_command
+        return run_cli_command(args), EXIT_OK
     if args.command in {"worker-call", "workflow"}:
         from .headless import load_document, run_request, run_workflow
         document = load_document(args.request)

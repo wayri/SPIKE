@@ -1,0 +1,27 @@
+{
+  "contract": "spike/public-benchmark-reference/v1",
+  "license": "Apache-2.0",
+  "citation": "C. A. Balanis, Antenna Theory: Analysis and Design, 4th ed., Wiley, 2016, Ch. 14 (Eqs. 14-1 to 14-7, 14-20a).",
+  "target_frequency_hz": 2450000000.0,
+  "substrate": {
+    "material": "FR-4",
+    "epsilon_r": 4.3,
+    "loss_tangent": 0.02,
+    "thickness_mm": 1.6
+  },
+  "cavity_model": {
+    "width_mm": 37.584,
+    "effective_epsilon_r": 3.9924,
+    "fringing_delta_L_mm": 0.741,
+    "effective_length_mm": 30.62,
+    "physical_length_mm": 29.138,
+    "estimated_edge_resistance_ohm": 303.1,
+    "inset_depth_y0_mm": 10.69,
+    "feedline_width_mm": 3.0,
+    "notch_gap_mm": 1.5,
+    "expected_resonance_band_ghz": [
+      2.25,
+      2.65
+    ]
+  }
+}

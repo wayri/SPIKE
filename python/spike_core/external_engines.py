@@ -7,9 +7,9 @@ from __future__ import annotations
 from .external_engine_discovery import discover_adapter_pending_engines
 
 
-def external_engine_catalog() -> dict:
+def external_engine_catalog(*, refresh: bool = False) -> dict:
     """Return discovered optional external engines without importing retired OpenEMS."""
-    engines = discover_adapter_pending_engines()
+    engines = discover_adapter_pending_engines(refresh=refresh)
     return {"contract": "spike/external-engines/v1", "engines": engines, "count": len(engines)}
 
 

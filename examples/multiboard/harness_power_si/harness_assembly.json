@@ -1,0 +1,60 @@
+{
+  "assembly_id": "asm-psu-controller-harness",
+  "name": "PSU to Controller 22 AWG Harness Assembly",
+  "boards": [
+    {
+      "id": "psu",
+      "name": "Battery PSU Board",
+      "design_id": "des-psu",
+      "frame": {
+        "frame_id": "f-psu",
+        "parent_frame_id": "assembly",
+        "transform": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "id": "ctrl",
+      "name": "Controller Board",
+      "design_id": "des-ctrl",
+      "frame": {
+        "frame_id": "f-ctrl",
+        "parent_frame_id": "assembly",
+        "transform": [
+          1.0,
+          0.0,
+          0.0,
+          250.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    }
+  ]
+}
