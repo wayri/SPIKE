@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-# Copyright (c) 2026 SigHarmonic
+# Copyright (c) 2026 Yawar B (wayri) and SPIKE contributors
 """Capture one bounded, actual openEMS E/H volume for the two-board box fixture.
 
 This example records native frequency-domain E and H phasors. It is a
@@ -243,7 +243,7 @@ def main() -> int:
     if owned_root not in output.parents:
         parser.error("output must be below examples/high_speed_si/field")
     output.mkdir(parents=True, exist_ok=False)
-    modules = [ROOT / "extensions/openems_suite/openems_assembly_geometry.py",
+    modules = [ROOT / "python/spike_core/openems_assembly_geometry.py",
                ROOT / "python/spike_core/crossboard_mesh.py"]
     source = "\n".join(path.read_text(encoding="utf-8") for path in modules)
     tracked = [*modules, ROOT / "scripts/run_crossboard_openems.py", Path(__file__)]

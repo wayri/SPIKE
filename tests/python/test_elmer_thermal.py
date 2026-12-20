@@ -9,9 +9,9 @@ from unittest.mock import patch
 
 import numpy as np
 
-from python.spike_core.elmer.thermal_case import compile_case, admit
+from python.spike_core.elmer.thermal_case import compile_case, compile_multiphysics_case, admit
 from python.spike_core.elmer.thermal_result import normalize_result
-from python.spike_core.elmer.thermal_runtime import run_elmer_thermal
+from python.spike_core.elmer.thermal_runtime import probe_runtime, run_elmer_multiphysics, run_elmer_thermal
 from python.spike_core.internal_meshing_engine import run_internal_meshing
 from python.spike_core.assembly_tetra_thermal import run_assembly_tetra_thermal
 from tests.python.test_assembly_tetra_thermal import cube, request, boundary, faces_at
@@ -150,6 +150,102 @@ class ElmerThermalTests(unittest.TestCase):
         with patch(prefix+'probe_runtime',return_value=runtime), patch(prefix+'run_adapter_process',side_effect=RuntimeError('bounded failure')):
             with self.assertRaisesRegex(RuntimeError,'bounded failure'):
                 run_elmer_thermal(raw,opt_in=True,expected_executable_sha256='a'*64)
+
+    def test_multiphysics_volumetric_heat_source_emits_density_and_specific_power(self):
+        mesh = cube(2)
+        bcs = (
+            boundary(faces_at(mesh, 0), 'temperature', temperature_k=300.0)
+            + boundary(faces_at(mesh, 1), 'temperature', temperature_k=300.0)
+        )
+        req_default = {
+            'physics': 'thermal',
+            'mesh': mesh,
+            'materials': [{'id': 'k', 'thermal_conductivity_w_mk': 1.0}],
+            'heat_sources_w_m3': {'k': 100.0},
+            'boundaries': bcs,
+        }
+        sif_default = compile_multiphysics_case(req_default)['files']['case.sif']
+        self.assertIn('Density = 1\n', sif_default)
+        self.assertIn('Heat Source = 100\n', sif_default)
+
+        req_rho = copy.deepcopy(req_default)
+        req_rho['materials'][0]['density_kg_m3'] = 2500.0
+        sif_rho = compile_multiphysics_case(req_rho)['files']['case.sif']
+        self.assertIn('Density = 2500\n', sif_rho)
+        self.assertEqual(sif_rho.count('Density = '), 1)
+        self.assertIn(f'Heat Source = {(100.0 / 2500.0):.17g}\n', sif_rho)
+
+        req_te = copy.deepcopy(req_rho)
+        req_te['physics'] = 'thermoelastic'
+        req_te['materials'][0].update({
+            'youngs_modulus_pa': 7.0e10,
+            'poissons_ratio': 0.33,
+            'cte_1_per_k': 2.3e-5,
+            'reference_temperature_k': 300.0,
+        })
+        req_te['boundaries'] = [
+            {'vertices': b['vertices'], 'type': 'thermoelastic_bc', 'temperature_k': 300.0, 'value_m': [0.0, 0.0, 0.0]}
+            for b in bcs
+        ]
+        sif_te = compile_multiphysics_case(req_te)['files']['case.sif']
+        self.assertIn('Density = 2500\n', sif_te)
+        self.assertEqual(sif_te.count('Density = '), 1)
+        self.assertIn(f'Heat Source = {(100.0 / 2500.0):.17g}\n', sif_te)
+
+    def test_live_elmer_volumetric_heat_source_matches_exact_poisson_and_ekips(self):
+        rt = probe_runtime()
+        if not rt.get('available'):
+            self.skipTest('Native ElmerSolver not installed on this host.')
+        mesh = cube(4)
+        bcs = (
+            boundary(faces_at(mesh, 0), 'temperature', temperature_k=300.0)
+            + boundary(faces_at(mesh, 1), 'temperature', temperature_k=300.0)
+        )
+        ekips_req = {
+            'contract': 'spike/assembly-tetra-thermal-request/v1',
+            'mode': 'steady_state',
+            'mesh': mesh,
+            'materials': [{'id': 'k', 'thermal_conductivity_w_mk': 1.0}],
+            'heat_sources_w_m3': {c['id']: 100.0 for c in mesh['cells']},
+            'boundaries': bcs,
+        }
+        ekips_res = run_assembly_tetra_thermal(ekips_req)
+        ekips_t = np.asarray(ekips_res['node_temperatures_k'], dtype=float)
+        self.assertAlmostEqual(float(np.max(ekips_t)), 312.5, delta=0.15)
+
+        for physics, rho in (('thermal', None), ('thermal', 2500.0), ('thermoelastic', 2500.0)):
+            with self.subTest(physics=physics, density_kg_m3=rho):
+                mat = {'id': 'k', 'thermal_conductivity_w_mk': 1.0}
+                if rho is not None:
+                    mat['density_kg_m3'] = rho
+                if physics == 'thermoelastic':
+                    mat.update({
+                        'youngs_modulus_pa': 7.0e10,
+                        'poissons_ratio': 0.33,
+                        'cte_1_per_k': 2.3e-5,
+                        'reference_temperature_k': 300.0,
+                    })
+                    case_bcs = [
+                        {'vertices': b['vertices'], 'type': 'thermoelastic_bc', 'temperature_k': 300.0, 'value_m': [0.0, 0.0, 0.0]}
+                        for b in bcs
+                    ]
+                else:
+                    case_bcs = bcs
+                elmer_req = {
+                    'physics': physics,
+                    'mesh': mesh,
+                    'materials': [mat],
+                    'heat_sources_w_m3': {'k': 100.0},
+                    'boundaries': case_bcs,
+                }
+                out = run_elmer_multiphysics(
+                    elmer_req,
+                    opt_in=True,
+                    expected_executable_sha256=rt['executable_sha256'],
+                )
+                t_max = float(out['field_summary']['temperature_k']['max'])
+                self.assertAlmostEqual(t_max, float(np.max(ekips_t)), delta=1e-4)
+                self.assertAlmostEqual(t_max, 312.5, delta=0.15)
 
 
 if __name__ == '__main__':

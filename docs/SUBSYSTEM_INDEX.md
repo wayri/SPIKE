@@ -1,18 +1,5 @@
 # Subsystem Index
 
-Electron/ion optics and vacuum/pressure environments:
-[scope and stages](CHARGED_PARTICLE_VACUUM_PLAN.md). Internal native reference
-ownership is `src/particles/kinetic_reference.*` with
-`tests/test_native_particle_reference.cpp`; see
-[method and evidence](validation/NATIVE_PARTICLE_REFERENCE_20261021.md).
-Scalar diagnostics are not spatial beam, gas-flow or SEM/TEM workflows.
-
-Optics/laser instruments and spectral materials: [scope and stages](OPTICS_PHOTONICS_MATERIALS_PLAN.md).
-The internal native C++20 planar reference is `src/optics/planar_reference.*`,
-verified by `tests/test_native_optics_reference.cpp`; its
-[method record](validation/NATIVE_OPTICS_REFERENCE_20261021.md) separates
-interface/coherent-port mathematics from pending instrument/material qualification.
-
 Annular DC reference ownership: `dc_annular_land_input.py` maps full-azimuth
 finite patches; `dc_annular_land.py` solves cylindrical RT0 fields;
 `dc_annular_stack_input.py` maps explicit land/barrel/circuit incidence;

@@ -12,7 +12,12 @@ from scipy.interpolate import RegularGridInterpolator
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from extensions.openems_suite.runtime import openems_install_root, openems_python
+def openems_install_root(*_args, **_kwargs):
+    raise RuntimeError("openems_suite was retired in SPIKE 0.5.0; this historical scaling script requires an external openEMS adapter.")
+
+
+def openems_python(*_args, **_kwargs):
+    raise RuntimeError("openems_suite was retired in SPIKE 0.5.0; this historical scaling script requires an external openEMS adapter.")
 from scripts.validate_retained_assembly_em import static_reference
 
 EXTRACT = r'''

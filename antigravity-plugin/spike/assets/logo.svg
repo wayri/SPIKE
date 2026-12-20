@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="SPIKE Multiphysics and PCB Integrity">
+  <defs>
+    <linearGradient id="pubSpikeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0EA5E9"/>
+      <stop offset="50%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+  </defs>
+  <polygon points="128,28 214,78 214,178 128,228 42,178 42,78"
+           fill="#0F172A" fill-opacity="0.94" stroke="url(#pubSpikeGrad)" stroke-width="10" stroke-linejoin="round"/>
+  <g stroke="url(#pubSpikeGrad)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <polyline points="68,154 98,154 114,98 142,162 158,108 188,108"/>
+    <circle cx="68" cy="154" r="7" fill="#38BDF8" stroke="none"/>
+    <circle cx="188" cy="108" r="7" fill="#F59E0B" stroke="none"/>
+    <path d="M 96 74 Q 128 54 160 74" stroke="#38BDF8" stroke-width="4.5"/>
+    <path d="M 108 86 Q 128 74 148 86" stroke="#10B981" stroke-width="4"/>
+  </g>
+</svg>

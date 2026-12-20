@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-# Copyright (c) 2026 SigHarmonic
+# Copyright (c) 2026 Yawar B (wayri) and SPIKE contributors
 """Deterministic manual track sizing/split constraints; no CAD node movement."""
 import math
 from collections.abc import Mapping
@@ -74,20 +74,33 @@ class LocalTrackControls:
                 raise ValueError("Use one split record per track")
             self.splits[name] = parsed
 
-    def fractions(self, name, start, end, target, maximum):
+    def fractions(self, name, start, end, target, maximum, required_splits=(), coalesce_required_splits=False):
         """Return segment endpoints excluding zero, retaining exact source end."""
         target = _number(target, "target")
         if target <= 0 or type(maximum) is not int or not 1 <= maximum <= 1_000_000:
             raise ValueError("Positive target and branch budget in [1,1000000] required")
         rules, splits = self.refinements.get(name, []), self.splits.get(name, [])
-        if not rules and not splits:
+        if not rules and not splits and not required_splits:
             return None  # Preserve the legacy no-control discretization exactly.
         length = math.hypot(end[0]-start[0], end[1]-start[1])
         if not math.isfinite(length) or length <= 2*self.tolerance:
             raise ValueError("Controlled track has insufficient finite length")
-        boundaries = sorted({0.,1.,*splits,*(v for a,b,_ in rules for v in (a,b))})
-        if any((b-a)*length <= 2*self.tolerance for a,b in zip(boundaries,boundaries[1:])):
-            raise ValueError("Manual split/refinement boundaries would collapse mesh nodes")
+        if coalesce_required_splits:
+            manual = sorted({0., 1., *splits, *(v for a, b, _ in rules for v in (a, b))})
+            if any((b-a)*length <= 2*self.tolerance for a, b in zip(manual, manual[1:])):
+                raise ValueError("Manual split/refinement boundaries would collapse mesh nodes")
+            min_gap = 2*self.tolerance
+            kept = list(manual)
+            for candidate in sorted(required_splits):
+                if not (0. < candidate < 1.):
+                    continue
+                if all(abs(candidate - existing)*length > min_gap for existing in kept):
+                    kept.append(candidate)
+            boundaries = sorted(kept)
+        else:
+            boundaries = sorted({0., 1., *splits, *required_splits, *(v for a, b, _ in rules for v in (a, b))})
+            if any((b-a)*length <= 2*self.tolerance for a, b in zip(boundaries, boundaries[1:])):
+                raise ValueError("Manual split/refinement boundaries would collapse mesh nodes")
         result = []
         for a,b in zip(boundaries,boundaries[1:]):
             midpoint = (a+b)/2

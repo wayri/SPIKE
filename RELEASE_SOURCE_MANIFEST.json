@@ -1,8 +1,8 @@
 {
   "contract": "spike/release-source-manifest/v1",
-  "version": "0.5.3",
-  "parent_commit": "be1b112f67fbadfb74c333971bb622221940d33f",
-  "selection": "SPIKE 0.5.0 zero-conflict lightweight preview: retained core ECAD/MCAD, PI/SI/Thermal, Elmer FEM, Gmsh 5.0.0/4.15.2, EMerge 3.0.10, Optycal 0.2.0 adapters and upgraded viewport shell; external runtimes not bundled; pruned unfinished suites and stale dev artifacts excluded.",
+  "version": "0.5.4",
+  "parent_commit": "5ef1c6353c7b41c16e2298208fe8d397682ca81f",
+  "selection": "SPIKE 0.5.4 zero-conflict preview: native .spike v3 packages, Public Antigravity plugin (offline inspector, 6 skills, 4 prompts), refined CLI/MCP (110 tools), WayriCAD Quick Suite capability matrix, filled-GND-plane connected-region DC IR fix, Elmer volumetric heat-source fix, polished README, and privacy/cleanup closure; external runtimes not bundled.",
   "self_excluded": true,
   "review_status": {
     "numerical_human_review": "pending",
@@ -160,10 +160,10 @@
     },
     {
       "path": "CMakeLists.txt",
-      "git_blob": "bbbd31a2f7d38a70932c265ee4635732fe5dd4bd",
+      "git_blob": "28238e71b5b0936e0d957ef85a026b3874a5bb0a",
       "mode": "100644",
       "bytes": 25685,
-      "sha256": "5f04cc029216944268aa974bf3c159de91766ebb0357ef1d730ff2a33f32179b"
+      "sha256": "92ce6ec63884100500eb66aa8e7e1ed072ac301abcd9446a02c6c22efadb6529"
     },
     {
       "path": "CONTRIBUTING.md",
@@ -223,17 +223,17 @@
     },
     {
       "path": "README.md",
-      "git_blob": "aecf94ca25d1d6208221459cc5eb0ebb5149f8b9",
+      "git_blob": "2683f47cf390698946fde36de9c3e3737ab7d851",
       "mode": "100644",
-      "bytes": 26029,
-      "sha256": "7fe85bfe5ddd9426f38a8de7656de257950ca2545ed88ff1d2f65697e7c3f3a0"
+      "bytes": 31742,
+      "sha256": "66b0c7da827b3409d0d39b107441979218a22feea687ade57e92c3ffd501dde5"
     },
     {
       "path": "RELEASE_NOTES.md",
-      "git_blob": "d10d56aa99e4296d16bde1d119f591eee4d6d978",
+      "git_blob": "b5a0d8ea2fa4fc389863cfa7371499b5b400440d",
       "mode": "100644",
-      "bytes": 38576,
-      "sha256": "d4beba0786dbb169ff0ea480431eece88e58d4c6d2fbf2507389611dec1aa2fb"
+      "bytes": 46386,
+      "sha256": "49c15139753705421f635043f357880c9c74bd86807af093f286718eb1d09998"
     },
     {
       "path": "TESTING.md",
@@ -262,6 +262,153 @@
       "mode": "100644",
       "bytes": 10915,
       "sha256": "9df3d54b491ee994aee16b78554adb915baebf35715700a1891403ec0e87ab07"
+    },
+    {
+      "path": "antigravity-plugin/spike/README.md",
+      "git_blob": "3f83d859d1a4bdc33d87f32abfb7ec89f4ac0b2e",
+      "mode": "100644",
+      "bytes": 2850,
+      "sha256": "51f4be5f82880e7e4542bc0e347f83203b201326a4f98600a3dbe2e61ec03209"
+    },
+    {
+      "path": "antigravity-plugin/spike/app/index.html",
+      "git_blob": "29915b86f96a4f3cd4654df20bb8aa8f5249ebd7",
+      "mode": "100644",
+      "bytes": 301,
+      "sha256": "d782b51132b71a7657405e7ec5cba79f9a7878d8aa98c77ab9ad8a17865058de"
+    },
+    {
+      "path": "antigravity-plugin/spike/app/package-lock.json",
+      "git_blob": "c7ed2f95bedd725c94a2741dca99f2319a737abf",
+      "mode": "100644",
+      "bytes": 82098,
+      "sha256": "49fca3895d08a67a468ac1d1d14d4eeaf866620142e5198e750b8ff0769c5625"
+    },
+    {
+      "path": "antigravity-plugin/spike/app/package.json",
+      "git_blob": "337b1de49b2e634a842031699a4fd8f181f7c50d",
+      "mode": "100644",
+      "bytes": 397,
+      "sha256": "addee03c8b8edccfd4d7ed6feeb4272a2e501a1d58404ecb95f8865c62829084"
+    },
+    {
+      "path": "antigravity-plugin/spike/app/src/main.ts",
+      "git_blob": "d16194a844c429baf2bc021941f69141d8115bf3",
+      "mode": "100644",
+      "bytes": 12642,
+      "sha256": "06c9bb05e5cdd7315b92fb22007bb6687dfd815dde11bd3383c300279840454b"
+    },
+    {
+      "path": "antigravity-plugin/spike/app/src/styles.css",
+      "git_blob": "9f56dd2e2daea71fe2d2e5ba1540b125ec87fa3d",
+      "mode": "100644",
+      "bytes": 2959,
+      "sha256": "05d0ecbc592bd98b4579a9f5893708fa7816aca96c52336ba559c77d3d2e60f4"
+    },
+    {
+      "path": "antigravity-plugin/spike/app/tsconfig.json",
+      "git_blob": "b45526b2a875835cb40e7b2cd4b172f0baba1050",
+      "mode": "100644",
+      "bytes": 247,
+      "sha256": "e53e9b4d8fecf76da95d57ba81c0b9bb8ff78af87ceb6a723d29cf4f822eb7d3"
+    },
+    {
+      "path": "antigravity-plugin/spike/app/vite.config.ts",
+      "git_blob": "d91cc10b32846033940db384c49ee0df590796ca",
+      "mode": "100644",
+      "bytes": 421,
+      "sha256": "8d3a32e9d5b321870a8bb5d173a357b3990a5e2007cf472563ad137906b494c8"
+    },
+    {
+      "path": "antigravity-plugin/spike/assets/logo.svg",
+      "git_blob": "dfff2bf252e9888c11a2e6e1980cf8a5021da318",
+      "mode": "100644",
+      "bytes": 1068,
+      "sha256": "28cc32c811a7e90d8cd71864e676d128ec24c25fc548657acf0519ef6c9706a8"
+    },
+    {
+      "path": "antigravity-plugin/spike/mcp_config.json",
+      "git_blob": "bf8af9fb1eb47cdf35f440c7777c9300b12f7d7c",
+      "mode": "100644",
+      "bytes": 229,
+      "sha256": "96a1cb09fe17379df19764795e30405584b9c45a320af63a6acc1233f0b68394"
+    },
+    {
+      "path": "antigravity-plugin/spike/plugin.json",
+      "git_blob": "6b648a9cb7747e9a4ccde266d5e8e9397cd467ab",
+      "mode": "100644",
+      "bytes": 1027,
+      "sha256": "a14cfa86746ac266f2e01b1be10daae86660b36ac69d2ffa4a1a0129d8af84ca"
+    },
+    {
+      "path": "antigravity-plugin/spike/rules/AGENTS.md",
+      "git_blob": "ef00748d02434f29610245a40326a4ffe39cd1bf",
+      "mode": "100644",
+      "bytes": 2287,
+      "sha256": "322d7a1b1b9b7fede68bdd32c527a8b55bc579a4bcdd1d6ba05ba136fa4f90ff"
+    },
+    {
+      "path": "antigravity-plugin/spike/server/spike_public_mcp.py",
+      "git_blob": "fa86d9f98a4d19ed04bcfa614e3e88d25dc19919",
+      "mode": "100644",
+      "bytes": 18749,
+      "sha256": "b71eeb47e414a4c71573df4bf2a17e6c34624804fd890ce912d75605b6bff4fe"
+    },
+    {
+      "path": "antigravity-plugin/spike/skills/spike-cli-and-packages/SKILL.md",
+      "git_blob": "d61200fdfca8ca905bf172536cabfc1636208f65",
+      "mode": "100644",
+      "bytes": 1793,
+      "sha256": "5f472a7ec45e851fedfb9eb0978bbd7e5888c7b470c7551448630754b96b2cb0"
+    },
+    {
+      "path": "antigravity-plugin/spike/skills/spike-elmer-gmsh/SKILL.md",
+      "git_blob": "7d632105ff6f8f613c5f69c98ba100d7a2827161",
+      "mode": "100644",
+      "bytes": 1521,
+      "sha256": "19c3510db241cdbe458ebe9714b6848ca77db5f7259a3432b72eb26e8dad954a"
+    },
+    {
+      "path": "antigravity-plugin/spike/skills/spike-emerge-optycal/SKILL.md",
+      "git_blob": "777e3a111a0f7a9e83081fdf28b1167a507fc571",
+      "mode": "100644",
+      "bytes": 1554,
+      "sha256": "0d7afb057515221910a7cc59ed09050b3b97b2851a535c4157ed4b3cd8c73359"
+    },
+    {
+      "path": "antigravity-plugin/spike/skills/spike-multiboard-autolink/SKILL.md",
+      "git_blob": "332cfee96b2a6f1dbffb361df48a22bb2c2c4dd2",
+      "mode": "100644",
+      "bytes": 1403,
+      "sha256": "5093e7430a4c52d962bd7073fcd05befd4f838ba53c37c07fa69063480cf3e5c"
+    },
+    {
+      "path": "antigravity-plugin/spike/skills/spike-pcb-pi-si/SKILL.md",
+      "git_blob": "63d92903254ad2c2038aff0833b5c3d9437deb90",
+      "mode": "100644",
+      "bytes": 1494,
+      "sha256": "3268ece8984ff8c8d0a95bbf5e8880313f5d97b94ba2b3eff7388382b13075fa"
+    },
+    {
+      "path": "antigravity-plugin/spike/skills/spike-quick-suite/SKILL.md",
+      "git_blob": "c5ef2edb867b6683c6406b35a0b51a55775deab6",
+      "mode": "100644",
+      "bytes": 2001,
+      "sha256": "a5225b23bb3bb6eac2820c428df503e15dff7984444946eec944634fe835a41e"
+    },
+    {
+      "path": "antigravity-plugin/spike/skills/spike-quick-suite/references/WAYRICAD_QUICK_SUITE_CAPABILITY_MATRIX.md",
+      "git_blob": "0adacaecf023e0a22d7920aaeba8aadb9d14a9bc",
+      "mode": "100644",
+      "bytes": 9719,
+      "sha256": "1765f9b22207033cd61777c957b5fbfba1301c0ef1f428a3aa2d66cc10450ff6"
+    },
+    {
+      "path": "antigravity-plugin/spike/tests/test_public_spike_plugin.py",
+      "git_blob": "f5e91b9a7384febb7a708f3e6689a24f31c9cb56",
+      "mode": "100644",
+      "bytes": 10760,
+      "sha256": "31b195fdc10177fcac4efe5b96c4a71ea50083292fddcc3ee660f57f1eb1640e"
     },
     {
       "path": "app/em-machine-preview.html",
@@ -300,17 +447,17 @@
     },
     {
       "path": "app/package-lock.json",
-      "git_blob": "7996df4eb9d8ffdb9d738b506df392ee4055b1da",
+      "git_blob": "7045e21d9aab7fa8c67d2f1d2be3b4fdc3b73705",
       "mode": "100644",
       "bytes": 75276,
-      "sha256": "d8f4a2494cca96d1390690e139eb9753e59f151a205e81e67eadad75b43700f2"
+      "sha256": "73d522cb94af76442c48f91ac3f8dcc72c6b9ba5e9c5ced3f2dee5b0b07ea9ec"
     },
     {
       "path": "app/package.json",
-      "git_blob": "42c4eb466e5675cd500521af8f3e47fd496b1895",
+      "git_blob": "cfeec415347d80f23bb7c02f0b012f0769060e8c",
       "mode": "100644",
       "bytes": 18091,
-      "sha256": "a35d9af873dc88661fdef11086e14dc65cef9469ef854aae7ba819813b57c45a"
+      "sha256": "920c8507f39a9e7d74d907ebba23adf5deb90da931b21d9bf2fb22e24eb1ad3d"
     },
     {
       "path": "app/public/demo/ebrake1.kicad_pcb",
@@ -1989,8 +2136,8 @@
       "path": "app/scripts/test-multiboard-autolink-ui.mjs",
       "git_blob": "ff26d20b606d4c775106155bac695ae2aa922fc6",
       "mode": "100644",
-      "bytes": 9753,
-      "sha256": "e7bc6416c22d014a0b218728874127beccab4be58e140d903c939572bceea99b"
+      "bytes": 9930,
+      "sha256": "49593913d2f0b373d9cf15fe590208ce20d10ef628af5f1241beef3c977bdeaa"
     },
     {
       "path": "app/scripts/test-multiboard-study-dirty.mjs",
@@ -3212,17 +3359,17 @@
     },
     {
       "path": "app/src-tauri/Cargo.lock",
-      "git_blob": "4b1643bd9b9d2174ebd9b3c5a2dea14ef7e43e88",
+      "git_blob": "669f0f3c4ecf107116f55efb15ef56159bd71418",
       "mode": "100644",
-      "bytes": 132703,
-      "sha256": "35d48984ea7678e898ff9eba66e9bba6c76ac3382c108cfb4e8f1cb20f244eb7"
+      "bytes": 132695,
+      "sha256": "a95aaabd7dadd2ef405281c32cc381a9c9aecf9413774742c73b40865c7f45dd"
     },
     {
       "path": "app/src-tauri/Cargo.toml",
-      "git_blob": "24be3789500b85d141b207b813de66ac70695390",
+      "git_blob": "28ee78f5a49c56131af3c1a46e8d83bfc7cf2999",
       "mode": "100644",
       "bytes": 857,
-      "sha256": "42dccacb9eec0bd3c0e2dbc0ad646b06a0f09e93ba8bb3b091c5ae0d38926a8a"
+      "sha256": "fddd7cc8117c9077e8da814b78fdc4b93e4a81b6f87a6346069121a35c43faa1"
     },
     {
       "path": "app/src-tauri/build.rs",
@@ -3450,10 +3597,10 @@
     },
     {
       "path": "app/src-tauri/tauri.conf.json",
-      "git_blob": "36dbde1eb9a218df4e80ef4daa862cdfe8502ff0",
+      "git_blob": "55d6af409f622fb0cb38db4e36672008175af2c7",
       "mode": "100644",
       "bytes": 3344,
-      "sha256": "2083b21052c3b4092603b437262f7749e354e786706fe81e747a9ef42948f545"
+      "sha256": "7d3c1d0b0a5d44dcb259ee6284c071e2eb1c595060b1155be93bd97ebf8c9a98"
     },
     {
       "path": "app/src-tauri/tauri.production.conf.json",
@@ -3578,8 +3725,8 @@
       "path": "app/src/AssemblyConnectorLinks.tsx",
       "git_blob": "7b4c6e69425ea9b44dbb6982ec3b5bca46ee3580",
       "mode": "100644",
-      "bytes": 27713,
-      "sha256": "70c446dad329d4a5de846a7dd4b3f4852838f063f00f630dd67d404a02d0f3b4"
+      "bytes": 28073,
+      "sha256": "f49b8ded4f6afa779825d82a96ea35765fb3f55f2f7d1a9e0b2f85f09961787d"
     },
     {
       "path": "app/src/AssemblyEncapsulationSetup.tsx",
@@ -3865,8 +4012,8 @@
       "path": "app/src/ConnectorGraphEditor.tsx",
       "git_blob": "11319934d9321fac3353aac55763260f83603aa3",
       "mode": "100644",
-      "bytes": 39249,
-      "sha256": "15359693c252c4c1b17376fc355502591e2f247975f0fb580b2d46a8349f6916"
+      "bytes": 39690,
+      "sha256": "50a5d4f9cd9e4af38366065ea1ad7ece0ba5391fd4b4576a481f02b3d41aae4f"
     },
     {
       "path": "app/src/CoupledStudyResultTables.tsx",
@@ -5305,10 +5452,10 @@
     },
     {
       "path": "app/src/appVersion.ts",
-      "git_blob": "e324edff521a1945ec9a418e6b21996095416f04",
+      "git_blob": "bc1a355f17130ad4b8c3224a6ed2fec2d1ee2a3a",
       "mode": "100644",
       "bytes": 188,
-      "sha256": "7dfcb40e323d3c68e5781b513e6519c1a75fa7da485ea4a2878d2f86dd5be5f0"
+      "sha256": "1867411f1a06c8dfa26e3230b55c87240b8564abd9bf6136f4b3b87a6e63e6df"
     },
     {
       "path": "app/src/assemblyAdmission.ts",
@@ -5370,8 +5517,8 @@
       "path": "app/src/assemblyConnectorLinks.css",
       "git_blob": "60fdc285c8d39967441b6a187c26a45f4bda9c1c",
       "mode": "100644",
-      "bytes": 11904,
-      "sha256": "67c5f2feda6b27cd20b3efc02988d539d847252d4c88f87445651753e7f6c23b"
+      "bytes": 11995,
+      "sha256": "105360502270fd2d1f0304e3fa0a3d636cef12bb8028884ece6ab66adf30cbbc"
     },
     {
       "path": "app/src/assemblyCopperBatches.ts",
@@ -5734,8 +5881,8 @@
       "path": "app/src/connectorGraphEditor.css",
       "git_blob": "c459500a4494b689fef046ec2df83f4ec67f6d8f",
       "mode": "100644",
-      "bytes": 7947,
-      "sha256": "03cf39f1b5fabab9d11867a5f079760112db9299b773cd9d49fc2c09f06e5326"
+      "bytes": 8016,
+      "sha256": "2220461b66f64ae63e5e77357df03b55465a7dac08afdcebd30f48a4ecb2f18d"
     },
     {
       "path": "app/src/connectorGraphModel.ts",
@@ -6385,8 +6532,8 @@
       "path": "app/src/multiboardAutolinkUi.ts",
       "git_blob": "c07b85c6bf9203094e814644661e64e4450d7753",
       "mode": "100644",
-      "bytes": 30298,
-      "sha256": "9667c25175a3935c4cadc0155819d0b07c143e6fdba85c75acab3a89e97dbfae"
+      "bytes": 30779,
+      "sha256": "cdf84bae68eab13dfd17dc389d7e5102ad86b1f08fb4ca6ba12e7e01f7f08b60"
     },
     {
       "path": "app/src/multiboardStudyEditor.css",
@@ -8665,10 +8812,10 @@
     },
     {
       "path": "docs/CAPABILITY_TUTORIAL_ATLAS.md",
-      "git_blob": "2c3cf760425146a2a0c91680b4d7395a31bb9be1",
+      "git_blob": "36d2acca6ef094c290bccd30273e2742115e6a3f",
       "mode": "100644",
-      "bytes": 9755,
-      "sha256": "4e1c96516d22850c3b3cbd872cd7cb9e69cfa0e6f405090adad501809ff7bb71"
+      "bytes": 9782,
+      "sha256": "176eb622aceae73b447f4b1e1bfec1403d57ea6b815c58cf24a7b2870b56427a"
     },
     {
       "path": "docs/CAPACITIVE_NETWORK_TRANSIENT.md",
@@ -8704,13 +8851,6 @@
       "mode": "100644",
       "bytes": 5792,
       "sha256": "9549ffc2821494d53ec97ad590a89171182877616193d68e75ef1c6ecf214e6c"
-    },
-    {
-      "path": "docs/CHARGED_PARTICLE_VACUUM_PLAN.md",
-      "git_blob": "bcb39a6ab08c87e32a816e8f9f4573ebcfa18b55",
-      "mode": "100644",
-      "bytes": 10731,
-      "sha256": "2da7e726b6ff82e289ebba63ac3ef86ed2f609c6507e519096038153a72d9d89"
     },
     {
       "path": "docs/CLI.md",
@@ -9110,13 +9250,6 @@
       "mode": "100644",
       "bytes": 11568,
       "sha256": "412ecc7e38e1e1b30bf582eb1f5cf32c47132c43aa5daa6b61d88a29a782c100"
-    },
-    {
-      "path": "docs/GENERAL_PHYSICS_AND_WAVE_OPTICS_PLAN.md",
-      "git_blob": "badca230fb2a6ef01165adf1fa34a0b7338da54b",
-      "mode": "100644",
-      "bytes": 17666,
-      "sha256": "aeb624923eaf34a1ef1e52aecec835342f6372a0c7cd94185b5b32b8b3e3938d"
     },
     {
       "path": "docs/GEOMETRY_DERIVED_SI_CHANNEL.md",
@@ -9574,13 +9707,6 @@
       "sha256": "f811a1cf63bd3ab831e6eaa2886e76e1ccebf894aa4be96cef5f1d2b895083a2"
     },
     {
-      "path": "docs/OPTICS_PHOTONICS_MATERIALS_PLAN.md",
-      "git_blob": "0a0e4885a8dba4831979ac72f3e86ee37c39f386",
-      "mode": "100644",
-      "bytes": 9267,
-      "sha256": "7b88b66908c9247532a484b4182db62df07040ee9f826ea472d1e0bbac9508da"
-    },
-    {
       "path": "docs/OWNED_DRILLED_PAD_DC.md",
       "git_blob": "4c5a26d8f03565ecd753655a30d96fcc7aae6b38",
       "mode": "100644",
@@ -9764,10 +9890,10 @@
     },
     {
       "path": "docs/PLATFORM_PACKAGES.md",
-      "git_blob": "07833391b13f9fdf4cd57330a24f74572e1e00d0",
+      "git_blob": "b4eb2e1cc0ec8a6fb93bd6c6a21537213f824ac2",
       "mode": "100644",
-      "bytes": 6177,
-      "sha256": "677d10ca5c53127685a0a1c947746f75c7c5f59a3136f18416d877cfbfec41c6"
+      "bytes": 5620,
+      "sha256": "2d8fac48c2ee460e95dba954acc2e9b05fd13c8f02c542cc3257181e8a3a305f"
     },
     {
       "path": "docs/PLOT_INTERFACES.md",
@@ -10484,41 +10610,6 @@
       "sha256": "9c8abffef946162e8d4281c4f24ec78c48930e336aae28362c2d2688205be44f"
     },
     {
-      "path": "docs/SPIKES_STUDIO_COLD_GPIO_VALIDATION_20261019.md",
-      "git_blob": "61939f1887efe6c406d145f39738882d97cbded8",
-      "mode": "100644",
-      "bytes": 9832,
-      "sha256": "33b8bafd5f13e3f96097cf5947ab92a1aa42ad485245ac9f7fb4237438466990"
-    },
-    {
-      "path": "docs/SPIKES_STUDIO_STARTUP_VALIDATION_20261019.md",
-      "git_blob": "70470fafcc45010d5628a6965a4eceb180182bb1",
-      "mode": "100644",
-      "bytes": 9771,
-      "sha256": "c02df67f0eef241ad3b4143839108e024cbd49b32ee6335e8a9c81a86e960745"
-    },
-    {
-      "path": "docs/SPIKES_STUDIO_WIRING_MODELS_VALIDATION_20261019.md",
-      "git_blob": "c3e035ff2ac3565b282137dbffd294ddaf941740",
-      "mode": "100644",
-      "bytes": 9378,
-      "sha256": "a419ee020a8fecabc3edbfbeb3ccc3024c7abb2a25d0edc9d6973c7119041e9b"
-    },
-    {
-      "path": "docs/SPIKES_STUDIO_WORKFLOW_VALIDATION_20261018.md",
-      "git_blob": "57735a8081652e79ea2be05c5c1847a76619d8a2",
-      "mode": "100644",
-      "bytes": 7796,
-      "sha256": "933d26beb220bed04cd8ecb0301bf69aa98585dae7df776d300ca4caac7360a3"
-    },
-    {
-      "path": "docs/SPIKES_STUDIO_WORKFLOW_VALIDATION_20261019.md",
-      "git_blob": "5ad36d4a97b7ef20f624cbef085b8542de022317",
-      "mode": "100644",
-      "bytes": 6761,
-      "sha256": "6713c40c0fe551b892f39252f0e45bab57415bb6c805d236c456f4e51a2e6da1"
-    },
-    {
       "path": "docs/SPIKES_TCAD_EQUILIBRIUM.md",
       "git_blob": "61cac564834c830ef86e1a65ecf208316525b671",
       "mode": "100644",
@@ -10597,10 +10688,10 @@
     },
     {
       "path": "docs/SUBSYSTEM_INDEX.md",
-      "git_blob": "2c9e29dcc149905a8ed73f7a90c82b3c61c2003e",
+      "git_blob": "6ee157f976b18a0694eb279bd4e30cf84150b90a",
       "mode": "100644",
-      "bytes": 104748,
-      "sha256": "ab1dba5c3658d1541333b7263b66d33ff74606b4bac9f85e3850580757bc0bab"
+      "bytes": 103953,
+      "sha256": "7690155ad29982b34b7c43ed4f7f1eceeb30a2b72bc06eec61df78953e97460f"
     },
     {
       "path": "docs/SUPPORT_REPORT_PRIVACY.md",
@@ -10811,6 +10902,13 @@
       "mode": "100644",
       "bytes": 3764,
       "sha256": "a87574a672f9621c574a2c72dbb4a6fe5c332cbe4d8a9903ff75e4a644b2a97a"
+    },
+    {
+      "path": "docs/WAYRICAD_QUICK_SUITE_CAPABILITY_MATRIX.md",
+      "git_blob": "d79a0bfb3e86460f0818be6d77a73d85f46bfa57",
+      "mode": "100644",
+      "bytes": 9737,
+      "sha256": "0242adc7be02788118a214677cac590cca701319da2a5339e202f09c3b1d95e2"
     },
     {
       "path": "docs/WEBVIEW_GUARDS.md",
@@ -11744,13 +11842,6 @@
       "sha256": "9e34d931dae6ddeffdaa6c290078c3a112fb28bc66e1505d8c46f154fea3b89f"
     },
     {
-      "path": "docs/multiboard_em_acceptance_20261001.md",
-      "git_blob": "2a76666e8bb20c99e3327e7a94de8b2f4868534c",
-      "mode": "100644",
-      "bytes": 5029,
-      "sha256": "c39e08a2410b1a329401b0ea607de17ba57bbce25ff1f6116a5cc3de06f7bec8"
-    },
-    {
       "path": "docs/parity-capability-backlog-v1.json",
       "git_blob": "eadc39b680bf23267758256587c622272e6eb2ad",
       "mode": "100644",
@@ -12087,13 +12178,6 @@
       "sha256": "0a2ac3346ba3771c26aeb5db906270c56d458b23e42817b10881ec4feb2f765d"
     },
     {
-      "path": "docs/validation/ASSEMBLY_ELECTROTHERMAL_20261004.md",
-      "git_blob": "1db29e7d04b24e494ddbf7f786ec18e028e53103",
-      "mode": "100644",
-      "bytes": 3817,
-      "sha256": "9cfa9a01da56df410f8ac9eecf4f724008a1d7fe5efb1caf5dc376e5c84dbfc4"
-    },
-    {
       "path": "docs/validation/ASSEMBLY_FIELD_20261004.md",
       "git_blob": "938f0a3cd9784712ade9ec65a2d575fff6b114cd",
       "mode": "100644",
@@ -12106,13 +12190,6 @@
       "mode": "100644",
       "bytes": 3871,
       "sha256": "647e2609d8098dc731c2ca8da3ce121a56bf74b5cb93b13244d8a346078d12ab"
-    },
-    {
-      "path": "docs/validation/ASSEMBLY_RENDERING_AND_TOOL_DOCK_20261003.md",
-      "git_blob": "d9bb57645f069e0ff71b66a6b0e025963d22c1f9",
-      "mode": "100644",
-      "bytes": 5888,
-      "sha256": "6e2c51d3cc37373493cff075676431b70fe7553282df7bb12151b0715d8b9550"
     },
     {
       "path": "docs/validation/ASSEMBLY_STRUCTURE_STUDIES_20261004.md",
@@ -12143,13 +12220,6 @@
       "sha256": "a8709daa254151636ed1262486f15dd39942bc66bd897c3c90906264b07127a9"
     },
     {
-      "path": "docs/validation/ASSEMBLY_THERMAL_VOLUMES_20261006.md",
-      "git_blob": "6c25c05266b128ea88f1e2cdd56d88ab952f62bf",
-      "mode": "100644",
-      "bytes": 3251,
-      "sha256": "a6e50dd23b19bac53f4a6806ef287e48443ec923c6a8f1d06b617fad63f1e20d"
-    },
-    {
       "path": "docs/validation/ASSEMBLY_THERMOELASTICITY.md",
       "git_blob": "2d30a15026cc07e4634b1ac367f1a9e36a5eff01",
       "mode": "100644",
@@ -12169,13 +12239,6 @@
       "mode": "100644",
       "bytes": 9816,
       "sha256": "63f5bdeccbe62f0fbd10b3059f5ef1231356c8d8cfee2dcc81c5bab50c5a5dd8"
-    },
-    {
-      "path": "docs/validation/BOARD_REPAIR_CONTACTS_AND_REPLAY_20261019.md",
-      "git_blob": "d004c20d38d39e499b411ee9edc4703347920a91",
-      "mode": "100644",
-      "bytes": 7063,
-      "sha256": "53dae2d465c974366c4c383c372cddf23322476a1bdb833819a49edc9b90d613"
     },
     {
       "path": "docs/validation/BUCK_LOCAL_INCREMENT_RECOVERY.md",
@@ -12381,20 +12444,6 @@
       "sha256": "11aaabd3cdf5e964311bd33018bcda51435e8a6d72a81237c6be58f98d4c367f"
     },
     {
-      "path": "docs/validation/HARNESS_ENGINEERING_20261009.md",
-      "git_blob": "b062a3f31876b6dfd8cc4c47da4ee833163010c2",
-      "mode": "100644",
-      "bytes": 4171,
-      "sha256": "757a9f20357524051f067206f707b35caaf8018de3bb2e5af8afb472bbee3b0d"
-    },
-    {
-      "path": "docs/validation/INTERNAL_AIRFLOW_20261009.md",
-      "git_blob": "65eb69fa5d753fd02d3f853f38ce33ff4576a011",
-      "mode": "100644",
-      "bytes": 2558,
-      "sha256": "3129e7f94b073e9f455aecfa4d995cc62a56bb2c106cb2ca13ced0bebf9f61da"
-    },
-    {
       "path": "docs/validation/INTERNAL_CFD_DEVELOPMENT_20261020.md",
       "git_blob": "e7f9f033e8224517cca169771051f2c45f3b6efa",
       "mode": "100644",
@@ -12421,13 +12470,6 @@
       "mode": "100644",
       "bytes": 10936,
       "sha256": "0b976f458e9c026420c3a75a7a1e87f0995023e28a521cf36aff3382d8a733c7"
-    },
-    {
-      "path": "docs/validation/LARGE_VIEWPORT_RESPONSIVENESS_20261020.md",
-      "git_blob": "cbda9b4bdc34376dcd9a4280061f8de1449d0092",
-      "mode": "100644",
-      "bytes": 9984,
-      "sha256": "51cafd64ce1d5e03def71aad2e432e61e7ee2138ede8174e1e219bce5d9799e7"
     },
     {
       "path": "docs/validation/LAYER_ISOLATION_20261005.md",
@@ -12486,25 +12528,11 @@
       "sha256": "06c2cb43d06cf1e4cc89504a547f321542de50bb4cfff2d4f74663c1fa746100"
     },
     {
-      "path": "docs/validation/MULTIBOARD_RENDERING_20261001.md",
-      "git_blob": "9efe971fbd79e6c92a495766503e92b612a30875",
-      "mode": "100644",
-      "bytes": 2401,
-      "sha256": "7373961f961ab124d2b7314279adf21250d569672faddb7fcaae5d7fd46c0ba5"
-    },
-    {
       "path": "docs/validation/MULTIBOARD_SETUP_WINDOWS_20261003.md",
       "git_blob": "50bcb32f9ba911d62d9d6945735ac170e46ea14b",
       "mode": "100644",
       "bytes": 3367,
       "sha256": "dbebedfdbbc228844bae33b6558d55d51860a27ca52d5d5d6ff143d3b400d1e5"
-    },
-    {
-      "path": "docs/validation/MULTIBOARD_UI_RENDERING_20261002.md",
-      "git_blob": "c931b98dc65b8c2e1f45c51edcbc893291812e0c",
-      "mode": "100644",
-      "bytes": 2874,
-      "sha256": "d3991a171f6eee4fb8939da62e307ab2ac6ee223033cd307facb6a1b378afd96"
     },
     {
       "path": "docs/validation/MULTIBOARD_WORKSPACE_20261003.md",
@@ -12563,25 +12591,11 @@
       "sha256": "7889226facf0b2d2238a97ec80d789109c6c19487d5b708279bbb2691f90515d"
     },
     {
-      "path": "docs/validation/NATIVE_OPTICS_REFERENCE_20261021.md",
-      "git_blob": "703ee4fcbfac5d5be3e5578c705ba99d687e18b1",
-      "mode": "100644",
-      "bytes": 6682,
-      "sha256": "28ca418f4c989bd914ae3e027dcb78bad32380195a0cb23fd4cdd5e737a6db82"
-    },
-    {
       "path": "docs/validation/NATIVE_OSDI_CALLBACK_BOUNDARY.md",
       "git_blob": "c06e707ac3f1384bf0b3f54f5bc0c4dcd65c6c73",
       "mode": "100644",
       "bytes": 2307,
       "sha256": "527364d58df6773a64008316a62beef9f15cb64a3958e42c141b99d6d7086f31"
-    },
-    {
-      "path": "docs/validation/NATIVE_PARTICLE_REFERENCE_20261021.md",
-      "git_blob": "e0ce22f547fc86ba4932b2c967b90fd97062beff",
-      "mode": "100644",
-      "bytes": 8820,
-      "sha256": "2aab7ab4ce6b8d43710b777ef87955fd877744f3b9dccda1857fd53a02a20aed"
     },
     {
       "path": "docs/validation/NATIVE_PERIPHERAL_TIMING_20261020.md",
@@ -12745,13 +12759,6 @@
       "sha256": "40642e03a578f2eafa4ec689ff989d7c0a68beba0f98abdc081a1313cfaca082"
     },
     {
-      "path": "docs/validation/PI_ENGINEERING_20261009.md",
-      "git_blob": "6f9d5390922a78842bfdd7fd631d7d7f0a039e8d",
-      "mode": "100644",
-      "bytes": 4604,
-      "sha256": "3ba48de6c1b1a2e48ff89963cdf9361b074d7a29b0ba9315d6981187cd65493a"
-    },
-    {
       "path": "docs/validation/PROVISIONAL_PI_SI_OPENEMS_INTERNAL_20260928.md",
       "git_blob": "ec3cb801b68c419e315c08ef0b8f4f617e56fe12",
       "mode": "100644",
@@ -12773,20 +12780,6 @@
       "sha256": "692029fa1b53fadd10ea2bb9d8253616849bda319075e0fbe486e4036d8c8005"
     },
     {
-      "path": "docs/validation/PYTHON_INTELLISENSE_AND_CONTROLS_20261004.md",
-      "git_blob": "9985b44a4afc1e8282a6334ed515ec31c3a05d07",
-      "mode": "100644",
-      "bytes": 3560,
-      "sha256": "4afee94b89c0ec8dd7fda37bb093b65d9917ff0358b4484811ac7d6a0f3f28ed"
-    },
-    {
-      "path": "docs/validation/PYTHON_WORKSPACE_20261003.md",
-      "git_blob": "701f51d3ebbca067a052a8776f1ae59c9bbcd9d2",
-      "mode": "100644",
-      "bytes": 4066,
-      "sha256": "ffb93f2ed8f042b5f55ee34d87a6d252871ecd04d0ec236f18929150e1d35a1c"
-    },
-    {
       "path": "docs/validation/RELEASE_040_ASSET_AUDIT.md",
       "git_blob": "d02f4f49fcb71e6db64a37e2f556d568c486da8e",
       "mode": "100644",
@@ -12801,20 +12794,6 @@
       "sha256": "cbf5dec8d360ce14ebe073b62957a63c36562dd08a4fa4e95e174579e125ada3"
     },
     {
-      "path": "docs/validation/REPORT_PRESENTATION_20261003.md",
-      "git_blob": "2e2bcaf4629ba994dac6d7953983fcaba79fce82",
-      "mode": "100644",
-      "bytes": 4087,
-      "sha256": "1feb9a234436b11f6f5716e64c5b045d1b9569ab7a2eb3abd254705d651ce1bd"
-    },
-    {
-      "path": "docs/validation/RETAINED_PCB_PROFILER_PERSISTENCE_20261013.md",
-      "git_blob": "a25b56adf5276fd265cfb61e97919a979a91351e",
-      "mode": "100644",
-      "bytes": 6346,
-      "sha256": "158edcd0627cc4dd81d48775bd436b165ae05b28f6f83c1c1853ce27fb3ef1fb"
-    },
-    {
       "path": "docs/validation/SAS_ENGINE_20261006.md",
       "git_blob": "46953c45d10b40a826963451389557c7ea1244ba",
       "mode": "100644",
@@ -12822,25 +12801,11 @@
       "sha256": "0257f4a1641afcde128afe815bff8e6468ed5f37d3317a6f1c081da4714e26fc"
     },
     {
-      "path": "docs/validation/SI01_CANDIDATE_STUDY_20261019.md",
-      "git_blob": "4d45e9558fc9bc200721ca0ddf583e726a828a43",
-      "mode": "100644",
-      "bytes": 5055,
-      "sha256": "a4d2cf14fcd405b2ad385a2ad4e56d09f52a48e44af45fa78def3dd21aad3045"
-    },
-    {
       "path": "docs/validation/SI02_COUPLED_CASCADE_20261020.md",
       "git_blob": "0c8082c51ff3477d44761a2415891a632e0d30cf",
       "mode": "100644",
       "bytes": 6693,
       "sha256": "888ce0bad2cfbcf5684e5b29161eed2947dfa93815fb0b199f878de3e028c59b"
-    },
-    {
-      "path": "docs/validation/SI02_COUPLED_PAIR_20261020.md",
-      "git_blob": "d8018821c8ce6efbb279d79abc051cb6764f4fec",
-      "mode": "100644",
-      "bytes": 5267,
-      "sha256": "83a51a3f3774987ef11e8710878eb5c7671e055a5685ec7d67697ca9fb72f429"
     },
     {
       "path": "docs/validation/SI02_COUPLED_STAR_20261020.md",
@@ -12911,13 +12876,6 @@
       "mode": "100644",
       "bytes": 7147,
       "sha256": "f9e2c9261964304f43ac3697bd387af12532898285a0b27ed01009e7506ed2ff"
-    },
-    {
-      "path": "docs/validation/SI02_TERMINATED_PAIR_20261020.md",
-      "git_blob": "3d83162aa6f12ce3d2505b2313a330e34e9a9d0b",
-      "mode": "100644",
-      "bytes": 5199,
-      "sha256": "24ed8ea3e3c77680d3f15de5214f1bb124ae7a31930c2cf314109428d3d114eb"
     },
     {
       "path": "docs/validation/SI07_CAPACITIVE_NETWORK_TRANSIENT.md",
@@ -13032,13 +12990,6 @@
       "sha256": "8c3598442a19bed153aca2ac6d63e9c27aeb658315d2c980f5031d178b4f0b77"
     },
     {
-      "path": "docs/validation/SPIKES_PDK_TCAD_NATIVE_20261013.md",
-      "git_blob": "240c5351205bea5a6704a14fee783d4606971ad0",
-      "mode": "100644",
-      "bytes": 2820,
-      "sha256": "a22ec288a9cf3f797d82495d679c0e90ff1b0286320fc83b4b16f46a473f3618"
-    },
-    {
       "path": "docs/validation/SPIKE_CHART_FLEX_UPDATE_VALIDATION.md",
       "git_blob": "ea53d59febbaff780558bc0700c57ad200228acf",
       "mode": "100644",
@@ -13065,13 +13016,6 @@
       "mode": "100644",
       "bytes": 2848,
       "sha256": "634b924c6c9f575753fcc9ad501ba02b90ef8e65c581151bad839509aee37e27"
-    },
-    {
-      "path": "docs/validation/STUDY_MANAGER_UI_20261003.md",
-      "git_blob": "4778b739b161aef52a6e53168eb7272a895b6912",
-      "mode": "100644",
-      "bytes": 2877,
-      "sha256": "eff3028777b2760918d60f5d94f90e20a566d6e1c12f44b57ef28466cbb48fbc"
     },
     {
       "path": "docs/validation/THERMAL_3D_PRESENTATION_20261010.md",
@@ -13135,20 +13079,6 @@
       "mode": "100644",
       "bytes": 2854,
       "sha256": "6f1d1bc7548b390c5adc4ce58a7f2695e7d5147149bebbb6da0a5650267182d1"
-    },
-    {
-      "path": "docs/validation/WORKBENCH_REPORT_NOTIFICATIONS_20261003.md",
-      "git_blob": "4f21cd3428f238a40c4263010f8145f9b2028ea5",
-      "mode": "100644",
-      "bytes": 3948,
-      "sha256": "f0a9a35c62a38d89cea88120389badf6b6081628c6d3f2505fe3dd990a2137ea"
-    },
-    {
-      "path": "docs/validation/WORKSPACE_SHELL_GAMMA_20261018.md",
-      "git_blob": "042a2a6381f12ac5df9be7048c8e857f67d74b83",
-      "mode": "100644",
-      "bytes": 11380,
-      "sha256": "4bd0c2f76aebc876708c500bd0ea6cbbce105791041f58161c961e7902b6b364"
     },
     {
       "path": "docs/validation/ebrake-aout1-hybrid-peec.json",
@@ -21867,10 +21797,10 @@
     },
     {
       "path": "examples/README.md",
-      "git_blob": "d6da94ba0c1c90d63e5a68760e656ce83c27bcca",
+      "git_blob": "544c72cc332d1f55dfc091bb298ef909d94f4765",
       "mode": "100644",
-      "bytes": 3808,
-      "sha256": "9b3178905e649d39223c29232080cfce7d972c586a82987756f0e2fffe30cc75"
+      "bytes": 4322,
+      "sha256": "930fb91cd81573431e8a7ecd88e5751473121374c642b35f7a531831945cf5da"
     },
     {
       "path": "examples/actuator/electrostatic-force-map.json",
@@ -23463,10 +23393,10 @@
     },
     {
       "path": "examples/high_speed_si/field/run_interboard_field_capture.py",
-      "git_blob": "5eec2bb542902c82021ecbc12cb282d50d9a9b86",
+      "git_blob": "72b919c07279b5b3b5360273e27877a347d62849",
       "mode": "100644",
-      "bytes": 15550,
-      "sha256": "7fce30999b4c8a881b48acd0a156b370189ee0ede5f90ae8e3aab54e09ceea32"
+      "bytes": 15570,
+      "sha256": "84a6df7be26765d8ab2a32c3bde951d91a63ba7439ac7e7df4cd97baf1136dcf"
     },
     {
       "path": "examples/high_speed_si/harness/README.md",
@@ -23962,8 +23892,8 @@
       "path": "examples/multiboard/harness_power_si/example_b_harness.py",
       "git_blob": "59f8778e1bb6038b86267f734a29c3ca8225c833",
       "mode": "100644",
-      "bytes": 6985,
-      "sha256": "a67f01642fc8c8cd920b464c75850f6bbebf38eb36ab52be92d4d0c6d24af3c6"
+      "bytes": 7126,
+      "sha256": "b634ea5fd9413a256f833f43b7a4b808d3ff0dd42eae7741dac318747cbc0890"
     },
     {
       "path": "examples/multiboard/harness_power_si/harness_applied.json",
@@ -23990,8 +23920,8 @@
       "path": "examples/multiboard/mezzanine_power_si/example_a_mezzanine.py",
       "git_blob": "94a098e727f2eadea6933b3f9b6955393701be85",
       "mode": "100644",
-      "bytes": 8272,
-      "sha256": "7ab1f205e1ef16b98714c31f44e0f13f9cdd3adaeea69ea484289b0c728ae5d3"
+      "bytes": 8418,
+      "sha256": "ab00d125da6de18b529369393cf967b922f02802468b11f9fbbc4aa3c90ec5e9"
     },
     {
       "path": "examples/multiboard/mezzanine_power_si/mezzanine_applied.json",
@@ -24190,6 +24120,48 @@
       "sha256": "3041dea1c7b8db2f0b205309d85ce090c86ae63f9afa89d761b825fa3bc398d6"
     },
     {
+      "path": "examples/packages/balanis_245ghz_inset_patch.spike",
+      "git_blob": "691a41f88df6c136ceed6a10d15dc37ef8c6f1c0",
+      "mode": "100644",
+      "bytes": 139690,
+      "sha256": "025619ec178ace42669f1e78321af0815aca4438aec3bc1e4b85eefbcfda1573"
+    },
+    {
+      "path": "examples/packages/esp32_airflow_thermal.spike",
+      "git_blob": "4c4e45ce1d42768bf8c1af6e164fee2e19bc129f",
+      "mode": "100644",
+      "bytes": 1581438,
+      "sha256": "08f8d4eb8f6bd73e804a6513848644a979411fa8a4e14367c0c2033f5ec6f559"
+    },
+    {
+      "path": "examples/packages/harness_power_si.spike",
+      "git_blob": "5e3069e0a5d978201b3e15a40a496277d6f09ac6",
+      "mode": "100644",
+      "bytes": 36480,
+      "sha256": "a7308c153c54f48ec043d89041e44255904c466b47e0c7239025490b566d69c0"
+    },
+    {
+      "path": "examples/packages/mezzanine_power_si.spike",
+      "git_blob": "93c79770d5ec1575fe0bcbaca2f8eec95999d8a1",
+      "mode": "100644",
+      "bytes": 57088,
+      "sha256": "21a8610432027d2a714e93f873644a8c8f430d5a6b189c24de4c6dc459e29fe7"
+    },
+    {
+      "path": "examples/packages/patch_on_mast_structural_interference.spike",
+      "git_blob": "2abab2854870c72730a226b3e32e762eb1a387ca",
+      "mode": "100644",
+      "bytes": 229163,
+      "sha256": "9dec765cb8cb937e0d661534d4c6b8abbd046a9c90bac9a3f3f8f717a5f908d3"
+    },
+    {
+      "path": "examples/packages/usb_pd_buck_thermal_pi.spike",
+      "git_blob": "308b131f5bc98754a1963a5b2ceca288ddb44bfd",
+      "mode": "100644",
+      "bytes": 10783,
+      "sha256": "a4564ac600b4c751a791786b9cb9df6ee4af5568bc8ba30ca7c43196f5ac3b6b"
+    },
+    {
       "path": "examples/parallel/harness-batch.json",
       "git_blob": "81404751aa84bde02cc92f5cda0d191b3452dff8",
       "mode": "100644",
@@ -24284,8 +24256,8 @@
       "path": "examples/public_benchmarks/balanis_245ghz_inset_patch/run_balanis_patch_emerge.py",
       "git_blob": "8d7bdeba0af001e872cf434a985b1e43ddf236f5",
       "mode": "100644",
-      "bytes": 4392,
-      "sha256": "151a71752e974ec818100cd203aaf8735f86d8e3b1293bfe46978a01202dbc41"
+      "bytes": 4510,
+      "sha256": "02da2064f67132c5045839fb944f97a788eac8530599e833f5f4ba015dc9985c"
     },
     {
       "path": "examples/public_benchmarks/opensource_usb_pd_buck_pcb/README.md",
@@ -24298,8 +24270,8 @@
       "path": "examples/public_benchmarks/opensource_usb_pd_buck_pcb/run_usb_pd_workflow.py",
       "git_blob": "2ac913e95d2cdbe3c4757fffb45731a256020efc",
       "mode": "100644",
-      "bytes": 9404,
-      "sha256": "77d48e8e991b2911e1d5f8a2986475cd79a86da2b3d2accc1391af3ae389cbd7"
+      "bytes": 9605,
+      "sha256": "c70adc6e07b98eb960f91978dcfe152a44ffc9e0fc2568bf032a5858e6e5f15a"
     },
     {
       "path": "examples/public_benchmarks/opensource_usb_pd_buck_pcb/usb_pd_buck.kicad_pcb",
@@ -24326,15 +24298,15 @@
       "path": "examples/public_benchmarks/patch_on_mast_structural_interference/mast_reflector.step",
       "git_blob": "5fa10b112650ad72580d2a25564ae0a359d8204c",
       "mode": "100644",
-      "bytes": 15505,
-      "sha256": "f2eaf43acbe0e1ae6dddcb0e53d9ae704b214cc1bf9973a1a9dbd35c9ae48c43"
+      "bytes": 15921,
+      "sha256": "0aff1dd22a172342146222f636c54dc67896b79f47fba025d3558a1a6b46780f"
     },
     {
       "path": "examples/public_benchmarks/patch_on_mast_structural_interference/run_patch_on_mast_interference.py",
       "git_blob": "bab9537cd0f4836181f707289ac1a9bdc5b6bc39",
       "mode": "100644",
-      "bytes": 5128,
-      "sha256": "5b9c66d3b2fb72c0ec220d0f8183e6250ad26de720745eb8b16c1eb503156a1a"
+      "bytes": 5262,
+      "sha256": "c27c18e75bbdaa0ed6835a44297536da5b8bd42177b0bed0b8513c5e832195c0"
     },
     {
       "path": "examples/rlc_energy_ledger/run_energy.py",
@@ -33088,10 +33060,10 @@
     },
     {
       "path": "python/spike_core/__init__.py",
-      "git_blob": "09c570ab1170c1e33a3ffbe6f0cd41b5c7ae8172",
+      "git_blob": "1a403d0f97877bc9fa72ae87a6b0711e31a4906e",
       "mode": "100644",
       "bytes": 3174,
-      "sha256": "b296fb2d1836120736cb88d96f4f6ef54ae8818e5ecd45386ae6902a41550a26"
+      "sha256": "ccf2b2916fbbf686760036056b1657d2fcc1ccf0c0e7874dd947f2d7a152fae5"
     },
     {
       "path": "python/spike_core/__main__.py",
@@ -33571,10 +33543,10 @@
     },
     {
       "path": "python/spike_core/boundary_spatial_index.py",
-      "git_blob": "fe6dc7ea0ad38cef168c64db2ff9a7ee9b3b84ef",
+      "git_blob": "1def7219df9bbb393388a1d955b685f892c697aa",
       "mode": "100644",
-      "bytes": 9965,
-      "sha256": "b4960b763b186fa2430089d80f7fbaad0755ad59772691927e40cd68a57b4b50"
+      "bytes": 10294,
+      "sha256": "e6627b4069b76216a3a4df560b9d2170d6cdf60fb318c9fc19fc6d5ff61ca549"
     },
     {
       "path": "python/spike_core/calculix_deck.py",
@@ -33669,10 +33641,17 @@
     },
     {
       "path": "python/spike_core/cli.py",
-      "git_blob": "c7364a00bb1f50b80d6fe6e8837bb39846127298",
+      "git_blob": "e185e6a90b151053a439c67f10d4375943a7472e",
       "mode": "100644",
-      "bytes": 122626,
-      "sha256": "923bff3b93e95cb80e195e3500892fd7e0068d5d912e473fc3641833f2794996"
+      "bytes": 122876,
+      "sha256": "c2cc99151044d415b14de15cdb41151dde952d232eb0342d696809a522c1b59d"
+    },
+    {
+      "path": "python/spike_core/cli_refined.py",
+      "git_blob": "dc27ed49b5843cec85c9ebc2361336653349279d",
+      "mode": "100644",
+      "bytes": 20880,
+      "sha256": "610af91d121b1a5f01b32cdf8415577839682cc38b43b2eb495b2a2e35523dd6"
     },
     {
       "path": "python/spike_core/cluster_cli.py",
@@ -34075,10 +34054,10 @@
     },
     {
       "path": "python/spike_core/elmer/thermal_case.py",
-      "git_blob": "197901dbf021b391fa4a2e829c961d45bc50587b",
+      "git_blob": "06719b0a42b56cbbcf013d21da7cf0da3e7a55a6",
       "mode": "100644",
-      "bytes": 20753,
-      "sha256": "1ca9b7719a48ceb9045031bbb5609d06d77f1c8e34e5c8a14a33895c55dc5b13"
+      "bytes": 21378,
+      "sha256": "50142b664e8db68e46067c3b31580083b42cc23fd0813b0f8af7bc3b29ad8121"
     },
     {
       "path": "python/spike_core/elmer/thermal_result.py",
@@ -34333,11 +34312,18 @@
       "sha256": "500664eca6e0731a8488ad4f8b12239a62ea772e2215e15231b32f85e7898d1a"
     },
     {
-      "path": "python/spike_core/filled_copper_path.py",
-      "git_blob": "d1599fc254fb0e186e6404efcd1afdc1ae70f6cf",
+      "path": "python/spike_core/filled_cell_regions.py",
+      "git_blob": "47a768db67ae788afded25cb78e40f1934a5e75b",
       "mode": "100644",
-      "bytes": 25044,
-      "sha256": "aa2d6f2d234c04b1ef4e8c24d4419eb5f613bee9191cea2e246166aaccabccbe"
+      "bytes": 8990,
+      "sha256": "3fb5eaf0933b4d3d6b89d2273e3c5e0c145b4b24e7e91952f973a4ff2550f014"
+    },
+    {
+      "path": "python/spike_core/filled_copper_path.py",
+      "git_blob": "71317d0410250f1c4ae7918f061c41624f5b6147",
+      "mode": "100644",
+      "bytes": 25761,
+      "sha256": "ea265d58c35e18e18e47b5461bd9f34d38ba2b266dc09484545299c01ea24e79"
     },
     {
       "path": "python/spike_core/freecad_assembly_export.py",
@@ -34425,10 +34411,10 @@
     },
     {
       "path": "python/spike_core/gmsh_extension_runtime.py",
-      "git_blob": "2461de941ed146ad5613d32c3a0f247b502776d0",
+      "git_blob": "46511f5a39b5ad4a1211debf01fd12fd15e5f4f7",
       "mode": "100644",
-      "bytes": 6327,
-      "sha256": "cc8d1fd57d1aabbb49d50d5f1913566c4d4e842889b2b84266cf3aa289495eee"
+      "bytes": 6882,
+      "sha256": "9ceb0cfcc81c9861a0338f3736699e961a6ea938287eb2ed3615cadc2ea8fb47"
     },
     {
       "path": "python/spike_core/gmsh_occ_mesher.py",
@@ -34537,10 +34523,10 @@
     },
     {
       "path": "python/spike_core/hybrid_mesh.py",
-      "git_blob": "dd5374700dfb733c57a4c0bb069ee1b5496b8c60",
+      "git_blob": "f87ac88e6df8286eff8ea655d25440261b57ccae",
       "mode": "100644",
-      "bytes": 125904,
-      "sha256": "9b4b6fa492c91f536da1258235002f768806f3d828609202b79dd610a80fbc2e"
+      "bytes": 132212,
+      "sha256": "20a9007892cc8be0aad8e82c83568c05fc2d6a36a994470d3b018e0d3ff36505"
     },
     {
       "path": "python/spike_core/hybrid_owned_copper.py",
@@ -34698,10 +34684,10 @@
     },
     {
       "path": "python/spike_core/local_mesh_controls.py",
-      "git_blob": "c195704f395d8b74680493dca516aa86fb1265c2",
+      "git_blob": "90dfffc564cca2ffb252005dfd19129a7085f183",
       "mode": "100644",
-      "bytes": 5697,
-      "sha256": "f201fcfae06d95a86bc3148fb2d7799d9fc0f9d87f0b0b5d0f6a1fa9ad6dd269"
+      "bytes": 6549,
+      "sha256": "e8231bebdfe3af3478b9df8524e58d8f19ebe16c546b1891d2a179e78424db7d"
     },
     {
       "path": "python/spike_core/loop_parasitics.py",
@@ -34830,6 +34816,13 @@
       "sha256": "b7e962a0a722896f16d9d274dffd12c359fb3caf63b96cc44add87fa59826781"
     },
     {
+      "path": "python/spike_core/mcp_refined_tools.py",
+      "git_blob": "985b474a3ace8f05a79bb97975cf528a9d1ce013",
+      "mode": "100644",
+      "bytes": 31999,
+      "sha256": "6a6423789a02d4fc4c4dac8ad005194ec7c6b948b93cb5d79e5f0ef9b754d68b"
+    },
+    {
       "path": "python/spike_core/mcp_resources.py",
       "git_blob": "c16f12a51a0485c5e05b8dcd8f3d7ce94fc017c3",
       "mode": "100644",
@@ -34838,10 +34831,10 @@
     },
     {
       "path": "python/spike_core/mcp_server.py",
-      "git_blob": "0c92ba358532739ace70f755750681bdc70be326",
+      "git_blob": "f255686fb8179f6617729e58e96cd81defe6802c",
       "mode": "100644",
-      "bytes": 29825,
-      "sha256": "1fcf3c915d8ff6aa1d11b04048e2ef72579e58eb5f6715ae68cd3f1b17b2ef63"
+      "bytes": 32807,
+      "sha256": "e4fcc07fad6f9bcde51033540fd3a60c6b9047d1dfe715a9aa77a1f7c9ac3d84"
     },
     {
       "path": "python/spike_core/mcp_spider_tools.py",
@@ -34931,15 +34924,15 @@
       "path": "python/spike_core/multiboard_autolink.py",
       "git_blob": "8f0c03054ead634cfbb1a174eba2004b75e57bcb",
       "mode": "100644",
-      "bytes": 29236,
-      "sha256": "880809578dd979b30dd0f26eb43f638a50d77f4dc7474b3dc2f0138099f4563f"
+      "bytes": 29908,
+      "sha256": "af085300b389c66c266d9bc0f0abc6de31e15073ce777e6632ccfcaf9c284268"
     },
     {
       "path": "python/spike_core/multiboard_autolink_cli.py",
       "git_blob": "6f944798ac2a5d1bd6142349483c5d513b0b1ada",
       "mode": "100644",
-      "bytes": 10528,
-      "sha256": "b8b47c322bcd849bf2f6c0e1bc662d638a500f70680c1a467040ac2f216e99cb"
+      "bytes": 10767,
+      "sha256": "dc8c0f07ffc548ce6fe6287704a856714bb1df6088c59f3a5c0a387a93302c15"
     },
     {
       "path": "python/spike_core/multiboard_circuit.py",
@@ -35139,10 +35132,10 @@
     },
     {
       "path": "python/spike_core/openems_assembly_geometry.py",
-      "git_blob": "7f3f35757b56c829065b1316339ef54298e7b76a",
+      "git_blob": "c4cadd723b43e8aeec7d995b3ccb5e9305a31b7f",
       "mode": "100644",
-      "bytes": 6989,
-      "sha256": "4834d57701a85c702777a7505c25e85ca7bb534e4ba8f3a1318b36b1508eff44"
+      "bytes": 7016,
+      "sha256": "824225be20d8ef9a2f7a3aa3ea0ca6bfc93481e4c0a28358a4fd38f717eb49d4"
     },
     {
       "path": "python/spike_core/openems_benchmarks.py",
@@ -35747,6 +35740,13 @@
       "sha256": "a844529ecb1d3bdebd7b8230205397f55446e128ff6453d275f7aa1121cae514"
     },
     {
+      "path": "python/spike_core/quick_suite_bridge.py",
+      "git_blob": "d82c10ba10d456f139d5aae779ed2866f25e750f",
+      "mode": "100644",
+      "bytes": 15267,
+      "sha256": "baf3f78a8911783bb5a2d35dcaefff31884476e9519b6e6dcb6e102374ec8f54"
+    },
+    {
       "path": "python/spike_core/reference_plane_antipad_geometry.py",
       "git_blob": "fb0918c2c1c2523031f37fa1e953923d7445ee5c",
       "mode": "100644",
@@ -35986,10 +35986,10 @@
     },
     {
       "path": "python/spike_core/service_assembly_field.py",
-      "git_blob": "605e689190ca8dd773ecc5b95cb65a223c006d20",
+      "git_blob": "601aa5e68f7c42a7f6e3b0b95822a0d18faed571",
       "mode": "100644",
-      "bytes": 9497,
-      "sha256": "cbcf3d1bba8230feca6f38a6bee35679004c8c4b445a9e193fc1fe3a32e953a0"
+      "bytes": 9524,
+      "sha256": "f0e6da820da51ea756a6fc5450617dd08b200efeba27b75b602cf20c7eaf5c1f"
     },
     {
       "path": "python/spike_core/service_assembly_handlers.py",
@@ -36476,10 +36476,10 @@
     },
     {
       "path": "python/spike_core/source_filled_boundary.py",
-      "git_blob": "40f14a7d358e76681833c0bee893d3a3b0c93636",
+      "git_blob": "e3e456a1cdd75cc77d21a23d0f8bc2dd7fbc10fe",
       "mode": "100644",
-      "bytes": 9313,
-      "sha256": "8e8d338c99a37bc8af99c6aee60041baccab411bf1f0b3bf81c99eaad2ebbfaa"
+      "bytes": 9489,
+      "sha256": "f332ba02103032cfe90a85ebaf2e9ceb098dd8282c9f0053f3d31cd885555adf"
     },
     {
       "path": "python/spike_core/source_package.py",
@@ -36713,6 +36713,13 @@
       "sha256": "f70c38d3e432ddeadee0397b6c4cb7bdc3fafbce8605a47367cf16798b440ee8"
     },
     {
+      "path": "python/spike_core/spike_package_io.py",
+      "git_blob": "53496edea942978c286cd5c75c47f8f14e193904",
+      "mode": "100644",
+      "bytes": 22911,
+      "sha256": "5abe6a0eb4e213910a69c3c7ffab95b82f8dbc2c3101835c51fc5f754797101e"
+    },
+    {
       "path": "python/spike_core/spikes_layout_adapter.py",
       "git_blob": "24bc0b8bbc93187f2e41b5c9427c8e4bd525cb5e",
       "mode": "100644",
@@ -36907,6 +36914,13 @@
       "mode": "100644",
       "bytes": 19434,
       "sha256": "1b8b53aff3a306b42ebeef55ae605e17e4337e45941a437e0a21d69b794f176f"
+    },
+    {
+      "path": "python/spike_core/track_junctions.py",
+      "git_blob": "f266e4e28e636fbd70fb6cd13bffb04542906ab4",
+      "mode": "100644",
+      "bytes": 2569,
+      "sha256": "e4d3f523df200888c35c80665cd1d235e0556463cbd27f41b31bcdabffa16478"
     },
     {
       "path": "python/spike_core/transient_diode_field.py",
@@ -39871,10 +39885,10 @@
     },
     {
       "path": "scripts/build_packaged_worker.py",
-      "git_blob": "92bb28f1e13f9223564cc9feb85c943050cf1720",
+      "git_blob": "8bf7a37d47af06cd91a58520f9de74bd50c095be",
       "mode": "100644",
-      "bytes": 25315,
-      "sha256": "b5e43a7b63b097293bf754bb1206d0fe0889786acbd5ef4e919793638c317e8d"
+      "bytes": 27006,
+      "sha256": "357d347c3ae61b41e4bf6962e694e43df15c5ebb11c4c45804753d874638797f"
     },
     {
       "path": "scripts/build_python_runtime_lock.py",
@@ -40414,13 +40428,6 @@
       "mode": "100644",
       "bytes": 6643,
       "sha256": "a3b97ec5adfb458ed85eab7b788815d87c3ef62c78c81fef89db7218357fc481"
-    },
-    {
-      "path": "scripts/multiboard_em_acceptance.py",
-      "git_blob": "aed5c20aebf60fa0370326d1fcaee915eb223230",
-      "mode": "100644",
-      "bytes": 4407,
-      "sha256": "476e4fd58fb85daac81d94e2e211c2647918d719fcc2e9b1d71626c19db53560"
     },
     {
       "path": "scripts/multiboard_em_acceptance_interference.py",
@@ -40984,10 +40991,10 @@
     },
     {
       "path": "scripts/run_arduino_routed_em.py",
-      "git_blob": "31dd8612425ed8a7d50757129a52c18cc1168764",
+      "git_blob": "61f74e4dc5b8f7d88365fd48e1ab8505521991ad",
       "mode": "100644",
-      "bytes": 11256,
-      "sha256": "71355f426e407b33d8cd006d2c50da6a8208b7e2ff68fd4b2a8b9cc80537855a"
+      "bytes": 12057,
+      "sha256": "1b2e20b3988e1865d593c2df33b4a5557fcd701aa31d850b64671185e49cc649"
     },
     {
       "path": "scripts/run_beta_process_smoke.py",
@@ -41474,10 +41481,10 @@
     },
     {
       "path": "scripts/validate_retained_em_field_scaling.py",
-      "git_blob": "d8650a65371181d6e3daf6620e7370e07c0061d9",
+      "git_blob": "f5b0534c6d1158d11cac0f99819975b0d5dcd5a9",
       "mode": "100644",
-      "bytes": 5352,
-      "sha256": "c026c761f1d7d7d132c7558f0b64d286daaa2ba805ad412d965e42698c2259ad"
+      "bytes": 5635,
+      "sha256": "2e239ff1a9f151d19a09154e25992b780b304d6a7fe10f84ccde805347d16595"
     },
     {
       "path": "scripts/validate_thermal_cooling_environments.py",
@@ -41523,10 +41530,10 @@
     },
     {
       "path": "scripts/verify_extension_runtime.py",
-      "git_blob": "31a7683d57981191d4606cb1b4cf7090fdca1a5c",
+      "git_blob": "74864daa87e4f215b97d1236303fb5b2c6d3863a",
       "mode": "100644",
-      "bytes": 4358,
-      "sha256": "93e61968ba413a18da0eb376203fc31c5f57f9689f48960a07e6a5a9c0eebfb9"
+      "bytes": 3872,
+      "sha256": "8c2d2dad7cf74b91dd0427cd8ed968c170cac4571f4b13b1608f27df0f5d0c7e"
     },
     {
       "path": "scripts/verify_fan_cht_fields.py",
@@ -41821,48 +41828,6 @@
       "mode": "100644",
       "bytes": 1784,
       "sha256": "c4e4bbf7130dff048ed4f3988965a95aab367f8a98790ee19c0b99235c36196f"
-    },
-    {
-      "path": "src/optics/CMakeLists.txt",
-      "git_blob": "404482f59fa8677a011e75076dd26ba853103bc6",
-      "mode": "100644",
-      "bytes": 1155,
-      "sha256": "684f8b4989bf21199bf724eef8f94d985a300dc732793d32c7d1db552c0a9746"
-    },
-    {
-      "path": "src/optics/planar_reference.cpp",
-      "git_blob": "9336b0abe746512ac14d106440b260408c4f0110",
-      "mode": "100644",
-      "bytes": 4597,
-      "sha256": "1e46ca27fafb0d1b738fde7281cc7e2c7e585ad63a36e060acbde2def6d0292c"
-    },
-    {
-      "path": "src/optics/planar_reference.hpp",
-      "git_blob": "a5e13078f4f37ac4f8d4fc9c885dbd5b48bd655c",
-      "mode": "100644",
-      "bytes": 2002,
-      "sha256": "b308be1bf27fb48bb4e2580d2d904473af8508bef808d12e7c0e28741a50c5c7"
-    },
-    {
-      "path": "src/particles/CMakeLists.txt",
-      "git_blob": "2593c791e94cb931caff5aafb28f3d9aa4cb67a9",
-      "mode": "100644",
-      "bytes": 1180,
-      "sha256": "cf13af605bdf7adf4bd0359084f9216caae516782cb5e5e7eab1bfa0bc265158"
-    },
-    {
-      "path": "src/particles/kinetic_reference.cpp",
-      "git_blob": "562936fe12d5fef85c3899aba7903dc81cf8db36",
-      "mode": "100644",
-      "bytes": 8260,
-      "sha256": "aec4ed4a81670c670ae34f7ce581fdc3d84ee100516ea8ef85f808925949b4f0"
-    },
-    {
-      "path": "src/particles/kinetic_reference.hpp",
-      "git_blob": "0d26aff7502d74ef9217eac7983e21e00a4d2278",
-      "mode": "100644",
-      "bytes": 2984,
-      "sha256": "cbb38e9648b032e1f18408449dcd12e8e793dc3340b52c53366a03c9371b2a9d"
     },
     {
       "path": "src/peec/affine_slab_inductance.cpp",
@@ -47858,17 +47823,17 @@
     },
     {
       "path": "tests/python/test_elmer_multiphysics.py",
-      "git_blob": "d23dc811f15cb70bd21885a5e24a8b1e17d63757",
+      "git_blob": "72d64397b610e44a49f90703a935a43e4b69fe99",
       "mode": "100644",
-      "bytes": 11617,
-      "sha256": "01c6869951e3a9cd5a6d884a8608ae7c5df648c619e46d9eed36678427ae7d63"
+      "bytes": 11734,
+      "sha256": "b5fb6ada7a296c76fd7d0382f0c6f2828f471fb1c6859d1ff2e5250df3ae4d44"
     },
     {
       "path": "tests/python/test_elmer_thermal.py",
-      "git_blob": "b9e6e63698d1b0f8916d6f0e0083af4d9c485798",
+      "git_blob": "777ca99356f52115dee03aaecc6858acd885b64a",
       "mode": "100644",
-      "bytes": 9756,
-      "sha256": "c9c93b58b145af755a712490d599cda96ce578195e890bd3eabc85a6c3d7bdbb"
+      "bytes": 14313,
+      "sha256": "56a64a9f6bbc66d09438a86bdc9225d12bdfa0386402091371cc13d1ff8dbd33"
     },
     {
       "path": "tests/python/test_em_machines.py",
@@ -48191,6 +48156,13 @@
       "mode": "100644",
       "bytes": 8326,
       "sha256": "4e3281ee5d40c6ee983f01634543d6b141b4979e40f66256621da71394a0f58e"
+    },
+    {
+      "path": "tests/python/test_filled_cell_regions.py",
+      "git_blob": "7c6417de2ef10aaa4ba99dac22a0b8c2f577d8a9",
+      "mode": "100644",
+      "bytes": 2652,
+      "sha256": "51afbc459e1b803173240046e3ecec1aaf86eaab95ed78560571e0e78099814c"
     },
     {
       "path": "tests/python/test_filled_copper_path.py",
@@ -48656,10 +48628,10 @@
     },
     {
       "path": "tests/python/test_local_mesh_controls.py",
-      "git_blob": "89b18930e870f0e2f93a1f5854d79a6ac99b1c27",
+      "git_blob": "5d4c6597f6a4bda8e4acd685c44a40153b7ca51d",
       "mode": "100644",
-      "bytes": 7971,
-      "sha256": "8d604f4b3eb90cd8ba120d95c5f258e0a2ab24ac6096d5eb20dfe543f0f153bb"
+      "bytes": 8395,
+      "sha256": "d7bee531cf84370105a9af7f3aeedb331f896af4ced689e8d73e95952ccc6c4e"
     },
     {
       "path": "tests/python/test_localized_layered_thermal.py",
@@ -48903,8 +48875,8 @@
       "path": "tests/python/test_multiboard_autolink.py",
       "git_blob": "6c5c279765024650575a5c443bc9859c2422653a",
       "mode": "100644",
-      "bytes": 7694,
-      "sha256": "c93f4ffe00dd19a5ecd11a9a1d2baaa5425d30609c0d4d0e1a2946bfb42d5de7"
+      "bytes": 7850,
+      "sha256": "186591efd0b9495024c11d82defef832cf6f9fcd9679ec039a308f0b7708ec3c"
     },
     {
       "path": "tests/python/test_multiboard_circuit.py",
@@ -50825,6 +50797,13 @@
       "sha256": "33fd67cb89c173edbcbd168ac5f0e32096f3e5bed2f790446194c706912c75f4"
     },
     {
+      "path": "tests/python/test_spike_package_io.py",
+      "git_blob": "59ead201207a41a7b25c2087ddcf34fa313e29d0",
+      "mode": "100644",
+      "bytes": 5985,
+      "sha256": "85afdf2f9969c40160e2fcaa67d36abca4ec4cca4fc3cad6c208185a2576c817"
+    },
+    {
       "path": "tests/python/test_spikes_analyses.py",
       "git_blob": "097d3c86b2cfeabcff73ebb0b26d7ffc33b5db6d",
       "mode": "100644",
@@ -51894,20 +51873,6 @@
       "mode": "100644",
       "bytes": 5458,
       "sha256": "09d5eb3a107255290da584ab6b4c86ee23463786ee7c3eb12cabd69b22a85456"
-    },
-    {
-      "path": "tests/test_native_optics_reference.cpp",
-      "git_blob": "14012d1e0807a82d7b5462ce11faf6fa07367186",
-      "mode": "100644",
-      "bytes": 8602,
-      "sha256": "d3abeb2f259bf38613669facae9bd3f9f51945472eb9ab261ba7c4625dc45756"
-    },
-    {
-      "path": "tests/test_native_particle_reference.cpp",
-      "git_blob": "548075b6d336d3390b58394365a0ec5c15d8a68b",
-      "mode": "100644",
-      "bytes": 11885,
-      "sha256": "25d1d55be5f1d07022b7f9709a7b9bbf57d44a5f9c3f84921a7e15c811f27359"
     },
     {
       "path": "tests/test_peec.cpp",

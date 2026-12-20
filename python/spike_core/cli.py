@@ -1098,6 +1098,8 @@ def build_parser() -> argparse.ArgumentParser:
     register_commands(sub)
     from .multiboard_autolink_cli import register_cli_subparsers
     register_cli_subparsers(sub)
+    from .cli_refined import register_refined_subparsers
+    register_refined_subparsers(sub)
 
     for name, help_text in (
         ("worker-call", "Run any registered worker operation without the GUI; explicit writes retain worker admission"),
@@ -2183,6 +2185,10 @@ def dispatch(args: argparse.Namespace) -> tuple[Any, int]:
             request_data,
         )
     else:
+        from .cli_refined import dispatch_refined
+        refined = dispatch_refined(args)
+        if refined is not None:
+            return refined
         raise CliError(f"Unsupported command: {args.command}")
     return result, _result_exit(result, args.fail_on_warning)
 

@@ -294,13 +294,20 @@ def compile_multiphysics_case(request):
     default_ref_temp = request.get('reference_temperature_k')
     for idx, mat in enumerate(materials, 1):
         lines = [f'Material {idx}']
+        material_rho = None
         if physics in ('thermal', 'thermoelastic'):
             k = _finite_number(mat['thermal_conductivity_w_mk'], 'thermal_conductivity_w_mk', positive=True)
             lines.append(f'  Heat Conductivity = {k:.17g}')
+            if physics == 'thermal':
+                # Elmer HeatSolve multiplies Body Force Heat Source (W/kg) by Material Density (kg/m^3).
+                material_rho = _finite_number(mat.get('density_kg_m3', 1.0), 'density_kg_m3', positive=True)
+                lines.append(f'  Density = {material_rho:.17g}')
         if physics in ('elasticity', 'thermoelastic'):
             _append_elastic_material_lines(
                 lines, mat, require_thermoelastic=(physics == 'thermoelastic'), default_ref_temp=default_ref_temp,
             )
+            if physics == 'thermoelastic':
+                material_rho = _finite_number(mat['density_kg_m3'], 'density_kg_m3', positive=True)
         elif physics == 'electrostatics':
             eps = _finite_number(mat['relative_permittivity'], 'relative_permittivity', positive=True)
             lines.append(f'  Relative Permittivity = {eps:.17g}')
@@ -313,7 +320,8 @@ def compile_multiphysics_case(request):
         bf_lines = [f'Body Force {idx}']
         if physics in ('thermal', 'thermoelastic') and mat['id'] in heat_sources:
             q_val = _finite_number(heat_sources[mat['id']], 'heat_source')
-            bf_lines.append(f'  Heat Source = {q_val:.17g}')
+            # Convert volumetric heat generation (W/m^3) to specific power (W/kg) so rho * Heat Source == q_val.
+            bf_lines.append(f'  Heat Source = {(q_val / material_rho):.17g}')
         if physics == 'magnetostatics' and mat['id'] in current_densities:
             jx, jy, jz = _finite_vec3(current_densities[mat['id']], 'current_density_a_m2')
             bf_lines.append(f'  Current Density 1 = {jx:.17g}')

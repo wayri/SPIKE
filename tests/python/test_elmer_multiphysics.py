@@ -163,7 +163,9 @@ class ElmerMultiphysicsTests(unittest.TestCase):
         self.assertIn("Displace Mesh = Logical False", sif)
         self.assertRegex(sif, r"Heat Expansion Coefficient = 1\.65\d*e-05")
         self.assertIn("Reference Temperature = 300", sif)
-        self.assertIn("Heat Source = 5000000", sif)
+        self.assertIn("Density = 8960", sif)
+        self.assertEqual(sif.count("Density = "), 1)
+        self.assertIn(f"Heat Source = {(5.0e6 / 8960.0):.17g}", sif)
         self.assertIn("Displacement 1 = 0", sif)
 
     def test_vtu_parser_decodes_multifield_ascii_and_appended_raw(self) -> None:

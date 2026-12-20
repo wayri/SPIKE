@@ -138,7 +138,32 @@ TOOLS: dict[str, Tool] = {
 
 from .contract_catalog import schema_operation as _schema_operation
 from .mcp_spider_tools import descriptors as _spider_descriptors
+from .mcp_refined_tools import (
+    handle_refined_tool as _handle_refined_tool,
+    refined_prompts_get as _refined_prompts_get,
+    refined_prompts_list as _refined_prompts_list,
+    refined_resources_list as _refined_resources_list,
+    refined_resources_read as _refined_resources_read,
+    refined_tool_descriptors as _refined_tool_descriptors,
+)
 from .multiboard_autolink_cli import MCP_TOOL_DESCRIPTORS as _AUTOLINK_DESCS, handle_mcp_tool as _handle_autolink_tool
+
+_REPO_ROOT = Path(__file__).resolve().parents[2]
+
+
+def _refined_package_dirs() -> tuple[Path, ...]:
+    pkg_dir = _REPO_ROOT / "examples" / "packages"
+    return (pkg_dir,) if pkg_dir.is_dir() else ()
+
+
+def _refined_allowed_roots() -> tuple[Path, ...]:
+    roots = [_REPO_ROOT, Path.cwd().resolve(), *_refined_package_dirs()]
+    tmp_env = os.environ.get("TEMP") or os.environ.get("TMP")
+    if tmp_env and Path(tmp_env).exists():
+        roots.append(Path(tmp_env).resolve())
+    return tuple(dict.fromkeys(roots))
+
+
 TOOLS.update({name: Tool(**descriptor) for name, descriptor in _spider_descriptors().items()})
 for _desc in _AUTOLINK_DESCS:
     _schema = _desc["inputSchema"]
@@ -156,6 +181,25 @@ for _desc in _AUTOLINK_DESCS:
         array_keys=tuple(k for k, v in _props.items() if v.get("type") == "array"),
         property_schemas=_props,
         read_only=False,
+    )
+for _desc in _refined_tool_descriptors():
+    _schema = _desc["inputSchema"]
+    _req = tuple(_schema.get("required", ()))
+    _props = _schema.get("properties", {})
+    _opt = tuple(k for k in _props if k not in _req)
+    TOOLS[_desc["name"]] = Tool(
+        method=f"refined:{_desc['name']}",
+        description=_desc["description"],
+        required=_req,
+        optional=_opt,
+        string_keys=tuple(k for k, v in _props.items() if v.get("type") == "string"),
+        integer_keys=tuple(k for k, v in _props.items() if v.get("type") == "integer"),
+        number_keys=tuple(k for k, v in _props.items() if v.get("type") == "number"),
+        boolean_keys=tuple(k for k, v in _props.items() if v.get("type") == "boolean"),
+        array_keys=tuple(k for k, v in _props.items() if v.get("type") == "array"),
+        enums=tuple((k, tuple(v["enum"])) for k, v in _props.items() if "enum" in v),
+        property_schemas=_props,
+        read_only=bool(_desc.get("annotations", {}).get("readOnlyHint")),
     )
 
 
@@ -299,6 +343,8 @@ class McpServer:
                 value = _call_gui(tool.method.removeprefix("gui:"), args)
             elif tool.method.startswith("autolink:"):
                 value = _handle_autolink_tool(tool.method.removeprefix("autolink:"), args)
+            elif tool.method.startswith("refined:"):
+                value = _handle_refined_tool(name, args, repo_root=_REPO_ROOT, allowed_roots=_refined_allowed_roots())
             else:
                 with contextlib.redirect_stdout(sys.stderr):
                     if self.automation is None:
@@ -341,8 +387,22 @@ class McpServer:
                 value = self.pager.page(self.tools(), params, "tools", "name")
             elif method == "resources/list":
                 value = self.resources.list(params)
+                if not params.get("cursor"):
+                    value["resources"] = _refined_resources_list(_REPO_ROOT, _refined_package_dirs()) + list(value.get("resources", []))
             elif method == "resources/read":
-                value = self.resources.read(params)
+                refined_res = _refined_resources_read(
+                    str(params.get("uri") or ""),
+                    repo_root=_REPO_ROOT,
+                    allowed_roots=_refined_allowed_roots(),
+                    package_dirs=_refined_package_dirs(),
+                )
+                value = refined_res if refined_res is not None else self.resources.read(params)
+            elif method == "prompts/list":
+                value = _refined_prompts_list()
+            elif method == "prompts/get":
+                if not isinstance(params.get("name"), str):
+                    raise ValueError("prompts/get requires a prompt name.")
+                value = _refined_prompts_get(params["name"], params.get("arguments"))
             elif method == "tools/call":
                 if set(params) - {"name", "arguments", "_meta"} or not isinstance(params.get("name"), str):
                     raise ValueError("Invalid tools/call parameters")
