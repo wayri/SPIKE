@@ -28,8 +28,8 @@ def verify_extension_runtime(executable, request):
     elmer_probe = invoke("spike.elmer-suite", "elmer-probe", {})
     if not isinstance(elmer_probe, dict):
         raise RuntimeError(f"Bundled Elmer probe returned invalid payload: {elmer_probe!r}")
-    gmsh_probe = invoke("spike.gmsh-suite", "gmsh-probe", {})
-    if not isinstance(gmsh_probe, dict):
+    gmsh_probe = invoke("spike.gmsh-suite", "gmsh-probe-v2", {})
+    if not isinstance(gmsh_probe, dict) or "profiles" not in gmsh_probe:
         raise RuntimeError(f"Bundled Gmsh probe returned invalid payload: {gmsh_probe!r}")
     with tempfile.TemporaryDirectory(prefix="spike-odb-release-") as directory:
         root = Path(directory)

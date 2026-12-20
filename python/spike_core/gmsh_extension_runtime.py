@@ -82,7 +82,23 @@ def dispatch(request):
     payload = json.dumps(request, allow_nan=False, separators=(',', ':')).encode()
     if len(payload) > MAX_REQUEST:
         raise ValueError('GMSH_REQUEST: extension request exceeds 64 MiB')
-    executable = _interpreter()
+    try:
+        executable = _interpreter()
+    except ValueError as exc:
+        if request.get('contribution_id') == 'gmsh-probe':
+            return {
+                'contract': 'spike/extension-result/v1',
+                'status': 'completed',
+                'title': 'Gmsh runtime',
+                'data': {
+                    'engine': 'gmsh',
+                    'available': False,
+                    'reason': str(exc),
+                    'solved': False,
+                    'production_qualified': False,
+                },
+            }
+        raise
     if executable is None:
         return execute(request)
     root = Path(__file__).resolve().parents[2]

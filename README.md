@@ -7,7 +7,7 @@
 <p align="center"><strong>PCB-focused multiphysics, from board to complete assembly.</strong></p>
 
 <p align="center">
-  <a href="https://github.com/wayri/SPIKE/releases/tag/v0.5.2"><img height="32" alt="Release 0.5.2" src="https://img.shields.io/badge/release-0.5.2-16a6a1?style=for-the-badge"></a>
+  <a href="https://github.com/wayri/SPIKE/releases/tag/v0.5.3"><img height="32" alt="Release 0.5.3" src="https://img.shields.io/badge/release-0.5.3-16a6a1?style=for-the-badge"></a>
   <a href="https://github.com/wayri/SPIKE/actions"><img height="32" alt="Cross-platform CI" src="https://img.shields.io/badge/CI-Windows_Linux_macOS-238636?style=for-the-badge"></a>
   <a href="https://github.com/wayri/SPIKE/releases"><img height="32" alt="GitHub release asset downloads" src="https://img.shields.io/github/downloads/wayri/SPIKE/total?style=for-the-badge&amp;label=release%20downloads&amp;color=16a6a1"></a>
   <a href="https://discord.gg/UCmeR9ypzQ"><img height="32" alt="Discord community" src="https://img.shields.io/badge/community-Discord-5865F2?style=for-the-badge&amp;logo=discord&amp;logoColor=white"></a>
@@ -22,12 +22,15 @@ plus core ECAD/MCAD import and export (`mcad-export`, `odb-import`,
 `net-inventory`).
 
 > [!WARNING]
-> **0.5.2 is an experimental engineering preview. Knowledgeable human numerical
+> **0.5.3 is an experimental engineering preview. Knowledgeable human numerical
 > and firmware review remains pending.** It is not a qualified, safety-assured,
 > or production engineering release. Publication does not qualify any method,
 > model, package, or result. Read the [release notes](RELEASE_NOTES.md),
 > [solver evidence](docs/SOLVER_STATUS.md), and
 > [third-party notices](THIRD_PARTY_NOTICES.md) before relying on an analysis.
+
+## What's new in 0.5.3 (cross-platform Gmsh probe fix)
+Switches `scripts/verify_extension_runtime.py` to the pure-Python offline `gmsh-probe-v2` probe and makes `gmsh_extension_runtime.dispatch()` return a structured offline result when `gmsh-probe` cannot locate a local Python 3.11 runtime.
 
 ## What's new in 0.5.2 (packaging verification fix)
 Replaces the retired `spike.harness` probe in `scripts/verify_extension_runtime.py` with retained `spike.elmer-suite` and `spike.gmsh-suite` offline probes, keeping the full `0.5.1` feature set intact.
