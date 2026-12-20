@@ -1,5 +1,21 @@
 # SPIKE Release Notes
 
+## SPIKE desktop 0.5.2 — packaging verification fix
+
+**Channel:** engineering preview (unsigned source preparation; not production
+or physics-signoff qualified). Knowledgeable human numerical and firmware review
+remains pending.
+
+- Updated `scripts/verify_extension_runtime.py` to remove the retired
+  `spike.harness` probe and run deterministic offline probes against the
+  retained bundled `spike.elmer-suite` (`elmer-probe`) and `spike.gmsh-suite`
+  (`gmsh-probe`) extensions (no external engine binaries required on CI
+  runners).
+- Carries forward the full `0.5.1` / `0.5.0` feature set (Elmer FEM, Gmsh
+  5.0.0/4.15.2, EMerge 3.0.10, Optycal 0.2.0, upgraded 3D viewport, Multi-Board
+  Auto-Link, 5 curated Apache-2.0 examples/benchmarks, and `BUG-001..003`
+  fixes).
+
 ## SPIKE desktop 0.5.1 — canonical squash preview release
 
 **Channel:** engineering preview (unsigned source preparation; not production
