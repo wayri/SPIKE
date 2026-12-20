@@ -544,8 +544,6 @@ def build(*, keep_work: bool = False) -> tuple[Path, Path]:
         "python.spike_core.mcad_export",
         "--hidden-import",
         "python.spike_core.mcad_export_design",
-        "--collect-submodules",
-        "extensions.openems_suite",
         "--hidden-import",
         "python.spike_core.sparselizard_process",
         "--hidden-import",

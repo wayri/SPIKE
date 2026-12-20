@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-# Copyright (c) 2026 SigHarmonic
+# Copyright (c) 2026 Yawar B (wayri) and SPIKE contributors
 """An unmeshed positive CAD fragment must never count as retained geometry.
 
 The injected API is an original test double: two disjoint triangular prisms,

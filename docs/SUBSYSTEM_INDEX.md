@@ -511,8 +511,7 @@ Native CFD: `src/airflow/` owns the original laminar cavity numerical kernel;
 `python/spike_core/native_airflow.py` owns its bounded process contract.
 `su2_airflow.py` owns the separately installed SU2 cavity reference adapter.
 `su2_cht.py` owns the original coupled fluid/solid reference adapter;
-`extensions/su2_suite/` declares CFD and CHT workspace routes and process entry
-points. `app/src/Su2ResultPanel.tsx` admits returned fields for presentation.
+  - `extensions/su2_suite/` (retired in 0.5.0; previously declared CFD and CHT workspace routes and process entry points). `app/src/Su2ResultPanel.tsx` was retired with it.
 See [SU2 CHT](SU2_CHT.md) and [extension workflows](EXTENSION_WORKSPACE_ENGINES.md).
 `service_cfd.py` exposes fixed worker entry points; `scripts/run_cfd.py` provides
 the CLI. See [native CFD](NATIVE_CFD.md), [SU2 workflow](SU2_AIRFLOW.md) and
@@ -522,11 +521,10 @@ Engineering review: `python/spike_core/engineering_review.py` owns BoM grouping,
 coverage, contextual checks and analytical quick tools; `EngineeringReview.tsx`
 owns the desktop view. See [workflow and scope](ENGINEERING_REVIEW.md).
 
-Retained-volume EM: `python/spike_core/assembly_em.py` and
-`extensions/openems_suite/retained_volume_geometry.py` / `retained_volume_driver.py`
-own explicit polyhedral assembly execution. `assembly_em_study.py` admits saved
-request/result bindings; `AssemblyEmWorkbench.tsx` owns execution and activation,
-and `retainedAssemblyEm.ts` admits normalized embedded E/H preview samples. See [workflow](RETAINED_ASSEMBLY_EM.md).
+Retained-volume EM: `python/spike_core/assembly_em.py` owns explicit polyhedral
+assembly execution (the optional `extensions/openems_suite/` driver was retired
+in 0.5.0). `assembly_em_study.py` admits saved request/result bindings;
+`retainedAssemblyEm.ts` admits normalized embedded E/H preview samples. See [workflow](RETAINED_ASSEMBLY_EM.md).
 
 SPIKES adaptive transient: `src/spikes/transient_solver.cpp` owns numerical
 stepping/recovery/cache; `c_api.*` and `python/spikes/native_abi.py` own the ABI;
@@ -560,11 +558,11 @@ assembly copper/imported batch owners retain picking, material scope and teardow
 `normalizedSnapshotTransport.ts`, `service_project_handlers.py`, and the native
 worker bridge own lossless transport and cancellable initial reads.
 
-PALACE and Xyce optional native applications are owned by `extensions/palace_suite/`
-and `extensions/xyce_suite/`. `PalaceExtension.tsx`, `XyceExtension.tsx`,
-`ExternalSolverResults.tsx` and `NativeSolverFieldPreview.tsx` own their dedicated
-workbenches; `externalSolverWorkspace.ts` owns portable settings/results admission.
-See [native solver workbenches](PALACE_XYCE_WORKBENCHES.md).
+PALACE and Xyce optional native applications (`extensions/palace_suite/`,
+`extensions/xyce_suite/`, `PalaceExtension.tsx`, `XyceExtension.tsx`) were
+retired in 0.5.0; `ExternalSolverResults.tsx` and `NativeSolverFieldPreview.tsx`
+remain for external result inspection, and `externalSolverWorkspace.ts` owns
+portable settings/results admission. See [native solver workbenches](PALACE_XYCE_WORKBENCHES.md) (historical).
 
 Large-study planning: [crash recovery, adaptive resolution and segmented multiphysics feasibility](LARGE_STUDY_FEASIBILITY.md). Proposed work; not a solver capability claim.
 
@@ -899,7 +897,7 @@ See [headless operation and LLM skill](HEADLESS_AUTOMATION.md) and
 | `python/spike_core/emi.py` | Versioned EMI setup validation, geometry coverage, stage gates, and screening orchestration |
 | `python/spike_core/mom_surface_basis.py`, `mom_singular_source.py`, `mom_far_field.py` | Internal oriented-RWG basis, bounded singular triangular-source moments, and supplied-current far-field/RCS operators; no executable surface-MoM current solve or validated scattering claim |
 | `python/spike_core/solver_state.py` | Private bounded registrations and allowlisted tuning persistence |
-| `extensions/openems_suite/` | OpenEMS PI/SI extension, engine adapter, case integrity, geometry and result validation, benchmarks, and reference evidence; `python/spike_core/openems_*.py` and `external_engines.py` are compatibility import bridges |
+| `extensions/openems_suite/` (retired in 0.5.0) | Previously owned the OpenEMS PI/SI extension; `python/spike_core/openems_*.py` and `external_engines.py` now provide fail-closed compatibility stubs/helpers |
 | `extensions/emerge_suite/gerber_source.py`, `gerber_case.py` | Native Gerber package admission, neutral snapshot and current-stackup case compilation | Direct `FileBasedPCB` loading; manual unverified ports, no inferred net/pad connectivity; [contract](EMERGE_GERBER.md) |
 | `extensions/emerge_suite/` | Optional EMerge board adapter for bounded 2-16 copper-layer geometry, dielectric loss/stackup, optional EMCAD unions, readable GUI-generated script execution, solved S-parameters, radiation patterns and complex E/H sample planes; results remain unvalidated. See [antenna walkthrough](EMERGE_ANTENNA_WALKTHROUGH.md) |
 | `extensions/optycal_suite/`, `app/src/OptycalExtension.tsx`, `optycalStudy.ts` | Optional one-way PEC STEP structure scattering driven by a design-bound complex EMerge far-zone source; GUI setup, exact script preview, coherent pattern comparisons, sample probes and exports. Unvalidated; excludes nearby coupling, tuning, diffraction, shadowing and multiple scattering. |
@@ -1049,7 +1047,7 @@ thermal deck, process runtime and independently admitted external result.
 `assembly_field_thermal.py` owns shared pure occurrence binding.
 `gmsh_extension_api.py`, `gmsh_extension_runtime.py`, and `gmsh_extension_mesh.py`
 own typed geometry dispatch, fixed runtime bridging and complete mesh admission.
-`extensions/calculix_suite/` and `extensions/gmsh_suite/` own declared routes.
+`extensions/gmsh_suite/` and `extensions/elmer_suite/` own declared routes (`extensions/calculix_suite/` was retired in 0.5.0).
 `RetainedVolumeEngineSetup.tsx` and `GmshPcbMeshSetup.tsx` integrate existing
 study controls into the native extension selectors.
 

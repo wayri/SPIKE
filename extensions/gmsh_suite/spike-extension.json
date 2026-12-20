@@ -23,19 +23,56 @@
   },
   "permissions": [
     "design.read",
+    "mesh.read",
     "project.read",
     "results.write",
     "filesystem.workspace"
   ],
   "limits": {
     "timeout_seconds": 1000,
-    "max_result_bytes": 8388608
+    "max_result_bytes": 8388608,
+    "max_control_bytes": 8388608,
+    "max_bulk_bytes": 2147483648
   },
+  "ipc": {
+    "mode": "file_backed_binary",
+    "max_control_bytes": 8388608,
+    "max_bulk_bytes": 2147483648,
+    "bulk_formats": [
+      "json",
+      "msh42",
+      "npz"
+    ]
+  },
+  "runtime_requirements": {
+    "engine_id": "external.gmsh",
+    "supported_versions": [
+      "4.15.2",
+      "5.0.0"
+    ]
+  },
+  "capabilities": [
+    "mesher.external_optional",
+    "pdel3d",
+    "rtree3d",
+    "occ8_ready",
+    "msh42_interop"
+  ],
   "contributes": {
     "applications": [
       {
         "id": "gmsh-probe",
         "name": "Check Gmsh runtime",
+        "category": "Mesh",
+        "output_contract": "spike/extension-result/v1",
+        "input_schema": {
+          "type": "object",
+          "additionalProperties": false
+        }
+      },
+      {
+        "id": "gmsh-probe-v2",
+        "name": "Check dual Gmsh 4.15.2 / 5.0.0 profiles",
         "category": "Mesh",
         "output_contract": "spike/extension-result/v1",
         "input_schema": {

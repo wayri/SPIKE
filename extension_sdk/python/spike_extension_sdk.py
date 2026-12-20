@@ -6,10 +6,23 @@ versioned JSON exchange; the SPIKE host validates returned analysis results.
 
 from __future__ import annotations
 
+import hashlib
+import io
 import json
 import os
 from pathlib import Path
 from typing import Any, Mapping
+
+
+BULK_ARTIFACT_CONTRACT = "spike/bulk-artifact/v1"
+BULK_FORMATS = {"json", "npz", "msh42", "vtu", "raw_f64_i32"}
+_FORMAT_MEDIA_TYPES = {
+    "json": "application/json",
+    "npz": "application/x-npz",
+    "msh42": "model/x-gmsh-msh42",
+    "vtu": "application/x-vtu",
+    "raw_f64_i32": "application/octet-stream",
+}
 
 
 def read_request(path: str | Path) -> dict[str, Any]:
@@ -101,6 +114,123 @@ def analysis_envelope(result: Mapping[str, Any], *, title: str) -> dict[str, Any
             "title": title, "data": {"analysis_result": dict(result)}}
 
 
+def _sha256_file(path: Path) -> tuple[str, int]:
+    digest = hashlib.sha256()
+    size = 0
+    with path.open("rb") as stream:
+        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(chunk)
+            size += len(chunk)
+    return digest.hexdigest(), size
+
+
+def write_bulk_artifact(
+    artifact_dir: str | Path,
+    filename: str,
+    payload: bytes | Mapping[str, Any],
+    *,
+    fmt: str = "npz",
+    media_type: str | None = None,
+    counts: Mapping[str, Any] | None = None,
+    summary: Mapping[str, Any] | None = None,
+    solved: bool = False,
+    mesh_kind: str | None = None,
+    non_simple_polytope_count: int | None = None,
+) -> dict[str, Any]:
+    """Write a file-backed bulk artifact atomically and return a spike/bulk-artifact/v1 descriptor."""
+    if fmt not in BULK_FORMATS:
+        raise ValueError(f"Unsupported file-backed bulk artifact format: {fmt}")
+    if not filename or "/" in filename or "\\" in filename or ".." in filename or "\x00" in filename:
+        raise ValueError("Bulk artifact filename must be a plain relative file name.")
+    root = Path(artifact_dir).expanduser().resolve()
+    root.mkdir(parents=True, exist_ok=True)
+    target = (root / filename).resolve()
+    if target.parent != root:
+        raise ValueError("Bulk artifact path escaped its target directory.")
+    if isinstance(payload, Mapping):
+        if fmt == "npz":
+            import numpy as np
+
+            buffer = io.BytesIO()
+            np.savez_compressed(buffer, **{str(k): np.asarray(v) for k, v in payload.items()})
+            raw_bytes = buffer.getvalue()
+        elif fmt == "json":
+            raw_bytes = json.dumps(dict(payload), allow_nan=False, separators=(",", ":")).encode("utf-8")
+        else:
+            raise ValueError(f"Mapping payload requires fmt='npz' or 'json', got {fmt}.")
+    elif isinstance(payload, (bytes, bytearray, memoryview)):
+        raw_bytes = bytes(payload)
+    else:
+        raise TypeError("Bulk artifact payload must be bytes or a mapping of arrays/JSON data.")
+    temporary = target.with_name(target.name + ".tmp")
+    temporary.write_bytes(raw_bytes)
+    os.replace(temporary, target)
+    digest, size_bytes = _sha256_file(target)
+    descriptor: dict[str, Any] = {
+        "contract": BULK_ARTIFACT_CONTRACT,
+        "format": fmt,
+        "path": str(target),
+        "sha256": digest,
+        "size_bytes": size_bytes,
+        "media_type": media_type or _FORMAT_MEDIA_TYPES[fmt],
+        "summary": dict(summary or {}),
+        "solved": bool(solved),
+        "production_qualified": False,
+    }
+    if counts is not None:
+        descriptor["counts"] = dict(counts)
+    if mesh_kind is not None:
+        descriptor["mesh_kind"] = str(mesh_kind)
+    if non_simple_polytope_count is not None:
+        descriptor["non_simple_polytope_count"] = int(non_simple_polytope_count)
+    return descriptor
+
+
+def read_bulk_artifact(
+    descriptor: Mapping[str, Any],
+    *,
+    allowed_roots: tuple[Path, ...] | list[Path] | None = None,
+    max_bytes: int = 512 * 1024 * 1024,
+) -> bytes | dict[str, Any]:
+    """Verify containment, size, and SHA-256 of a file-backed spike/bulk-artifact/v1 descriptor before reading."""
+    if not isinstance(descriptor, Mapping) or descriptor.get("contract") != BULK_ARTIFACT_CONTRACT:
+        raise ValueError("Expected a spike/bulk-artifact/v1 descriptor.")
+    fmt = descriptor.get("format")
+    if fmt not in BULK_FORMATS:
+        raise ValueError("Unsupported bulk artifact format.")
+    expected_sha = str(descriptor.get("sha256", ""))
+    if len(expected_sha) != 64 or any(c not in "0123456789abcdef" for c in expected_sha):
+        raise ValueError("Bulk artifact descriptor requires a 64-char hex sha256.")
+    path = Path(str(descriptor.get("path", ""))).expanduser()
+    for part in (path, *path.parents):
+        if part.is_symlink():
+            raise ValueError("Bulk artifact path cannot traverse symbolic links.")
+    resolved = path.resolve(strict=True)
+    if allowed_roots:
+        roots = [Path(root).expanduser().resolve() for root in allowed_roots]
+        if not any(resolved.is_relative_to(root) for root in roots):
+            raise ValueError("Bulk artifact path is outside allowed artifact roots.")
+    if not resolved.is_file():
+        raise ValueError("Bulk artifact target is not a regular file.")
+    actual_size = resolved.stat().st_size
+    if actual_size <= 0 or actual_size > max_bytes:
+        raise ValueError("Bulk artifact exceeds bounded size limit.")
+    declared_size = descriptor.get("size_bytes")
+    if declared_size is not None and int(declared_size) != actual_size:
+        raise ValueError("Bulk artifact byte length does not match descriptor.")
+    actual_sha, _ = _sha256_file(resolved)
+    if actual_sha != expected_sha:
+        raise ValueError("Bulk artifact SHA-256 mismatch.")
+    if fmt == "npz":
+        import numpy as np
+
+        with np.load(resolved, allow_pickle=False) as archive:
+            return {key: archive[key] for key in archive.files}
+    if fmt == "json":
+        return json.loads(resolved.read_text(encoding="utf-8"))
+    return resolved.read_bytes()
+
+
 def write_result(path: str | Path, envelope: Mapping[str, Any]) -> None:
     """Write strict JSON atomically inside the host-provided job directory."""
     target = Path(path)
@@ -112,4 +242,14 @@ def write_result(path: str | Path, envelope: Mapping[str, Any]) -> None:
     os.replace(temporary, target)
 
 
-__all__ = ["read_request", "mesh_exchange", "analysis_result", "analysis_envelope", "write_result"]
+__all__ = [
+    "BULK_ARTIFACT_CONTRACT",
+    "BULK_FORMATS",
+    "read_request",
+    "mesh_exchange",
+    "write_bulk_artifact",
+    "read_bulk_artifact",
+    "analysis_result",
+    "analysis_envelope",
+    "write_result",
+]

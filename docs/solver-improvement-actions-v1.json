@@ -167,7 +167,7 @@
       "depends_on": [],
       "primary_paths": [
         "python/spike_core/assembly_em.py",
-        "extensions/openems_suite/retained_volume_driver.py",
+        "extensions/openems_suite/retained_volume_driver.py (retired in 0.5.0)",
         "scripts/validate_retained_assembly_em.py"
       ],
       "instructions_and_completion_gates": "Owner: retained EM adapter. In `assembly_em.py` and the owned openEMS driver,\nreturn execution status, requested/observed decay, final timestep, cap hit,\nstopping reason and observable-sensitivity status independently. Use a\nsupported public runtime result when available; otherwise use a bounded,\ntested log parser with runtime identity and an explicit unknown state.\nAbsence of the cap warning must not become proof of decay success.\n\nRename the duration-only metric without deleting its historical key meaning.\nAdd synthetic log/parser cases for reached decay, cap hit, timeout, malformed\nand missing evidence. Re-run the retained plate study. Completion: the\n80000-step case remains stopping-failed unless an actual changed run reaches\n-90 dB; accepted S11 sensitivity remains a separate result. No automatic cap\nincrease, softened decay request or new production-qualified flag.",
@@ -253,7 +253,7 @@
       ],
       "primary_paths": [
         "scripts/validate_retained_em_field_scaling.py",
-        "extensions/openems_suite/retained_volume_driver.py"
+        "extensions/openems_suite/retained_volume_driver.py (retired in 0.5.0)"
       ],
       "instructions_and_completion_gates": "Owner: field qualification. Hold geometry, port reference planes and PML\nlocation fixed while refining the interior grid. Change FDTD timestep\nindependently through a supported control, and test duration/PML separately.\nIf the installed runtime cannot support a controlled timestep study, record\nthat axis as blocked rather than relabel duration. Check complex fields at\nfixed physical coordinates, not nearest-grid peaks alone.\n\nCompletion: retain current 5% field and capacitance gates and establish\ndecreasing field/reference discrepancy on a preselected sequence. A proposed\nnext field target is <=2% maximum on the original admitted interior samples;\nfailure remains a failed target. Add an independent finite-conductivity loss\ncase before using small real impedance as resolved physical dissipation.",
       "execution_evidence": []

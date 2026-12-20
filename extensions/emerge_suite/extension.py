@@ -1,4 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2026 Yawar B (wayri) and SPIKE contributors
 """Bridge imported SPIKE boards to the optional EMerge FEM runtime."""
 
 from __future__ import annotations
@@ -33,10 +34,16 @@ from extensions.engine_runtime import engine_interpreter_candidates
 CONTRIBUTIONS = {"emerge-radiation": "emi", "emerge-si": "si"}
 MAX_ENGINE_BYTES = 8 * 1024 * 1024
 _MINIMUM_MAJOR_VERSION = 3
-_EXECUTED_FIXTURE_VERSIONS = frozenset({"3.0.0a19", "3.0.0a20"})
+_EXECUTED_FIXTURE_VERSIONS = frozenset({"3.0.0a19", "3.0.0a20", "3.0.10"})
 _REQUIRED_API = ("pcb_layer_polygons", "pcb_geometry", "microwave_sweep",
                  "microwave_boundaries", "mesh_generation", "mesh_sizing")
 _PROBE_SCRIPT = """
+import os, sys
+from pathlib import Path
+if sys.platform == 'win32' and hasattr(os, 'add_dll_directory'):
+    _scripts = Path(sys.prefix) / 'Scripts'
+    if (_scripts / 'python3.dll').is_file():
+        os.add_dll_directory(str(_scripts))
 import emerge as em
 import importlib.util
 import inspect
@@ -77,7 +84,12 @@ checks = {
 }
 gerber_reason = ''
 try:
-    from emerge.beta.gerber import FileBasedPCB
+    try:
+        from emerge.read import FileBasedPCB
+        gerber_extra = 'emerge[cad]'
+    except ImportError:
+        from emerge.beta.gerber import FileBasedPCB
+        gerber_extra = 'emerge[gerber]'
     loader = getattr(FileBasedPCB, 'layer_from_file', None)
     loader_parameters = inspect.signature(loader).parameters
     constructor_parameters = inspect.signature(FileBasedPCB).parameters
@@ -86,12 +98,12 @@ try:
         all(name in loader_parameters for name in ('layer', 'filename', 'res_mm')) and
         all(name in constructor_parameters for name in ('thickness', 'unit', 'layers', 'zs')))
     if not gerber_dependency:
-        gerber_reason = 'Install emerge[gerber] in the selected solver Python environment.'
+        gerber_reason = f'Install {gerber_extra} in the selected solver Python environment.'
     elif not checks['gerber_loader']:
         gerber_reason = 'The selected EMerge runtime does not expose the required FileBasedPCB API.'
 except (ImportError, ModuleNotFoundError, TypeError, ValueError) as error:
     checks['gerber_loader'] = False
-    gerber_reason = ('Native Gerber loading is unavailable; install emerge[gerber] in the '
+    gerber_reason = ('Native Gerber loading is unavailable; install emerge[cad] in the '
                      'selected solver Python environment: ' + str(error))
 present = importlib.util.find_spec('emcad') is not None
 print(json.dumps({'version': str(em.__version__), 'emcad_version':
@@ -173,12 +185,15 @@ def _probe_executable(executable: Path) -> dict:
 def probe_engine(python_executable: str | None) -> dict:
     project = Path(__file__).resolve().parents[2]
     candidates = engine_interpreter_candidates("emerge", project, python_executable)
+    first_error = None
     last = None
     for candidate in candidates:
         last = _probe_executable(candidate)
         if last["available"]:
             return last
-    return last or {"available": False, "reason": "No EMerge Python interpreter found.", "capabilities": []}
+        if first_error is None and candidate.is_file():
+            first_error = last
+    return first_error or last or {"available": False, "reason": "No EMerge Python interpreter found.", "capabilities": []}
 
 
 def run_engine(case: dict, *, radiation_requested: bool, python_executable: str | None,

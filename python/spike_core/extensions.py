@@ -90,6 +90,9 @@ class ExtensionManifest:
     bundled: bool = False
     limits: Dict[str, Any] = field(default_factory=dict)
     ui: Dict[str, Any] = field(default_factory=dict)
+    capabilities: List[str] = field(default_factory=list)
+    ipc: Dict[str, Any] = field(default_factory=dict)
+    runtime_requirements: Dict[str, Any] = field(default_factory=dict)
 
     @classmethod
     def from_dict(cls, value: Dict[str, Any]) -> "ExtensionManifest":

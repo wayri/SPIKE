@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-# Copyright (c) 2026 SigHarmonic
+# Copyright (c) 2026 Yawar B (wayri) and SPIKE contributors
 """Original typed planar-PCB solid compiler using an injected Gmsh OCC API.
 
 No caller scripts/CAD files are executed. The caller owns process isolation,
@@ -42,7 +42,7 @@ def _loop(value, max_points=2048):
     _require(len({tuple(p) for p in value}) == len(value), 'Repeated polygon vertex.')
 
 
-def validate_request(request):
+def validate_request(request, *, max_cells=100000, max_vertices=100000):
     """Validate all geometry before calling the native kernel."""
     if isinstance(request, dict) and request.get('contract') == 'spike/gmsh-occ-assembly/v1':
         from .assembly_thermal_joint_mesh import validate_joint_job
@@ -50,7 +50,7 @@ def validate_request(request):
         return
     if isinstance(request, dict) and request.get('contract') == 'spike/gmsh-occ-step/v1':
         from .assembly_thermal_cad import validate_step_job
-        validate_step_job(request)
+        validate_step_job(request, max_cells=max_cells, max_vertices=max_vertices)
         return
     _require(isinstance(request, dict), 'Request must be an object.')
     focused = request.get('contract') == 'spike/gmsh-occ-mesh/v2'
@@ -98,8 +98,8 @@ def validate_request(request):
     options = request['mesh']
     _keys(options, ('min_size_mm', 'max_size_mm', 'max_cells', 'max_vertices'))
     _require(1e-6 <= _number(options['min_size_mm']) <= _number(options['max_size_mm']), 'Invalid mesh size.')
-    for key in ('max_cells', 'max_vertices'):
-        _require(type(options[key]) is int and 4 <= options[key] <= 100000, 'Invalid output budget.')
+    for key, ceiling in (('max_cells', max_cells), ('max_vertices', max_vertices)):
+        _require(type(options[key]) is int and 4 <= options[key] <= ceiling, 'Invalid output budget.')
     if focused:
         metadata = request['object_metadata']
         _require(isinstance(metadata, dict) and set(metadata) == names,

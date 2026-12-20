@@ -9,7 +9,104 @@ from __future__ import annotations
 
 import math
 
-from extensions.openems_suite.openems_adapter_source import pad_polygon
+# pad_polygon relocated locally from retired openems_suite
+def pad_polygon(pad):
+    shape = str(pad.get("shape", "circle")).lower()
+    if shape not in ("rect", "circle", "oval", "roundrect") or pad.get("custom_geometry"):
+        raise ValueError("GEOMETRY_PAD_CONTOUR_UNQUALIFIED")
+    drill_shape = pad.get("drill_shape")
+    drill_size = pad.get("drill_size")
+    if (pad.get("drill") or pad.get("drill_size_mm") or pad.get("plated")
+            or (isinstance(drill_size, (list, tuple)) and any(drill_size))
+            or (drill_size and not isinstance(drill_size, (list, tuple)))
+            or str(pad.get("pad_kind") or pad.get("type") or "").lower() in
+                ("thru_hole", "np_thru_hole", "through_hole", "pth", "npth")
+            or not isinstance(drill_shape, (str, type(None)))
+            or (isinstance(drill_shape, str) and drill_shape.lower() not in ("", "none"))):
+        raise ValueError("GEOMETRY_PADSTACK_UNMODELED")
+    def numeric(value):
+        try:
+            return not isinstance(value, bool) and isinstance(value, (int, float)) and math.isfinite(value)
+        except OverflowError:
+            return False
+    rotation = pad.get("rotation", pad.get("angle", 0))
+    if not numeric(rotation):
+        raise ValueError("GEOMETRY_PAD_ROTATION_INVALID")
+    center, size = pad.get("at"), pad.get("size")
+    if isinstance(center, dict) and set(center) == {"x", "y"}:
+        center = [center["x"], center["y"]]
+    if (not isinstance(center, (list, tuple)) or len(center) != 2
+            or not isinstance(size, (list, tuple)) or len(size) != 2
+            or not all(numeric(value) for value in list(center) + list(size))
+            or min(size) <= 0):
+        raise ValueError("GEOMETRY_PAD_DIMENSIONS_INVALID")
+    sx, sy = float(size[0]), float(size[1])
+    # Maximum contour sagitta is 1 um. This is a geometry approximation, not
+    # a claim that a field mesh or the resulting RF response has converged.
+    def segments(radius, sweep):
+        if radius <= 0:
+            return 1
+        count = max(4, math.ceil(sweep / (2 * math.acos(max(-1.0, 1 - min(0.001 / radius, 1.0))))))
+        if count > 1024:
+            raise ValueError("GEOMETRY_PAD_CONTOUR_RESOURCE_LIMIT")
+        return count
+    def arc(cx, cy, radius, start, stop):
+        count = segments(radius, stop - start)
+        return [(cx + radius * math.cos(start + (stop-start) * i / count),
+                 cy + radius * math.sin(start + (stop-start) * i / count))
+                for i in range(count + 1)]
+    if shape == "rect":
+        local = [(-sx/2, -sy/2), (sx/2, -sy/2), (sx/2, sy/2), (-sx/2, sy/2)]
+    elif shape == "circle":
+        if abs(sx-sy) > 1e-9 * max(sx, sy):
+            raise ValueError("GEOMETRY_PAD_DIMENSIONS_INVALID")
+        local = arc(0, 0, sx/2, 0, 2 * math.pi)[:-1]
+    elif shape == "oval":
+        radius = min(sx, sy) / 2
+        if abs(sx-sy) <= 1e-9 * max(sx, sy):
+            local = arc(0, 0, radius, 0, 2 * math.pi)[:-1]
+        elif sx > sy:
+            offset = (sx-sy)/2
+            local = (arc(offset, 0, radius, -math.pi/2, math.pi/2)
+                     + arc(-offset, 0, radius, math.pi/2, 3*math.pi/2))
+        else:
+            offset = (sy-sx)/2
+            local = (arc(0, offset, radius, 0, math.pi)
+                     + arc(0, -offset, radius, math.pi, 2*math.pi))
+    else:
+        ratio = pad.get("roundrect_rratio")
+        if not numeric(ratio) or not 0 <= ratio <= 0.5:
+            raise ValueError("GEOMETRY_PAD_CONTOUR_UNQUALIFIED")
+        radius = float(ratio) * min(sx, sy)
+        if radius == 0:
+            local = [(-sx/2, -sy/2), (sx/2, -sy/2), (sx/2, sy/2), (-sx/2, sy/2)]
+        else:
+            local = (
+                arc(sx/2-radius, -sy/2+radius, radius, -math.pi/2, 0)
+                + arc(sx/2-radius, sy/2-radius, radius, 0, math.pi/2)
+                + arc(-sx/2+radius, sy/2-radius, radius, math.pi/2, math.pi)
+                + arc(-sx/2+radius, -sy/2+radius, radius, math.pi, 3*math.pi/2)
+            )
+    distinct = []
+    for xy in local:
+        if not distinct or math.hypot(xy[0]-distinct[-1][0], xy[1]-distinct[-1][1]) > 1e-12:
+            distinct.append(xy)
+    if len(distinct) > 1 and math.hypot(distinct[0][0]-distinct[-1][0], distinct[0][1]-distinct[-1][1]) <= 1e-12:
+        distinct.pop()
+    angle = math.radians(rotation % 360)
+    cosine, sine = math.cos(angle), math.sin(angle)
+    points = [(center[0] + cosine * dx - sine * dy,
+               center[1] + sine * dx + cosine * dy) for dx, dy in distinct]
+    if (not all(numeric(value) for point in points for value in point)
+            or len(points) < 4
+            or any(points[index] == points[(index+1) % len(points)] for index in range(len(points)))):
+        raise ValueError("GEOMETRY_PAD_DIMENSIONS_INVALID")
+    return [[point[0] for point in points], [point[1] for point in points]]
+'''
+exec(compile(PAD_POLYGON_SOURCE, "<spike-pad-geometry>", "exec"))
+
+VIA_SHELL_SOURCE = r'''
+
 from extensions.emerge_suite.stackup import compile_stackup
 
 

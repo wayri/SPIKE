@@ -1536,11 +1536,9 @@ Managed downloads remain disabled. See `docs/SOLVER_MANAGER.md`.
 
 ### openEMS (`external.openems`)
 
-The adapter implementation and reference evidence are owned by the bundled
-`extensions/openems_suite` package. Its extension menu exposes explicit
-high-frequency PI and SI port-sweep workflows. The existing worker and CLI
-methods remain compatibility entry points into that package. OpenEMS is an
-electromagnetic solver and the extension does not advertise thermal analysis.
+The `extensions/openems_suite` package was retired in 0.5.0. Existing worker and
+CLI entry points remain fail-closed compatibility stubs. OpenEMS is an
+electromagnetic solver and does not advertise thermal analysis.
 
 - State: `reference_validated` only when the isolated native-object probe passes
   and the openEMS/adapter versions match the packaged three-level patch-antenna

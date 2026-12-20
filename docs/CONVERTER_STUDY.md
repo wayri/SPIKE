@@ -14,7 +14,7 @@ custom PWM power stages.
 - Worker: `validate_converter_study`, `run_converter_study`, and
   `converter_capabilities`
 - CLI: `spike converter-study DESIGN STUDY [--extraction-result RESULT]`
-- Extension: `extensions/converter-analysis`
+- Extension: `extensions/converter-analysis` (retired in 0.5.0)
 
 The CLI and worker use the same orchestration code. Unsupported or incomplete
 setups fail preflight instead of producing placeholder measurements.

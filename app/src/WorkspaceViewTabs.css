@@ -1,4 +1,5 @@
 /* SPDX-License-Identifier: Apache-2.0 */
+/* Copyright (c) 2026 Yawar B (wayri) and SPIKE contributors */
 .workspace-view-tabs{display:flex;align-items:center;gap:8px;min-width:0;border-bottom:1px solid var(--spike-table-border-strong);background:var(--spike-table-field);padding:4px 6px}
 .workspace-view-tabs>[role="tablist"]{display:flex;align-items:center;gap:3px;min-width:0;overflow-x:auto}
 .workspace-view-tab-wrap{display:flex;align-items:center;flex:0 0 auto;border:1px solid var(--spike-table-border-strong);border-radius:4px;background:var(--spike-table-action-bg)}
@@ -26,7 +27,7 @@
    horizontally; controls never wrap into a third navigation row. */
 .app-shell.interface-clean .workspace.focus-workspace {
   grid-template-rows:36px minmax(0,1fr)!important;
-  grid-template-areas:"commands commands" "viewport focus-tool"!important;
+  grid-template-areas:"commands commands commands" "viewport focus-tool tab-rail"!important;
 }
 .workspace-command-row { grid-area:commands;display:flex;align-items:center;gap:6px;min-width:0;height:36px;padding:0 6px;box-sizing:border-box;border-bottom:1px solid var(--spike-table-border);background:var(--spike-table-toolbar); }
 .workspace-command-row > .workspace-view-tabs { flex:1 1 160px;min-width:70px;border:0;padding:0;background:transparent;gap:3px; }
@@ -43,9 +44,9 @@
 .workspace-command-row .toolbar-menu-trigger { min-width:26px;width:26px;min-height:26px;height:26px;padding:3px; }
 .workspace-command-row .toolbar-menu-trigger > span,.workspace-command-row .toolbar-menu-trigger > svg:last-child { display:none; }
 .app-shell.interface-clean .canvas-area { grid-template-rows:minmax(0,1fr) auto!important; }
-.app-shell.interface-clean .workspace-document-open .workspace-view-tabs,
-.app-shell.interface-clean .workspace-document-open .workspace-viewport-tools { display:none; }
-.app-shell.interface-clean .workspace-document-open .workspace-editor-tabs { flex:1; }
+.app-shell.interface-clean .focus-panel-expanded .workspace-view-tabs,
+.app-shell.interface-clean .focus-panel-expanded .workspace-viewport-tools { display:none; }
+.app-shell.interface-clean .focus-panel-expanded .workspace-editor-tabs { flex:1; }
 .app-shell.interface-clean .workspace-header-utilities .toolbar-menu-trigger { width:28px;min-width:28px;height:28px;padding:4px; }
 .app-shell.interface-clean .workspace-header-utilities .toolbar-menu-trigger > span,
 .app-shell.interface-clean .workspace-header-utilities .toolbar-menu-trigger > svg:last-child { display:none; }

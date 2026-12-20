@@ -1,5 +1,65 @@
 # SPIKE Release Notes
 
+## SPIKE desktop 0.5.0 — focused engineering preview
+
+**Channel:** engineering preview (unsigned source preparation; not production
+or physics-signoff qualified). Knowledgeable human numerical and firmware review
+remains pending.
+
+### Retained & upgraded capabilities
+- **Elmer FEM (`extensions/elmer_suite/`, `python/spike_core/elmer/`):** opt-in
+  SHA-256-pinned external `ElmerSolver` integration covering steady thermal,
+  linear elasticity, electrostatics, and magnetostatics (SIF/VTU), backed by
+  `vtu_field_bridge.py` (`Temperature`, `Displacement`, `Potential`, `AV`),
+  `field_artifact_v2.py`, `process_memory_observation.py`, and bounded
+  file-backed bulk artifacts (`extension_sdk/python/spike_extension_sdk.py`,
+  `runtime_locations.py`, `sparselizard_process.py`).
+- **Gmsh 5.0.0 opt-in meshing (`extensions/gmsh_suite/profile_v2.py`):** dual
+  `4.15.2` / `5.0.0` SHA-256 manifest discovery (`pdel3d`, `rtree3d`, MSH 4.2)
+  with external process isolation and zero bundled binaries.
+- **EMerge & Optycal retained and refreshed:** `emerge_suite` (`gerber_source`,
+  `README`, `spike-extension.json`), `optycal_suite` manifest sync, EMerge UI
+  upgrades (`EMergeExtension`, `EMergeGerberImport`, `EMergeExamples`,
+  `examples/emerge/gallery/`, `EMPrincipalPolarPlot`, `emPrincipalCuts`), and
+  relocated local `pad_polygon` helper (no `openems_suite` dependency).
+- **Upgraded 3D viewport & minimalist UI polish:** `elmerMultiFieldScene`,
+  `ViewportVizController`, `fieldAppearanceControls` (CAD-over-field and
+  6-plane/box clipping), `studioLighting`, `vectorGlyphLayer`,
+  `meshQualityOverlay`, `oitPipeline`, `scientificColormaps`,
+  `ScientificColorbar`, `RightPanelTabRail`, `ViewportHudPill`,
+  `commandHistory`, `commandRegistry` (`5` menus, max depth `4`),
+  `SelectSearchLayer.css` dropdown border fix, expanded Apache-2.0 icon set
+  (`226` exports), and Phase D CSS grid fixes.
+- **Extension schema compatibility:** `ExtensionManifest` and
+  `extension_workflows.py` accept `capabilities`, `ipc`,
+  `runtime_requirements`, `solver_domains`, and `role`. Retained extensions:
+  `elmer_suite`, `gmsh_suite`, `emerge_suite`, `optycal_suite`, `mcad-export`
+  (`Apache-2.0`), `odb-import` (`Apache-2.0`), and `net-inventory`.
+
+### Focused pruning
+- Removed `7` experimental non-core extensions (`palace_suite`, `openems_suite`,
+  `su2_suite`, `calculix_suite`, `xyce_suite`, `converter-analysis`,
+  `harness-engine`), obsolete extension scripts/tests, `30` incomplete UI
+  panels, and `10` stale root development/experiment items.
+- Kept the `13` pre-existing tracked native-optics/particle backend paths
+  unchanged in this release pass.
+
+### Licensing & external runtime policy (zero-conflict lightweight release)
+- All SPIKE host code, adapters, UI panels, and workflows carry `Apache-2.0`
+  notices.
+- External third-party engine runtimes are **NOT redistributed** inside SPIKE
+  Windows/Linux/macOS installers — keeping packages lightweight and free of
+  AGPL-3.0 / proprietary Intel MKL EULA redistribution conflicts. Users install
+  optional engines separately as isolated external subprocesses:
+  - `EMerge 3.0.10`: `GPL-2.0-or-later` (runtime venv pulls external deps such
+    as AGPL-3.0 `gmsh`/`sparta-solver` and proprietary Intel MKL/OpenMP).
+  - `Optycal 0.2.0`: `MIT`.
+  - `Gmsh 5.0.0`: PyPI wheel `AGPL-3.0-or-later` / standalone SDK
+    `GPL-2.0-or-later`.
+  - `Elmer FEM`: `GPL-2.0-or-later` / `LGPL-2.1`.
+
+---
+
 ## SPIKE desktop 0.3.0 — community engineering preview
 
 **Channel:** community engineering preview for testing. The current-source

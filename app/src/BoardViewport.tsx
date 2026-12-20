@@ -48,6 +48,7 @@ import { boardThermalCellProbe, boardThermalDisplaySurfaces, boardThermalTempera
 import { buildEMViewportScene, emViewportSampleIndexForIntersection, emViewportScaleGradient } from "./emViewportScene";
 import { buildExtensionMeshScene, type ExtensionMesh } from "./extensionMeshViewport";
 import type { EMViewportData, EMViewportSettings } from "./emViewportResults";
+import { ViewportVizController, type ViewportVizControllerOptions, type ViewportVizStatus } from "./viz/viewportVizController";
 import { emRadiationMeshData, emRadiationProbeAtVertex, type EmRadiationProbe } from "./emRadiationViewport";
 import type { EMergeAngularPattern } from "./emergePatternInterpolation";
 import { admitSiCrosstalkViewport, type AdmittedSiCrosstalkViewport, type SiCrosstalkViewportResult } from "./siCrosstalkViewport";
@@ -208,6 +209,8 @@ export const previewViewportTarget = (target: ViewportHoverTarget | null) => {
 type ViewMode = "2D" | "3D";
 type Props = {
   qualityTarget?: HTMLElement | null;
+  vizOptions?: ViewportVizControllerOptions;
+  onVizStatus?: (status: ViewportVizStatus) => void;
   onEmiScene?: (scene: THREE.Group) => void;
   viewMode: ViewMode;
   visibleLayers: Record<string, boolean>;
@@ -987,8 +990,13 @@ function resultAxisTicks(minimumMm: number, maximumMm: number, desiredCount = 5)
 const EMPTY_VIEWPORT_LIST: never[] = [];
 const EMPTY_VIEWPORT_MAP: Record<string, never> = {};
 
-function BoardViewportRenderer({ qualityTarget, onEmiScene, viewMode, visibleLayers, layerOpacity, layerSeparation, showVias, showNetNames = false, showModels, showSmdModels, showThtModels, assemblyModels = EMPTY_VIEWPORT_LIST, assemblySelectorPreviews = EMPTY_VIEWPORT_LIST, virtualBoards = EMPTY_VIEWPORT_LIST, assemblyBoardDesigns = EMPTY_VIEWPORT_MAP, assemblyLayerVisibility = EMPTY_VIEWPORT_MAP, assemblyLayerOpacity = EMPTY_VIEWPORT_MAP, assemblyLayerFocus = EMPTY_VIEWPORT_MAP, onAssemblyLayerFocus, assemblyBoardVisibility = EMPTY_VIEWPORT_MAP, assemblyExplodeOffsets = EMPTY_VIEWPORT_MAP, assemblySnapTargets = EMPTY_VIEWPORT_LIST, selectedAssemblySnapTargetId = null, onAssemblySnapTarget, assemblyResultOverlays = EMPTY_VIEWPORT_LIST, selectedBoardInstanceId = null, onBoardInstanceSelect, onAssemblyNetSelect, onAssemblyComponentSelect, onShowAllAssemblyBoards, linkedAssemblyNets = EMPTY_VIEWPORT_MAP, virtualHarnesses = EMPTY_VIEWPORT_LIST, selectedHarnessId = null, selectedHarnessConductorId = null, onHarnessSelect, topologySelectorActive = false, selectedTopologyId = null, onTopologySelect, isolatedAssemblyPartId = null, assemblySection = DEFAULT_ASSEMBLY_SECTION, navigationMode, navigationInertia, showWorldGrid = true, viewportBackground = "dark", showAxes = true, selectionBlink = true, renderingQuality = "balanced", antialiasing = true, maximumFps = 120, cameraCommand, viewportRestore = null, selectionFilter, selectedId, selectedPosition, selectedNet = null, highlightedNets = EMPTY_VIEWPORT_LIST, isolatedNet = null, analysisResult = null, resultVisualization, analysisNets = EMPTY_VIEWPORT_LIST, probes = EMPTY_VIEWPORT_LIST, showProbes = true, hoverProbeEnabled = false, hoverProbeKind = "universal", traceValuePopupsEnabled = false, tracePopupHistoryLimit = 48, tracePopupResultBoardInstanceId = null, terminalMarkers = EMPTY_VIEWPORT_LIST, thermalScenario = null, thermalVisibility = { volume: true, heatSources: true, airflow: true, hardware: true, field: true }, emRadiation = null, emOverlay = null, extensionMesh = null, fieldVolume = null, onFieldError, onEmSample, siCrosstalk = null, board, onSelect, onHoverProbe, onNetTune, onContextMenu, onOrbitCenter, onCamera, onLayoutView, onTelemetry, onModelStatus, sceneLoadToken = null, onSceneReady, onAssemblyPartViewportStatus }: Props) {
+function BoardViewportRenderer({ qualityTarget, vizOptions, onVizStatus, onEmiScene, viewMode, visibleLayers, layerOpacity, layerSeparation, showVias, showNetNames = false, showModels, showSmdModels, showThtModels, assemblyModels = EMPTY_VIEWPORT_LIST, assemblySelectorPreviews = EMPTY_VIEWPORT_LIST, virtualBoards = EMPTY_VIEWPORT_LIST, assemblyBoardDesigns = EMPTY_VIEWPORT_MAP, assemblyLayerVisibility = EMPTY_VIEWPORT_MAP, assemblyLayerOpacity = EMPTY_VIEWPORT_MAP, assemblyLayerFocus = EMPTY_VIEWPORT_MAP, onAssemblyLayerFocus, assemblyBoardVisibility = EMPTY_VIEWPORT_MAP, assemblyExplodeOffsets = EMPTY_VIEWPORT_MAP, assemblySnapTargets = EMPTY_VIEWPORT_LIST, selectedAssemblySnapTargetId = null, onAssemblySnapTarget, assemblyResultOverlays = EMPTY_VIEWPORT_LIST, selectedBoardInstanceId = null, onBoardInstanceSelect, onAssemblyNetSelect, onAssemblyComponentSelect, onShowAllAssemblyBoards, linkedAssemblyNets = EMPTY_VIEWPORT_MAP, virtualHarnesses = EMPTY_VIEWPORT_LIST, selectedHarnessId = null, selectedHarnessConductorId = null, onHarnessSelect, topologySelectorActive = false, selectedTopologyId = null, onTopologySelect, isolatedAssemblyPartId = null, assemblySection = DEFAULT_ASSEMBLY_SECTION, navigationMode, navigationInertia, showWorldGrid = true, viewportBackground = "dark", showAxes = true, selectionBlink = true, renderingQuality = "balanced", antialiasing = true, maximumFps = 120, cameraCommand, viewportRestore = null, selectionFilter, selectedId, selectedPosition, selectedNet = null, highlightedNets = EMPTY_VIEWPORT_LIST, isolatedNet = null, analysisResult = null, resultVisualization, analysisNets = EMPTY_VIEWPORT_LIST, probes = EMPTY_VIEWPORT_LIST, showProbes = true, hoverProbeEnabled = false, hoverProbeKind = "universal", traceValuePopupsEnabled = false, tracePopupHistoryLimit = 48, tracePopupResultBoardInstanceId = null, terminalMarkers = EMPTY_VIEWPORT_LIST, thermalScenario = null, thermalVisibility = { volume: true, heatSources: true, airflow: true, hardware: true, field: true }, emRadiation = null, emOverlay = null, extensionMesh = null, fieldVolume = null, onFieldError, onEmSample, siCrosstalk = null, board, onSelect, onHoverProbe, onNetTune, onContextMenu, onOrbitCenter, onCamera, onLayoutView, onTelemetry, onModelStatus, sceneLoadToken = null, onSceneReady, onAssemblyPartViewportStatus }: Props) {
   const renderQuality = (badge: ReactNode) => qualityTarget ? createPortal(badge, qualityTarget) : badge;
+  const vizControllerRef = useRef<ViewportVizController | null>(null);
+  const vizOptionsRef = useRef<ViewportVizControllerOptions | undefined>(vizOptions);
+  vizOptionsRef.current = vizOptions;
+  const onVizStatusRef = useRef(onVizStatus);
+  onVizStatusRef.current = onVizStatus;
   const [incomingBoard, setIncomingBoard] = useState<ParsedBoard | null>(null);
   const [fullModelState, setFullModelState] = useState<"none" | "loading" | "ready" | "failed">("none");
   const [componentModelState, setComponentModelState] = useState<"none" | "loading" | "ready" | "failed">("none");
@@ -1357,6 +1365,12 @@ function BoardViewportRenderer({ qualityTarget, onEmiScene, viewMode, visibleLay
     renderer.localClippingEnabled = true;
     renderer.domElement.className = "three-canvas";
     host.appendChild(renderer.domElement);
+    const vizController = new ViewportVizController(scene, renderer);
+    vizControllerRef.current = vizController;
+    if (vizOptionsRef.current) {
+      const vizStatus = vizController.apply(vizOptionsRef.current);
+      onVizStatusRef.current?.(vizStatus);
+    }
     const gpuRecovery = installWebGLRecovery(renderer.domElement, {
       lost: () => { host.dataset.webglContext = "lost"; setModelError("[SPIKE-FE-VIEW-E-0002] WebGL context lost. Waiting for GPU restoration. Close other GPU-heavy applications or reduce rendering quality; reopen this workspace if it does not recover."); },
       restored: () => { host.dataset.webglContext = "ready"; renderer.shadowMap.needsUpdate = true; setModelError(message => message.startsWith("[SPIKE-FE-VIEW-E-0002]") ? "" : message); },
@@ -2587,6 +2601,8 @@ function BoardViewportRenderer({ qualityTarget, onEmiScene, viewMode, visibleLay
       gltfSceneCache.releaseIdle();
       selectionBox.geometry.dispose();
       (selectionBox.material as THREE.Material).dispose();
+      vizController.dispose();
+      vizControllerRef.current = null;
       renderer.dispose();
       keyLightRef.current = undefined;
       assemblyGizmoRef.current = undefined;
@@ -2596,6 +2612,12 @@ function BoardViewportRenderer({ qualityTarget, onEmiScene, viewMode, visibleLay
       host.removeChild(renderer.domElement);
     };
   }, []);
+
+  useEffect(() => {
+    const controller = vizControllerRef.current;
+    if (!controller || !vizOptions) return;
+    onVizStatusRef.current?.(controller.apply(vizOptions));
+  }, [vizOptions]);
 
   useEffect(() => {
     const controls = [controls3dRef.current, controls2dRef.current].filter((value): value is OrbitControls => Boolean(value));

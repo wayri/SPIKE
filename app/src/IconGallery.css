@@ -1,4 +1,5 @@
 /* SPDX-License-Identifier: Apache-2.0 */
+/* Copyright (c) 2026 Yawar B (wayri) and SPIKE contributors */
 .modal-shade.icon-gallery-shade { position: fixed; inset: 0; z-index: 82; display: grid; place-items: center; padding: 18px; background: var(--spike-popup-backdrop); }
 .icon-gallery { width: min(980px, calc(100vw - 36px)); max-height: min(820px, calc(100vh - 36px)); display: grid; grid-template-rows: auto auto minmax(180px, 1fr) auto; overflow: hidden; color: var(--spike-text); background: var(--spike-surface-panel); border: 1px solid var(--spike-border-default); box-shadow: var(--spike-popup-shadow); font: 12px/1.35 Inter, "Segoe UI", sans-serif; }
 .icon-gallery > header { min-width: 0; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 16px; border-bottom: 1px solid var(--spike-border-subtle); background: var(--spike-surface-raised); }
@@ -6,7 +7,7 @@
 .icon-gallery header small { color: var(--spike-accent-text); font-size: 9px; letter-spacing: .14em; }
 .icon-gallery button { display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid transparent; color: var(--spike-text-muted); background: transparent; cursor: pointer; }
 .icon-gallery button:hover, .icon-gallery button:focus-visible { border-color: var(--spike-accent-strong); outline: 2px solid var(--spike-accent); outline-offset: 1px; }
-.icon-gallery-tools { display: grid; grid-template-columns: minmax(220px, 1fr) minmax(150px, 220px) auto; align-items: center; gap: 10px; padding: 11px 16px; border-bottom: 1px solid var(--spike-border-subtle); }
+.icon-gallery-tools { display: grid; grid-template-columns: minmax(220px, 1fr) minmax(140px, 200px) auto auto; align-items: center; gap: 10px; padding: 11px 16px; border-bottom: 1px solid var(--spike-border-subtle); }
 .icon-gallery-tools label { min-width: 0; display: flex; align-items: center; gap: 8px; padding: 0 9px; border: 1px solid var(--spike-border-default); background: var(--spike-surface-field); }
 .icon-gallery-tools input, .icon-gallery-tools select { min-width: 0; height: 34px; color: var(--spike-text); background: var(--spike-surface-field); border: 1px solid var(--spike-border-default); font: inherit; }
 .icon-gallery-tools input { width: 100%; border: 0; outline: 0; }

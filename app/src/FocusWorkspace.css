@@ -1,4 +1,5 @@
 /* SPDX-License-Identifier: Apache-2.0 */
+/* Copyright (c) 2026 Yawar B (wayri) and SPIKE contributors */
 
 /* A quiet, board-first shell. All interactive colors come from tableTheme.css. */
 
@@ -495,3 +496,80 @@
 .focus-tool-content .inspector .setup-block { display:grid;gap:10px;margin-bottom:18px; }
 .focus-tool-content .inspector .inspector-actions { display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;padding-bottom:0; }
 @media(max-width:850px) { .focus-tool-content .inspector { padding:12px; }.focus-tool-content .inspector .property-row { gap:10px;grid-template-columns:minmax(80px,.8fr) minmax(0,1.4fr); } }
+
+.focus-tool-heading:focus-visible,.focus-command-header:focus-visible { outline:2px solid var(--spike-control-focus);outline-offset:-2px; }
+.focus-panel-scale > .sr-only { position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0; }
+
+/* Shared location and window actions have reserved space, including narrow docks. */
+.focus-tool-heading .panel-navigation-breadcrumb { white-space:nowrap;font-size:11px; }
+.focus-tool-heading .panel-navigation-breadcrumb > span:first-child { flex:none; }
+.focus-tool-heading .focus-tool-window-actions { display:flex;align-items:center;gap:4px;flex:none; }
+@container tool-panel (max-width:600px) {
+ .focus-tool-deck > .focus-tool-heading { display:grid;grid-template-columns:minmax(0,1fr) 28px;grid-template-areas:"location close" "actions actions";gap:5px;padding:6px 8px; }
+ .focus-tool-deck > .focus-tool-heading > .panel-navigation { grid-area:location;min-width:0; }
+ .focus-tool-heading > .focus-tool-window-actions { grid-area:actions;justify-content:flex-end; }
+ .focus-tool-deck > .focus-tool-heading > button:last-child { grid-area:close; }
+ .focus-tool-heading .focus-tool-window-actions button { width:28px;padding:4px; }
+ .focus-tool-heading .focus-tool-window-actions button span { display:none; }
+}
+
+.focus-command-header { gap:4px; }
+.focus-command-header > strong { flex:1;min-width:0; }
+.focus-command-header > .spike-control--icon { flex:none;width:24px;min-width:24px;min-height:24px;padding:3px; }
+.focus-command-header > .spike-control--compact { flex:none;width:28px;min-width:28px;padding:4px; }
+.focus-command-header > .spike-control--compact > span { display:none; }
+
+/* Phase B: Clean mode is strictly viewport-first with right-only expandable panel + slim tab rail. */
+.app-shell.focus-shell.interface-clean .workspace-taskbar { display: none; }
+.app-shell.focus-shell.interface-clean.board-first {
+  grid-template-rows: var(--ui-title-height, 48px) minmax(0, 1fr) 28px;
+}
+.app-shell.focus-shell.interface-clean .workspace.focus-workspace {
+  grid-template-columns: minmax(0, 1fr) 0px 44px;
+  grid-template-areas: "viewport focus-tool tab-rail";
+}
+.app-shell.focus-shell.interface-clean #simulation-workspace.guided-run-open {
+  grid-template-rows: 36px minmax(0, 1fr) !important;
+  grid-template-columns: minmax(0, 1fr) clamp(260px, var(--focus-panel-width, 360px), min(720px, 44vw)) 44px !important;
+  grid-template-areas: "commands commands commands" "viewport focus-tool tab-rail" !important;
+}
+.app-shell.focus-shell.interface-clean .workspace.focus-workspace.focus-panel-open,
+.app-shell.focus-shell.interface-clean .workspace.focus-workspace.guided-run-open {
+  grid-template-columns: minmax(0, 1fr) clamp(260px, var(--focus-panel-width, 360px), min(720px, 44vw)) 44px;
+}
+.app-shell.focus-shell.interface-clean .workspace.focus-workspace.focus-panel-expanded {
+  grid-template-columns: 0px minmax(0, 1fr) 44px;
+}
+.app-shell.focus-shell.interface-clean .viewport-colorbar {
+  bottom: 52px;
+}
+.app-shell.focus-shell.interface-clean .guided-run-dock.guided-run-right-dock {
+  grid-area: focus-tool;
+  position: relative;
+  z-index: 24;
+  min-width: 0;
+  min-height: 0;
+  max-height: 100%;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  background: var(--spike-table-toolbar);
+  border-left: 1px solid var(--spike-table-border);
+  box-shadow: none;
+}
+.app-shell.focus-shell.interface-clean .guided-run-dock.guided-run-right-dock .guided-run-targets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+@media (max-width: 960px) {
+  .app-shell.focus-shell.interface-clean .workspace.focus-workspace.focus-panel-open,
+  .app-shell.focus-shell.interface-clean .workspace.focus-workspace.guided-run-open,
+  .app-shell.focus-shell.interface-clean #simulation-workspace.guided-run-open {
+    grid-template-columns: minmax(320px, 1fr) clamp(240px, 38vw, 340px) 44px !important;
+    grid-template-rows: 36px minmax(0, 1fr) !important;
+    grid-template-areas: "commands commands commands" "viewport focus-tool tab-rail" !important;
+  }
+}

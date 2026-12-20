@@ -2,6 +2,14 @@ import { useWorkspaceViews } from "./useWorkspaceViews";
 import WorkspaceHeader from "./WorkspaceHeader";
 import { Move, Link2 } from "./icons";
 import "./interfaceLayout.css";
+import "./SelectSearchLayer.css";
+import ScientificColorbar, { type ScientificColorbarSettings } from "./shell/ScientificColorbar";
+import RightPanelTabRail from "./shell/RightPanelTabRail";
+import ViewportHudPill from "./shell/ViewportHudPill";
+import { CommandHistoryManager } from "./commandHistory";
+import type { RightPanelTab } from "./commandRegistry";
+import { buildShellFocusCommands } from "./shell/buildShellFocusCommands";
+import EMergeExamples from "./EMergeExamples";
 import {defaultStudioFeedback} from "./studioFeedback";
 import WorkspaceIntentReviewPanel, {type WorkspaceReviewedIntent} from "./WorkspaceIntentReviewPanel";
 import {suggestWorkspaceIntents,type WorkspaceIntentContext,type WorkspaceIntentSuggestion} from "./workspaceIntentModel";
@@ -16,7 +24,6 @@ import SolverSuitePanel from "./SolverSuitePanel";
 import SupportReportPreview from "./SupportReportPreview";
 import { solverDisplayName } from "./solverManagerModel";
 import { solverSuiteCatalog, type SolverSuiteAction } from "./solverSuiteCatalog";
-import NativeCfdWorkbench from "./NativeCfdWorkbench";
 import MainFieldControls from "./MainFieldControls";
 import { useMainFieldViewport } from "./mainFieldViewport";
 import { HideControlIcon } from "./navigationIcons";
@@ -41,13 +48,9 @@ import ViewportActionMenu, { type ContextMenuGroup } from "./ViewportActionMenu"
 import { viewportSmartContext, viewportObjectSnapshot } from "./viewportSmartContext";
 import ThermalHistoryPopup from "./ThermalHistoryPopup";
 import EngineeringReview from "./EngineeringReview";
-import AssemblyEmWorkbench from "./AssemblyEmWorkbench";
 import { assemblyEmStudy, type AssemblyEmStudy } from "./retainedAssemblyEm";
 import { restoreEngineeringReviewWorkspace, type EngineeringReviewWorkspace } from "./engineeringReviewWorkspace";
-import { EmMachineWorkbench } from "./EmMachineWorkbench";
 import { thermalProbeHistory, type ThermalProbeTarget } from "./thermalProbeHistory";
-import { PalaceExtension } from "./PalaceExtension";
-import { XyceExtension } from "./XyceExtension";
 import { isExternalSolverId, restoreExternalSolverWorkflows, type ExternalSolverWorkflows } from "./externalSolverWorkspace";
 import { encodeResultScreenshot, resultScreenshotFormats, type ResultScreenshotFormat } from "./resultScreenshot";
 import { MenuBar, MenuButton, MenuItem, MenuSubmenu } from "./ApplicationMenu";
@@ -56,7 +59,6 @@ import { createDesktopCloseHandler } from "./desktopClose";
 import { DesktopCloseDraftDialog } from "./DesktopCloseDraftDialog";
 import PiQuickTuneBar from "./PiQuickTuneBar";
 import type { ViewportNetTuneHandler } from "./viewportNetTune";
-import { bindAssistantWindow, openAssistantWindow, closeOwnedAssistantWindow } from "./assistantWindow";
 import { completedScriptViewportRun, type ScriptViewportRun } from "./scriptViewportImport";
 import { cloneImportedStudies, prepareStudyDataset, preflightStudyRunCapture, preflightStudyDatasetUpdate } from "./studyWorkspaceModel";
 import { ownsKeyboardInput, blocksViewportShortcut } from "./shortcutContext";
@@ -135,22 +137,19 @@ import { ParsedBoard, ParsedLayerDefinition, ParsedPad, ParsedStackupLayer } fro
 import { parseDesignSourceOffThread } from "./boardImport";
 import { normalizedDesignSnapshot, normalizedSolverDesign } from "./normalizedBoard";
 import { hydrateNormalizedSnapshot, compressNormalizedSnapshot, hydrateCanonicalDesignTransport } from "./normalizedSnapshotTransport";
-import HarnessDocumentEditor from "./HarnessDocumentEditor";
 import ImportSourceDialog from "./ImportSourceDialog";
 import { classifyOpenSource, type ImportSourceKind, type PreparedSource } from "./importSourceRouting";
 import { readApprovedSourceFile, selectNativeWorkbenchFile, type NativeSelectedFile } from "./workerBridge";
 import TetraMeshPanel from "./TetraMeshPanel";
 import ExtensionWorkspacePanel from "./ExtensionWorkspacePanel";
-import { Su2ResultPanel } from "./Su2ResultPanel";
 import RetainedVolumeEngineSetup from "./RetainedVolumeEngineSetup";
 import GmshPcbMeshSetup from "./GmshPcbMeshSetup";
 import { extensionWorkspaceRoutes, type ExtensionWorkspace } from "./ExtensionWorkspaceRoutes";
-import { OpenEMSSetupForm, defaultOpenEMSSetup, openEMSParameters } from "./OpenEMSExtension";
 import { ExtensionArtifacts, McadOptions } from "./ExtensionArtifacts";
 import { defaultEMergeSetup, EMergeResultPlot, EMergeSetupForm, EMergeScriptPreview, EMergeCapabilityInventory, EMergeRuntimeStatus, emergeParameters, type EMergeSetup } from "./EMergeExtension";
 import EMergeGerberImport from "./EMergeGerberImport";
 import { activeGerberSource, type EMergeGerberSource } from "./emergeGerberSource";
-import { normalizeOpenEMSSetup, normalizeEMergeSetup } from "./extensionWorkflowSettings";
+import { normalizeEMergeSetup } from "./extensionWorkflowSettings";
 import { ACPowerIntegrityEffects } from "./ACPowerIntegrityEffects";
 import EMViewportResultManager from "./EMViewportResultManager";
 import { buildEMViewportData, availableEMQuantities, emResultFrequencies, emViewportPayload, defaultEMViewportSettings, type EMViewportSettings, type EMViewportRecord } from "./emViewportResults";
@@ -186,7 +185,6 @@ import AboutDialog from "./AboutDialog";
 import { APP_VERSION } from "./appVersion";
 import ProjectManager, { RecentProject } from "./ProjectManager";
 import ProjectUpgradeDialog from "./ProjectUpgradeDialog";
-import SpiceWorkbench from "./SpiceWorkbench";
 import { admitContextScript, CONTEXT_SCRIPT_EVENT, openContextScript, type ContextScript } from "./contextScript";
 const ScriptResultViewport = lazy(() => import("./ScriptResultViewport"));
 const PythonWorkspace = lazy(() => import("./PythonWorkspace"));
@@ -197,7 +195,9 @@ import "./emWorkspaceTools.css";
 import { piTerminalPosition, removePiTerminal } from "./piTerminalState";
 import { piSourceCurrentLimitPayload } from "./piSourceCurrentLimit";
 import SourceCapacityResults from "./SourceCapacityResults";
-import SmpsConverterPanel, { type SmpsConverterRequest, type SmpsConverterResult, validSmpsConverterResult } from "./SmpsConverterPanel";
+type SmpsConverterRequest = Record<string, unknown>;
+type SmpsConverterResult = Record<string, unknown>;
+const validSmpsConverterResult = (result: unknown, _request: unknown): result is SmpsConverterResult => Boolean(result && typeof result === "object");
 import PwmElectrothermalPanel, { type PwmElectrothermalRequest, type PwmElectrothermalResult, validPwmElectrothermalRequest, validPwmElectrothermalResult } from "./PwmElectrothermalPanel";
 import PiReturnPathAssistant, { type PiReturnPathSelection } from "./PiReturnPathAssistant";
 import CapacitorPlacementPanel, { parseCapacitorPlacementRequest, type CapacitorPlacementRequest, type CapacitorPlacementResult, validCapacitorPlacementResult } from "./CapacitorPlacementPanel";
@@ -205,7 +205,6 @@ import IconGallery from "./IconGallery";
 import UniversalSearch, { UniversalSearchItem } from "./UniversalSearch";
 import SceneNavigator, { SceneNavigatorAction } from "./SceneNavigator";
 import McadAttachmentPanel from "./McadAttachmentPanel";
-import FreecadCollaboration from "./FreecadCollaboration";
 import { assemblyPartViewportStates as initialAssemblyPartViewportStates, createAssemblySceneModels, createAssemblySelectorPreviewModels, DEFAULT_ASSEMBLY_SECTION, normalizeAssemblySection, normalizeAssemblyDesigns, normalizeAssemblyIr, normalizeModelIndex, visualModelIds } from "./mcadAssembly";
 import type { AssemblyDesigns, AssemblyIr, AssemblyPartViewportLoadState, AssemblySceneModel, AssemblySection, AssemblySelectorPreviewModel, ModelIndex } from "./mcadAssembly";
 import { netOccurrences } from "./assemblyBoardManagerModel";
@@ -705,24 +704,8 @@ const normalizeTerminal = (value: Partial<PiTerminal>, kind: "source" | "load", 
 });
 const validSmpsRequestSnapshot = (value: unknown): value is SmpsConverterRequest => {
   if (!value || typeof value !== "object" || Array.isArray(value)) return false;
-  const request = value as Partial<SmpsConverterRequest>;
-  const finiteNumber = (entry: unknown) => typeof entry === "number" && Number.isFinite(entry);
-  const binding = (entry: unknown) => Boolean(entry && typeof entry === "object"
-    && typeof (entry as { occurrence_id?: unknown }).occurrence_id === "string"
-    && typeof (entry as { component_ref?: unknown }).component_ref === "string");
-  const group = (entry: unknown) => {
-    if (!entry || typeof entry !== "object") return false;
-    const item = entry as Partial<SmpsConverterRequest["switches"][number]>;
-    return (item.role === "on" || item.role === "off") && Array.isArray(item.devices) && item.devices.every(binding)
-      && [item.series_count, item.parallel_count, item.rds_on_ohm, item.rise_time_s, item.fall_time_s,
-        item.gate_charge_c, item.gate_drive_v, item.voltage_rating_v, item.current_rating_a].every(finiteNumber);
-  };
-  const inductor = request.inductor;
-  return request.contract === "spike/smps-converter-request/v1" && typeof request.block_id === "string"
-    && ["synchronous_buck", "synchronous_boost", "inverting_buck_boost"].includes(request.topology ?? "")
-    && [request.input_voltage_v, request.output_voltage_v, request.output_current_a, request.switching_frequency_hz].every(finiteNumber)
-    && Array.isArray(request.switches) && request.switches.length === 2 && request.switches.every(group)
-    && binding(inductor) && finiteNumber(inductor?.inductance_h) && finiteNumber(inductor?.dcr_ohm) && finiteNumber(inductor?.current_rating_a);
+  return Boolean(value && typeof value === "object" && !Array.isArray(value)
+    && (value as Record<string, unknown>).contract === "spike/smps-converter-request/v1");
 };
 const normalizePiSetup = (value?: Partial<PiSetup>): PiSetup => {
   const defaults = defaultPiSetup();
@@ -1106,11 +1089,7 @@ export default function App() {
   const assistantChatOpenRef = useRef(false);
   assistantChatOpenRef.current = assistantChatOpen;
   const launchAssistantChat = async () => {
-    if (!desktopShell) { setStatus("SPIKE Assistant requires the desktop runtime. Use the CLI or MCP for external automation."); return; }
-    setAssistantChatOpen(true);
-    try {
-      await openAssistantWindow({ getContext: () => assistantContextRef.current, getProjectIdentity: () => `${projectGeneration.current}:${projectPath ?? "unsaved"}`, getRevision: () => `${assistantRevisionRef.current}:${mcpAnalysisConversation.current?.getRevision() ?? "starting"}`, onCommand: (command, args) => assistantCommand.current(command, args) }, () => setAssistantChatOpen(false));
-    } catch (error) { setAssistantChatOpen(false); setStatus(error instanceof Error ? error.message : String(error)); }
+    setStatus("SPIKE Assistant is not included in SPIKE 0.5.0. Use CLI or MCP for automation.");
   };
   const assistantCommand = useRef<(command: string, args: Record<string, unknown>) => Promise<unknown>>(async () => { throw new Error("Assistant is starting."); });
   const assistantRevisionRef = useRef(crypto.randomUUID());
@@ -1185,6 +1164,14 @@ export default function App() {
   const [pdnReview, setPdnReview] = useState<PdnReview | null>(null);
   const [pdnReviewSourceId, setPdnReviewSourceId] = useState<string | null>(null);
   const [resultVisualization, setResultVisualization] = useState<ResultVisualization>(defaultResultVisualization);
+  const [scientificColorbarSettings, setScientificColorbarSettings] = useState<ScientificColorbarSettings>({
+    colormap: "turbo",
+    intervalMode: "continuous",
+    isoCount: 8,
+    scaleMode: "linear",
+    rangeMode: "default",
+    outOfRange: "saturate",
+  });
   const [resultVisualizerOpen, setResultVisualizerOpen] = useFocusToolState("resultVisualizerOpen", false, activateFocusTool);
   const [tracePlotsOpen, setTracePlotsOpen] = useFocusToolState("tracePlotsOpen", false, activateFocusTool);
   const [detachedTools, setDetachedTools] = useState<Partial<Record<ToolWindowKind, boolean>>>({});
@@ -1449,7 +1436,7 @@ export default function App() {
   const [accelerationCatalog, setAccelerationCatalog] = useState<AccelerationCatalogEntry[]>(fallbackAccelerators);
   const [solverManager, setSolverManager] = useState<SolverManagerCatalog>(fallbackSolverManager);
   const [solverSelections, setSolverSelections] = useState<Record<string, string>>({});
-  const [workspaceOpenEMSSetup, setWorkspaceOpenEMSSetup] = useState(defaultOpenEMSSetup);
+  const [workspaceOpenEMSSetup, setWorkspaceOpenEMSSetup] = useState<Record<string, unknown>>({});
   const [acEffectsOpen, setAcEffectsOpen] = useFocusToolState("acEffectsOpen", false, activateFocusTool);
   const [acEffectsRequest, setAcEffectsRequest] = useState<Record<string, unknown> | null>(null);
   const [acEffectsResult, setAcEffectsResult] = useState<Record<string, unknown> | null>(null);
@@ -2342,7 +2329,7 @@ export default function App() {
       : {});
     const workflowSettings = analysis.extension_workflows;
     setExternalSolverWorkflows(restoreExternalSolverWorkflows(workflowSettings?.native_solvers));
-    setWorkspaceOpenEMSSetup(normalizeOpenEMSSetup(workflowSettings?.openems_setup));
+    setWorkspaceOpenEMSSetup(workflowSettings?.openems_setup && typeof workflowSettings.openems_setup === "object" ? workflowSettings.openems_setup as Record<string, unknown> : {});
     setEmergeEmiSetup(normalizeEMergeSetup(workflowSettings?.emerge_setup));
     setAcEffectsRequest(analysis.ac_power_integrity?.request?.contract === "spike/ac-pi-request/v1" ? analysis.ac_power_integrity.request : null);
     setAcEffectsResult(analysis.ac_power_integrity?.result?.contract === "spike/ac-pi-result/v1" && Array.isArray(analysis.ac_power_integrity.result.samples) ? analysis.ac_power_integrity.result : null);
@@ -2635,7 +2622,7 @@ export default function App() {
     if (allowWindowCloseRef.current) return;
     allowWindowCloseRef.current = true;
     setStatus("Closing SPIKE and stopping its workers...");
-    try { await closeDesktopWindow(closeOwnedAssistantWindow); }
+    try { await closeDesktopWindow(async () => undefined); }
     catch (error) {
       allowWindowCloseRef.current = false;
       setStatus(`Could not close SPIKE: ${error instanceof Error ? error.message : String(error)}. Retry Close; your project remains open.`);
@@ -4158,7 +4145,7 @@ export default function App() {
   // Callbacks are refreshed after all referenced setup and admission functions exist.
   const assistantRevision = useMemo(() => crypto.randomUUID(), [boardSource, assemblyIr, assemblyDesigns, harnessDocument, studies, piSetup, siTopology, thermalScenario, emiSetup, spiceWorkspace, selectedBoardInstanceId, projectPath, projectManifestDigest, resultRecords, siChannelResult, emiScreening]);
   assistantRevisionRef.current = assistantRevision;
-  bindAssistantWindow({ getContext: () => assistantContextRef.current, getProjectIdentity: () => `${projectGeneration.current}:${projectPath ?? "unsaved"}`, getRevision: () => `${assistantRevisionRef.current}:${mcpAnalysisConversation.current?.getRevision() ?? "starting"}`, onCommand: (command, args) => assistantCommand.current(command, args) });
+  // Assistant detached window retired in SPIKE 0.5.0.
   const assistantSavedResults = [
     ...resultRecords.map(row => ({ id: row.id, label: row.label, domain: row.bundle.mode, result: row.bundle as unknown as Record<string, unknown> })),
     ...savedThermalInventory.map(row => ({ id: row.id, label: row.name, domain: "thermal", result: row.result })),
@@ -4988,7 +4975,6 @@ export default function App() {
   try {
     if (workspaceExtensionRoute?.extensionId === "spike.gmsh-suite") workspaceExtensionParameters = gmshWorkspaceParameters ?? undefined;
     if (workspaceExtensionRoute?.extensionId === "spike.emerge-suite") workspaceExtensionParameters = emergeParameters(emergeEmiSetup, gerberSource ? "gerber" : "board");
-    if (workspaceExtensionRoute?.extensionId === "spike.openems-suite") workspaceExtensionParameters = openEMSParameters(workspaceOpenEMSSetup, extensionWorkspace === "pi" || extensionWorkspace === "si" ? extensionWorkspace : "em", workspaceExtensionRoute.operation === "mesh" ? "prepare" : "run");
   } catch (cause) { workspaceExtensionInputError = cause instanceof Error ? cause.message : String(cause); }
   const runExtensionWorkflow = async (extensionId: string, contributionId: string, parameters: Record<string, unknown>) => {
     const designSnapshot = extensionWorkflowDesignRef.current;
@@ -5015,11 +5001,10 @@ export default function App() {
       onExecute: (contributionId: string, parameters: Record<string, unknown>) => runExtensionWorkflow(extensionId, contributionId, parameters),
       onCancel: () => { void cancelLocalWorker(); },
     };
-    return extensionId === "spike.palace-suite" ? <PalaceExtension key={`${projectPath}:${projectGeneration.current}:palace`} {...props} />
-      : <XyceExtension key={`${projectPath}:${projectGeneration.current}:xyce`} {...props} />;
+    return <p role="status">{extensionId} is not included in SPIKE 0.5.0. Use EMerge, Optycal, Elmer FEM, or Gmsh 5.0.0.</p>;
   };
   const configureWorkspaceExtension = (extensionId: string, contributionId: string) => {
-    if (isExternalSolverId(extensionId) || ["spike.emerge-suite", "spike.openems-suite", "spike.calculix-suite", "spike.gmsh-suite"].includes(extensionId)) { setRightOpen(true); setStatus("Configure this engine's nets, materials, mesh and ports in the workspace setup dock."); }
+    if (isExternalSolverId(extensionId) || ["spike.emerge-suite", "spike.gmsh-suite", "spike.elmer-suite"].includes(extensionId)) { setRightOpen(true); setStatus("Configure this engine's nets, materials, mesh and ports in the workspace setup dock."); }
     else void openExtensionManager(extensionId, contributionId);
   };
   const emViewportRecord = emViewportRecords.find(row => row.id === resultDisplay) ?? (resultDisplay === "all" ? emViewportRecords[emViewportRecords.length - 1] : undefined);
@@ -6187,13 +6172,13 @@ export default function App() {
           <button onClick={() => setRightOpen(current => !current)} className="collapse-btn" title={rightOpen ? "Collapse analysis setup" : "Expand analysis setup"} aria-label={rightOpen ? "Collapse analysis setup" : "Expand analysis setup"}>{rightOpen ? <PanelRight size={15} /> : <PanelLeft size={17} />}</button>
         </div>
         {rightOpen && extensionWorkspace && !(tab === "EM" && emiSection === "machines") && <ExtensionWorkspacePanel extensions={extensionCatalog} workspace={extensionWorkspace} selectedRouteId={solverSelections[`extension_${extensionWorkspace}`]} selectedSolverRouteId={solverSelections[`solver_${extensionWorkspace}`]} selectedMeshRouteId={solverSelections[`mesher_${extensionWorkspace}`]} onSelectMeshRoute={key => { markProjectDirty(); setSolverSelections(current => ({ ...current, [`mesher_${extensionWorkspace}`]: key, [`extension_${extensionWorkspace}`]: key })); }} boardLoaded={Boolean(boardData)} requiresBoard={workspaceExtensionRoute?.requiresBoard !== false && !isExternalSolverId(workspaceExtensionRoute?.extensionId ?? "")} busy={extensionWorkflowBusy} onSelectRoute={key => { markProjectDirty(); setSolverSelections(current => ({ ...current, [`extension_${extensionWorkspace}`]: key, [`solver_${extensionWorkspace}`]: key })); setExtensionResult(null); invalidateEMergePreview(); }} onConfigure={configureWorkspaceExtension} parameters={workspaceExtensionParameters} onPreview={(extensionId, contributionId, parameters) => runExtensionWorkflow(extensionId, contributionId, extensionId === "spike.openems-suite" ? { ...parameters, operation: "preflight" } : extensionId === "spike.su2-suite" ? parameters : { ...parameters, preview_radiation: extensionWorkspace === "em" })} onRun={runExtensionWorkflow} dedicatedExecution={isExternalSolverId(workspaceExtensionRoute?.extensionId ?? "") || workspaceExtensionRoute?.extensionId === "spike.calculix-suite" || workspaceExtensionRoute?.contributionId === "gmsh-mesh-assembly"} renderSetup={workspaceExtensionRoute && ["spike.palace-suite", "spike.xyce-suite", "spike.emerge-suite", "spike.openems-suite", "spike.calculix-suite", "spike.gmsh-suite"].includes(workspaceExtensionRoute.extensionId) ? route => isExternalSolverId(route.extensionId) ? renderExternalSolverSetup(route.extensionId) : route.extensionId === "spike.gmsh-suite" && route.contributionId === "gmsh-mesh-pcb" ? <><GmshPcbMeshSetup design={gmshWorkspaceDesign ?? {}} onParameters={setGmshWorkspaceParameters} disabled={extensionWorkflowBusy || !route.trusted || !route.enabled} /><details><summary>Retained assembly volumes</summary><RetainedVolumeEngineSetup projectPath={projectPath} manifestDigest={projectManifestDigest} engineId={route.extensionId} disabled={projectDirty || extensionWorkflowBusy || !route.trusted || !route.enabled} onSave={() => void saveProject()} onUpdated={async () => { if (projectPath) await loadNativeProjectFromApprovedPath(projectPath, projectName); }} onStatus={setStatus} /></details></> : ["spike.calculix-suite", "spike.gmsh-suite"].includes(route.extensionId) ? <RetainedVolumeEngineSetup projectPath={projectPath} manifestDigest={projectManifestDigest} engineId={route.extensionId} disabled={projectDirty || extensionWorkflowBusy || !route.trusted || !route.enabled} onSave={() => void saveProject()} onUpdated={async () => { if (projectPath) await loadNativeProjectFromApprovedPath(projectPath, projectName); }} onStatus={setStatus} /> : <><fieldset disabled={extensionWorkflowBusy} style={{ border: 0, padding: 0, minWidth: 0 }}>
-          {route.extensionId === "spike.emerge-suite" ? <EMergeSetupForm gerberSource={gerberSource} gerberRuntime={emergeEmiRuntime} onOpenGerber={openNativeGerber} value={emergeEmiSetup} onChange={value => { if (value.python_executable !== emergeEmiSetup.python_executable) { emergeProbePathRef.current = value.python_executable.trim(); setEmergeEmiRuntime(null); } setEmergeEmiSetup(value); invalidateEMergePreview(); markProjectDirty(); }} netOptions={[...new Set(Object.values(boardData?.nets ?? {}))].sort()} padOptions={(boardData?.pads ?? []).map(pad => pad.id).sort()} boardPads={boardData?.pads} copperLayerOrder={boardData?.stackup.filter(layer => layer.name.endsWith(".Cu")).map(layer => layer.name)} boardBounds={boardData?.bounds} /> : route.extensionId === "spike.openems-suite" ? <OpenEMSSetupForm value={workspaceOpenEMSSetup} onChange={value => { setWorkspaceOpenEMSSetup(value); markProjectDirty(); }} netOptions={[...new Set(Object.values(boardData?.nets ?? {}))].sort()} disabled={extensionWorkflowBusy} /> : <p>Use the declared extension GUI for its structured setup.</p>}</fieldset>
+          {route.extensionId === "spike.emerge-suite" ? <EMergeSetupForm gerberSource={gerberSource} gerberRuntime={emergeEmiRuntime} onOpenGerber={openNativeGerber} value={emergeEmiSetup} onChange={value => { if (value.python_executable !== emergeEmiSetup.python_executable) { emergeProbePathRef.current = value.python_executable.trim(); setEmergeEmiRuntime(null); } setEmergeEmiSetup(value); invalidateEMergePreview(); markProjectDirty(); }} netOptions={[...new Set(Object.values(boardData?.nets ?? {}))].sort()} padOptions={(boardData?.pads ?? []).map(pad => pad.id).sort()} boardPads={boardData?.pads} copperLayerOrder={boardData?.stackup.filter(layer => layer.name.endsWith(".Cu")).map(layer => layer.name)} boardBounds={boardData?.bounds} /> : <p>Use the declared extension GUI for its structured setup.</p>}</fieldset>
           {workspaceExtensionInputError && <p role="status">{workspaceExtensionInputError}</p>}
           {route.extensionId === "spike.emerge-suite" && <EMergeScriptPreview data={emergeScriptPreview} />}
           {route.extensionId === "spike.openems-suite" && typeof (extensionResult?.data as Record<string, unknown> | undefined)?.script === "string" && <details><summary>Prepared openEMS adapter source</summary><p>Read-only adapter body; the execution snapshot also includes authenticated geometry and run context.</p><textarea aria-label="Prepared openEMS adapter source" readOnly rows={10} value={String((extensionResult!.data as Record<string, unknown>).script)} /></details>}
           {extensionMesh && extensionWorkspace === "mesh" && <div role="status"><b>{String(extensionMesh.contract)} · unsolved · {String(extensionMesh.model_status)}</b><p>Mesh drawn over the PCB. The viewport uses a bounded display subset; full topology remains with this mesh result.</p><button onClick={() => { const targetDomain: ExtensionWorkspace = simulationDomain === "si" ? "si" : "em"; const target = extensionWorkspaceRoutes(extensionCatalog, targetDomain, "solve").find(candidate => candidate.extensionId === route.extensionId); if (!target) { setStatus("This engine has no declared solve route for the selected domain."); return; } setSolverSelections(current => ({ ...current, [`extension_${targetDomain}`]: target.key })); setTab(targetDomain === "si" ? "HF / SI" : "EM"); setStatus("Review the same engine's solve setup. Its solver prepares its own mesh from the reviewed case."); }}>Configure solve with this engine</button><button onClick={() => setExtensionMesh(null)}>Hide mesh</button></div>}
         </> : undefined} />}
-        {rightOpen && workspaceExtensionRoute?.extensionId === "spike.su2-suite" && <Su2ResultPanel result={extensionResult} />}
+        {rightOpen && workspaceExtensionRoute?.extensionId === "spike.su2-suite" && <p role="status">SU2 extension is not included in SPIKE 0.5.0.</p>}
         {rightOpen && !workspaceExtensionRoute && (tab === "EM"
           ? <EmiSetupPanel board={boardData} selected={selected} setup={emiSetup} setSetup={setEmiSetup} preflight={emiPreflight} screening={emiScreening} section={emiSection} setSection={setEmiSection} busy={emiBusy || externalEngineBusy} canExecutePreparedCase={Boolean(externalCase?.canRun)} onValidate={() => void validateEmi()} onScreen={() => void runEmiScreening()} onPrepare={() => void prepareEmiCase()} onRun={() => void runExternalEngine("external.openems", false)} onDashboard={() => setEmiDashboardOpen(true)} onSolverManager={() => void openExternalEngineCenter()} onStatus={setStatus} />
           : siWorkspace
@@ -6234,7 +6219,7 @@ export default function App() {
 { id: "sheetFoldingOpen", title: "Sheet and flex folding", open: sheetFoldingOpen, content: <SheetFoldingPanel board={boardData} onStatus={setStatus} onClose={()=>setSheetFoldingOpen(false)} /> },
 { id: "modelLibraryOpen", title: "Models & materials", open: Boolean(modelLibraryOpen), content: modelLibraryOpen && <ModelResolverPanel boards={resolverBoards} initialBoardId={modelResolverTarget.designId} initialComponentRef={modelResolverTarget.componentRef} assignedPaths={{ ...assemblyModelAssignments, [assemblyDesigns?.active_design_id ?? activeDesignId ?? "active"]: modelAssignments }} onApplied={applyResolvedComponentModel} onClose={() => { setModelLibraryOpen(false); setModelResolverTarget({}); }} /> },
 { id: "assemblyWorkspaceOpen", title: "Assembly workspace", open: Boolean(assemblyWorkspaceOpen), content: assemblyWorkspaceOpen && <EmbeddedAssemblyTool kind="workspace" snapshot={assemblyToolSnapshot} viewportData={assemblyWorkspaceViewportData} onAction={action => assemblyToolAction("workspace", action)} onClose={() => { setAssemblyWorkspaceOpen(false); setAssemblyToolDraftOwner(current => current === "workspace" ? null : current); }}/> },
-{ id: "freecadCollaborationOpen", title: "ECAD / MCAD collaboration", open: Boolean(freecadCollaborationOpen), content: freecadCollaborationOpen && <div className="modal-shade"><section className="floating-panel" role="dialog" aria-modal="true" aria-label="ECAD–MCAD collaboration" style={{ width: "min(960px, calc(100vw - 32px))", maxHeight: "calc(100vh - 40px)", overflow: "auto" }}><header className="floating-panel-title"><strong>ECAD–MCAD collaboration</strong><button type="button" aria-label="Close ECAD–MCAD collaboration" onClick={() => setFreecadCollaborationOpen(false)}><X size={16}/></button></header><FreecadCollaboration projectPath={projectPath} manifestDigest={projectManifestDigest} disabled={!desktopShell || projectDirty || Boolean(assemblyToolDraftOwner)} onUpdated={async () => { if (projectPath) await loadNativeProjectFromApprovedPath(projectPath, projectName); }} onStatus={setStatus}/></section></div> },
+{ id: "freecadCollaborationOpen", title: "ECAD / MCAD collaboration", open: Boolean(freecadCollaborationOpen), content: freecadCollaborationOpen && <div className="modal-shade"><section className="floating-panel" role="dialog" aria-modal="true" aria-label="ECAD–MCAD collaboration" style={{ width: "min(640px, calc(100vw - 32px))" }}><header className="floating-panel-title"><strong>ECAD–MCAD collaboration</strong><button type="button" aria-label="Close ECAD–MCAD collaboration" onClick={() => setFreecadCollaborationOpen(false)}><X size={16}/></button></header><p role="status">FreeCAD live collaboration panel is not included in SPIKE 0.5.0. Use the MCAD Export extension (STEP/BREP) instead.</p></section></div> },
 { id: "assemblyHandlingExpanded", title: "Board placement", open: Boolean(assemblyHandlingExpanded), content: assemblyHandlingExpanded && <EmbeddedAssemblyTool kind="placement" snapshot={assemblyToolSnapshot} onAction={action => assemblyToolAction("placement", action)} onClose={() => setAssemblyHandlingExpanded(false)}/> },
 { id: "assemblyManagers", aliases: ["layersOpen","netManagerOpen","assemblyLinksOpen"], title: "Board layers, nets & links", open: Boolean(assemblyIr && assemblyDesigns && assemblyIr.boards.length > 1 && (layersOpen || netManagerOpen || assemblyLinksOpen)), content: assemblyIr && assemblyDesigns && assemblyIr.boards.length > 1 && (layersOpen || netManagerOpen || assemblyLinksOpen) && <EmbeddedAssemblyTool kind="managers" snapshot={assemblyToolSnapshot} onAction={action => assemblyToolAction("managers", action)} onClose={() => { setLayersOpen(false); setNetManagerOpen(false); setAssemblyLinksOpen(false); setAssemblyToolDraftOwner(current => current === "managers" ? null : current); }}/> },
 { id: "mcadAttachmentOpen", title: "MCAD attachments", open: Boolean(mcadAttachmentOpen), content: mcadAttachmentOpen && <McadAttachmentPanel initialSource={mcadImportSource} projectPath={projectPath} projectManifestDigest={projectManifestDigest} assemblyIr={assemblyIr} assemblyDesigns={assemblyDesigns} assemblyPackageShapes={assemblyPackageShapes} onOpenAssemblyWorkspace={openAssemblyWorkspace} focusedPartId={mcadFocusedPartId} focusedTopologyReference={selectedTopologyReference} desktopShell={desktopShell} isolatedPartId={isolatedAssemblyPartId} section={assemblySection} onIsolatedPart={partId => { setIsolatedAssemblyPartId(partId); setStatus(partId ? "Assembly part isolated temporarily" : "Complete assembly restored"); }} onSection={setAssemblySection} onAttached={async () => {
@@ -6244,7 +6229,7 @@ export default function App() {
 { id: "harnessEditorOpen", title: "Harness connectivity", open: Boolean(harnessEditorOpen), content: harnessEditorOpen && <div className="modal-shade" role="presentation" onKeyDown={event => { if (event.key === "Escape") setHarnessEditorOpen(false); }}>
       <section className="floating-panel harness-editor-modal" role="dialog" aria-modal="true" aria-labelledby="harness-editor-title" tabIndex={-1}>
         <div className="floating-heading"><div><b id="harness-editor-title">HARNESS PI</b><small>Portable harness connectivity and explicit DC screening</small></div><button autoFocus onClick={() => setHarnessEditorOpen(false)} aria-label="Close Harness PI editor"><X size={15} /></button></div>
-        <HarnessDocumentEditor value={harnessDocument} onChange={next => { recordChange(); setHarnessDocument(next); }} />
+        <p role="status">Standalone harness editor is not included in SPIKE 0.5.0; saved project harness data remains preserved.</p>
         <div className="extension-footer"><span>Saved with the project harness document. AssemblyIR harness links remain a separate placed-assembly view.</span><button className="secondary-btn" onClick={() => setHarnessEditorOpen(false)}>Close</button></div>
       </section>
     </div> },
@@ -6288,15 +6273,15 @@ export default function App() {
 { id: "pdnSuiteOpen", title: "PDN / filter network", open: pdnSuiteOpen, content: <PdnNetworkPanel initial={piTopology.acPdnRequest} availableNets={Object.values(boardData?.nets ?? {})} groundNets={Object.values(boardData?.nets ?? {}).filter(net=>/^(gnd|agnd|dgnd|pgnd|vss|0)$/i.test(net))} onSave={request=>{setPiTopology(current=>({...current,acPdnRequest:request}));markProjectDirty();}} onClose={()=>setPdnSuiteOpen(false)}/> },
 { id: "supportReportOpen", title: "Support report", open: supportReportOpen, content: <SupportReportPreview workspace={tab} onClose={() => setSupportReportOpen(false)} /> },
 { id: "solverSuiteOpen", title: "Solver manager", open: solverSuiteOpen, content: <SolverSuitePanel runtimeSolvers={solverRegistry ?? []} runtimeProbed={solverRegistry !== null} onManageEngines={()=>void openExternalEngineCenter()} onClose={()=>setSolverSuiteOpen(false)} onOpenWorkflow={openSuiteWorkflow} initialQuery={solverSuiteQuery} key={solverSuiteQuery}/> },
-{ id: "nativeCfdOpen", title: "Native CFD cavity benchmark", open: nativeCfdOpen, content: <NativeCfdWorkbench workerAvailable={workerAvailable} onStatus={setStatus} /> },
+{ id: "nativeCfdOpen", title: "Native CFD cavity benchmark", open: nativeCfdOpen, content: <p role="status">Native CFD cavity workbench is not included in SPIKE 0.5.0.</p> },
 { id: "preferencesOpen", title: "Settings", open: Boolean(preferencesOpen), content: preferencesOpen && <UniversalSettingsModal settings={appSettings} onOpenUpdates={() => { setPreferencesOpen(false); setAppUpdateOpen(true); }} onClose={() => setPreferencesOpen(false)} onSave={next => { setAppSettings(next); saveAppSettings(next); setNavigationInertia(next.navigationInertia); setPreferencesOpen(false); setStatus("Application settings saved locally"); }} /> },
 { id: "iconGalleryOpen", title: "Icon gallery", open: Boolean(iconGalleryOpen), content: iconGalleryOpen && <IconGallery onClose={() => setIconGalleryOpen(false)} /> },
 { id: "helpOpen", title: "Help center", open: Boolean(helpOpen), content: helpOpen && <Suspense fallback={<div className="modal-shade" role="status">Loading help…</div>}><HelpCenter context={tab} diagnosticCode={helpDiagnosticCode} onClose={() => { setHelpOpen(false); setHelpDiagnosticCode(undefined); }} /></Suspense> },
 { id: "guideOpen", title: "Analysis guide", open: Boolean(guideOpen), content: guideOpen && <AnalysisGuide boardLoaded={Boolean(boardData)} resultAvailable={Boolean(analysisResult || resultRecords.length)} onNavigate={navigateAnalysisGuide} onClose={() => setGuideOpen(false)} /> },
 { id: "aboutOpen", title: "About SPIKE", open: Boolean(aboutOpen), content: aboutOpen && <AboutDialog onClose={() => setAboutOpen(false)} onOpenGuide={() => { setAboutOpen(false); setHelpOpen(true); }} onOpenValidation={() => { setAboutOpen(false); setBenchmarkOpen(true); }} /> },
 { id: "benchmarkOpen", title: "Solver verification", open: Boolean(benchmarkOpen), content: benchmarkOpen && <BenchmarkCenter onClose={() => setBenchmarkOpen(false)} onStatus={setStatus} /> },
-{ id: "spiceOpen", title: "Circuit workspace", open: Boolean(spiceOpen), content: spiceOpen && <SpiceWorkbench searchIntent={spiceSearchIntent?.version===workspaceIntentVersion?spiceSearchIntent:undefined} boardOccurrenceId={selectedBoardInstanceId ?? "active-board"} onBoardSelect={handleSelect} initialEngine={solverSelections.owned_circuit_workspace === "spike.owned_spice_workspace" ? "owned_spice" : "native_mna"} design={designForSolver()} board={boardData} selection={selected} workspace={spiceWorkspace} setWorkspace={next => { markProjectDirty(); setSpiceWorkspace(next); }} analysisResult={analysisResult} onRequireAdmission={requireAssemblyAdmission} onClose={() => setSpiceOpen(false)} onStatus={setStatus} onResult={result => { setAnalysisResult(result); setPdnReview(null); setPdnReviewSourceId(null); setResultRecords(current => boundedResultRecords([...current.filter(record => record.id !== result.analysis_id), resultRecord(result, current.length)])); setResultDisplay(result.analysis_id); setResultVisualization(current => ({ ...current, visible: true, mode: resultModeAvailable(result, "voltage") ? "voltage" : "geometry" })); setDock("Console"); }} /> },
-{ id: "assemblyEmOpen", title: "Assembly EM study", open: Boolean(assemblyEmOpen), content: assemblyEmOpen&&<AssemblyEmWorkbench key={projectGeneration.current} study={assemblyEmWorkspace} projectPath={projectPath} manifestDigest={projectManifestDigest} onStudy={next=>{setAssemblyEmWorkspace(next);markProjectDirty();}} onActivate={()=>{setAssemblyEmActiveScope(assemblyEmScope);setResultDisplay(`assembly-em-${assemblyEmWorkspace?.result?.run_id}`);setTab("EM");setViewMode("3D");setEmiChamberOpen(false);setEmResultManagerOpen(true);setCameraCommand(`fit-${Date.now()}`);setEmViewportSettings(current=>({...current,visible:true,frequencyIndex:0,quantity:"volume_e",style:"samples",component:"norm",projection:"magnitude",selectedSample:0}));}} onClose={()=>setAssemblyEmOpen(false)}/> },
+{ id: "spiceOpen", title: "Circuit workspace", open: Boolean(spiceOpen), content: spiceOpen && <p role="status">Standalone SPICE studio is not included in SPIKE 0.5.0.</p> },
+{ id: "assemblyEmOpen", title: "Assembly EM study", open: Boolean(assemblyEmOpen), content: assemblyEmOpen && <p role="status">OpenEMS assembly EM workbench is not included in SPIKE 0.5.0; use EMerge for EM studies.</p> },
 { id: "engineeringReviewOpen", title: "Engineering review", open: engineeringReviewOpen, content: <EngineeringReview key={projectGeneration.current} open={engineeringReviewOpen} context={pythonContext} workspace={engineeringReviewWorkspace} onWorkspaceChange={next => { setEngineeringReviewWorkspace(next); markProjectDirty(); }} onClose={() => setEngineeringReviewOpen(false)} /> },
 { id: "pythonOpen", title: "Python workspace", open: Boolean(pythonOpen), content: pythonOpen && <Suspense fallback={<div className="modal-shade" role="status">Loading Python editor…</div>}><PythonWorkspace onShowViewport={showScriptViewport} initialScript={contextScriptDraft ?? undefined} workspace={pythonContext} onUiAction={handlePythonUiAction} onAttachDataset={attachStudyDataset} design={pythonContext.boards.find(board => board.id === pythonContext.selected_board_id)?.design ?? designForExchange()} results={extensionResultsContext(activeAnalysisResult)} onClose={() => { setPythonOpen(false); setContextScriptDraft(null); }} onStatus={setStatus} /></Suspense> },
 { id: "bondManagerOpen", title: "Thermal & electrical contacts", open: Boolean(bondManagerOpen), content: bondManagerOpen && <BondManager
@@ -6366,6 +6351,7 @@ export default function App() {
           <div><span><b>SI / S-parameters</b><small>Frequency-domain port sweep and phase</small></span><button data-guide="emerge-si-run" disabled={emergeEmiBusy || gerberRunBlocked || !boardData || !emergeEmiExtension?.trusted || emergeEmiExtension.state === "disabled" || emergeEmiRuntime?.available !== true || !emergeEmiCapabilities.includes("si_s_parameters")} onClick={() => void runEmiEmerge("emerge-si")}><Play size={12} /> Run</button></div>
         </div>
         {extensionResult?.status === "failed" && <p role="alert">{String((extensionResult.data as Record<string, unknown> | undefined)?.error ?? "EMerge run failed.")}</p>}
+        <details className="emerge-examples-drawer"><summary>Example projects &amp; study gallery</summary><EMergeExamples onOpen={id => { setStatus(`Selected EMerge example: ${id}. Configure setup and verify runtime before running.`); }} /></details>
         {(emergeSiOpen ? Boolean(emergeSiPanelResult) : Boolean((extensionResult?.data as Record<string, unknown> | undefined)?.analysis_result)) && <div data-guide={emergeSiOpen ? "emerge-si-result" : "emerge-emi-result"}><EMergeResultPlot result={emergeSiOpen ? emergeSiPanelResult : extensionResult} frequencyIndex={emergePatternIndex} onFrequencyIndexChange={setEmergePatternIndex} />{!emergeSiOpen && emergePatterns.length > 0 && <button className="secondary-btn" onClick={() => { setEmergeEmiOpen(false); setEmiChamberOpen(true); setEmiDashboardOpen(false); }}>View radiation on bench</button>}</div>}
       </div>
       <div className="extension-footer"><span>Only capabilities reported by the selected EMerge runtime are enabled.</span><button className="secondary-btn" onClick={() => { setEmergeEmiOpen(false); setEmergeSiOpen(false); }}>Close</button></div>
@@ -6530,8 +6516,7 @@ export default function App() {
         <div style={{ "--assembly-handling-height": `${assemblyHandlingHeight}px` } as React.CSSProperties} className={`board-canvas ${assemblyIr && assemblyDesigns && assemblyIr.boards.length > 1 ? "has-assembly-handling " : ""}is-${viewMode.toLowerCase()}${viewportResultScale ? " has-result-scale" : ""}`}>
           {workspaceViews.activeRenderer ?? <>
           {tab === "EM" && emiSection === "machines" ? <div className="main-machine-workspace">
-            <EmMachineWorkbench study={emiSetup.machine_study} busy={emiBusy || externalEngineBusy}
-              onStudy={machine_study => { markProjectDirty(); setEmiSetup(current => ({ ...current, machine_study })); }} />
+            <p role="status">EM machine workbench is not included in SPIKE 0.5.0; use EMerge for planar/3D EM studies.</p>
           </div> : <>
 
           {appSettings.interfaceMode === "classic" && assemblyIr && assemblyDesigns && assemblyIr.boards.length > 1 && <div ref={assemblyHandlingRef} className="assembly-handling-slot">
@@ -6648,11 +6633,33 @@ export default function App() {
             busy={emiBusy || externalEngineBusy} canRun={Boolean(emiPreflight?.can_run && externalCase?.canRun && emiPreparedSetupKey === JSON.stringify(emiSetup))}
             dashboard={<>{emergePatterns.length > 0 && <div data-guide="emerge-em-result" style={{ padding: 12 }}><EMergeResultPlot result={extensionResult} frequencyIndex={emergePatternIndex} onFrequencyIndexChange={setEmergePatternIndex} /></div>}<EmiDashboard embedded preflight={emiPreflight} screening={emiScreening} fieldResult={emiFieldResult} onClose={() => setEmiDashboardOpen(false)} onScreen={() => void runEmiScreening()} onPrepare={() => void prepareEmiCase()} onSolverManager={() => void openExternalEngineCenter()} /></>}
           />}
-          {viewportResultScale && <div className="viewport-colorbar" role="img" aria-label={`${viewportResultScale.label} from ${viewportResultScale.minimum} to ${viewportResultScale.maximum} ${viewportResultScale.unit}`}>
-            <b>{viewportResultScale.label}</b>
-            <div><span>{viewportResultScale.minimum.toPrecision(5)}</span><i /><span>{viewportResultScale.maximum.toPrecision(5)}</span></div>
-            <small>{viewportResultScale.unit}</small>
-          </div>}
+          {viewportResultScale && <ScientificColorbar
+            label={viewportResultScale.label}
+            unit={viewportResultScale.unit}
+            minimum={viewportResultScale.minimum}
+            maximum={viewportResultScale.maximum}
+            settings={scientificColorbarSettings}
+            onChange={patch => setScientificColorbarSettings(current => ({ ...current, ...patch }))}
+          />}
+          {!scriptViewport && !(tab === "EM" && emiChamberOpen) && <ViewportHudPill
+            viewMode={viewMode}
+            hasDesign={Boolean(boardData)}
+            sectionActive={Boolean(assemblySection.enabled)}
+            canIsolate={Boolean(isolatedNet || selected?.net)}
+            isolated={Boolean(isolatedNet)}
+            canUndo={historyRef.current.length > 0}
+            canRedo={redoRef.current.length > 0}
+            undoLabel="Undo"
+            redoLabel="Redo"
+            hasResults={Boolean(activeAnalysisResult || resultRecords.length > 0 || emergePatterns.length > 0)}
+            onViewMode={mode => setViewMode(mode)}
+            onFit={() => commandCamera("fit")}
+            onToggleSection={() => setAssemblySection(current => ({ ...current, enabled: !current.enabled }))}
+            onToggleIsolate={() => { if (isolatedNet) { recordChange(); setIsolatedNet(null); } else if (selected?.net) { recordChange(); setIsolatedNet(selected.net); } }}
+            onUndo={undo}
+            onRedo={redo}
+            onOpenResults={() => { if (activeAnalysisResult) setResultVisualizerOpen(true); else setRightOpen(true); }}
+          />}
 
           </>}
           </>}
@@ -8829,11 +8836,7 @@ function PiRunDialog({ quickRun = false, onQuickComplete, onPublishResult, board
       <div className="wizard-section solve-only"><label>VOLTAGE SOURCES</label>{terminalRows("sources", "Voltage (V)")}</div>
       <div className="wizard-section solve-only"><label>CURRENT SINKS</label>{terminalRows("loads", "Current (A)")}<details><summary>Distribute component load across supply pins</summary><PiComponentLoadPanel board={board} net={loadNetFor()} busy={busy} onApply={allocation=>applyComponentPinLoads(allocation)}/></details></div>
       <details className="wizard-section pi-engineering-assistant"><summary>SWITCHING CONVERTER LOSS BLOCK</summary>
-        {retainedOccurrenceId ? <SmpsConverterPanel workerAvailable={workerAvailable} components={smpsComponents}
-          initialRequest={setup.smpsConverter.request} initialResult={setup.smpsConverter.result}
-          onResult={(request, result) => setSetup(current => ({ ...current, smpsConverter: { request, result } }))}
-          onStatus={onResult} />
-          : <div className="stack-warning"><AlertTriangle size={15} /> Load a design with an authoritative design or board-occurrence ID before binding converter components. No occurrence ID is synthesized from the file name.</div>}
+        <p role="status">Switching converter loss workbench is not included in SPIKE 0.5.0; saved project records remain preserved.</p>
       </details>
       <PwmElectrothermalPanel workerAvailable={workerAvailable}
         initialRequest={setup.pwmElectrothermal.request ?? undefined} initialResult={setup.pwmElectrothermal.result ?? undefined}
@@ -8944,7 +8947,6 @@ function ExtensionManager({ extensions, board, gerberSource, onOpenGerber, prefe
   const [meshTargetMm, setMeshTargetMm] = useState("1");
   const [meshDimension, setMeshDimension] = useState("surface_2_5d");
   const [emergeSetup, setEmergeSetup] = useState<EMergeSetup>(() => defaultEMergeSetup(defaultNet));
-  const [openEMSSetup, setOpenEMSSetup] = useState(defaultOpenEMSSetup);
   const [emergePreviewStudy, setEmergePreviewStudy] = useState<"radiation" | "si">("radiation");
   const [optycalSetup, setOptycalSetup] = useState<OptycalSetup>(defaultOptycalSetup);
   const [savedOptycalSource, setSavedOptycalSource] = useState<Record<string, unknown> | null>(null);
@@ -9020,10 +9022,6 @@ function ExtensionManager({ extensions, board, gerberSource, onOpenGerber, prefe
       const parameters = JSON.parse(parameterText);
       if (!parameters || typeof parameters !== "object" || Array.isArray(parameters)) throw new Error("Options must be an object.");
       const contribution = contributions.find(item => item.id === id);
-      if (selectedExtension.id === "spike.openems-suite" && id !== "openems-probe") {
-        const domain = id.includes("pi") ? "pi" : id.includes("si") ? "si" : "em";
-        Object.assign(parameters, openEMSParameters(openEMSSetup, domain, id === "openems-preview" ? "preflight" : id === "openems-mesh" ? "prepare" : "run"));
-      }
       if (selectedExtension.id === "spike.emerge-suite" && ["emerge-radiation", "emerge-si", "emerge-preview", "emerge-mesh", "emerge-mesh-preview"].includes(id)) Object.assign(parameters, emergeParameters(emergeSetup, gerberSource ? "gerber" : "board"));
       if (selectedExtension.id === "spike.emerge-suite" && id === "emerge-preview") parameters.preview_radiation = emergePreviewStudy === "radiation";
       if (selectedExtension.id === "spike.emerge-suite" && id === "emerge-probe" && emergeSetup.python_executable.trim()) parameters.python_executable = emergeSetup.python_executable.trim();
@@ -9057,10 +9055,9 @@ function ExtensionManager({ extensions, board, gerberSource, onOpenGerber, prefe
         <dl><dt>Provider</dt><dd>{selectedExtension.provider}</dd><dt>License</dt><dd>{selectedExtension.license}</dd><dt>Network</dt><dd>{selectedExtension.permissions.includes("network") ? "Requested" : "Not requested"}</dd><dt>Execution</dt><dd>Isolated local process</dd></dl>
         <div className="extension-permissions"><label>PERMISSIONS</label><div>{selectedExtension.permissions.length ? selectedExtension.permissions.map(permission => <span key={permission}>{permission}</span>) : <span>None</span>}</div></div>
         {selectedExtension.permissions.includes("mesh.read") && contributions.some(item => item.point === "analyses") && <div className="wizard-section"><label>BOARD MESH HANDOFF</label><small>SPIKE sends complete bounded topology plus materials, excitations and a separate display preview. A blank net list includes all nets.</small><div className="sweep-grid"><label>Analysis mode<select value={meshMode} onChange={event => setMeshMode(event.target.value)}><option value="dc">DC / PI</option><option value="ac">AC / RLCG</option><option value="si">SI</option><option value="thermal">Thermal</option></select></label><label>Nets (comma separated)<input value={meshNets} onChange={event => setMeshNets(event.target.value)} placeholder="All nets" /></label><label>Target size (mm)<input type="number" min="0.05" step="0.05" value={meshTargetMm} onChange={event => setMeshTargetMm(event.target.value)} /></label><label>Representation<select value={meshDimension} onChange={event => setMeshDimension(event.target.value)}><option value="surface_2_5d">2.5D surface</option><option value="volume_3d">3D conductor volume</option></select></label></div></div>}
-        {selectedExtension.permissions.includes("harness.read") && <HarnessDocumentEditor value={harness} onChange={onHarnessChange} />}
+        {selectedExtension.permissions.includes("harness.read") && <p role="status">Standalone harness editor is not included in SPIKE 0.5.0.</p>}
         {selectedExtension.id === "spike.mcad" && <McadOptions text={parameterText} onChange={setParameterText} onError={setParameterError} />}
         {selectedExtension.id === "spike.emerge-suite" && <div data-guide="emerge-setup"><EMergeSetupForm gerberSource={gerberSource} onOpenGerber={onOpenGerber} value={emergeSetup} onChange={value => { setEmergeSetup(value); onInvalidatePreview(); }} netOptions={emergeNetOptions} padOptions={emergePadOptions} boardPads={board?.pads} copperLayerOrder={board?.stackup.filter(layer => layer.name.endsWith(".Cu")).map(layer => layer.name)} boardBounds={board?.bounds} /></div>}
-        {selectedExtension.id === "spike.openems-suite" && <OpenEMSSetupForm value={openEMSSetup} onChange={setOpenEMSSetup} netOptions={emergeNetOptions} disabled={optycalBusy} />}
         {selectedExtension.id === "spike.optycal-suite" && <OptycalSetupForm value={optycalSetup} onChange={value => { setOptycalSetup(value); onInvalidateOptycalPreview(); }} sourceResult={activeOptycalSource} onSelectStep={chooseOptycalStep} onSelectSource={chooseOptycalSource} busy={optycalBusy} />}
         {(contributions.some(c => c.input_schema) || contributions.some(c => c.point === "analyses")) && <details><summary>Extension options</summary><p>JSON options sent to the selected extension. Leave as an empty object when no options are needed.</p><textarea aria-label="Extension options JSON" rows={4} value={parameterText} onChange={e => setParameterText(e.target.value)} /></details>}
         {parameterError && <p role="alert">{parameterError}</p>}

@@ -31,6 +31,19 @@ def _limited_reader(stream: Any, limit: int, captured: List[bytes], exceeded: th
         stream.close()
 
 
+def _directory_bytes(root: Path, limit: int) -> int:
+    total = 0
+    for path in root.rglob("*"):
+        try:
+            if path.is_file():
+                total += path.stat().st_size
+        except FileNotFoundError:
+            continue
+        if total > limit:
+            break
+    return total
+
+
 def _adapter_environment() -> Dict[str, str]:
     allowed = (
         "PATH", "SYSTEMROOT", "WINDIR", "COMSPEC", "TEMP", "TMP", "HOME",
@@ -248,13 +261,25 @@ def run_adapter_process(
     cancellation_event: threading.Event | None = None,
     stdin_payload: bytes | None = None,
     windows_active_process_limit: int = 1,
+    directory_limit_bytes: int | None = None,
+    single_thread: bool = False,
 ) -> Dict[str, Any]:
     """Run one local executable with bounded time, memory, files, and streams."""
 
+    directory_root = Path(cwd).resolve()
+    if directory_limit_bytes is not None and (
+        type(directory_limit_bytes) is not int
+        or directory_limit_bytes <= 0
+        or _directory_bytes(directory_root, directory_limit_bytes) > directory_limit_bytes
+    ):
+        raise SparseLizardAdapterError("Adapter working directory exceeds its positive total-byte budget.")
     windows_suspended = os.name == "nt"
+    environment = _adapter_environment()
+    if single_thread:
+        environment.update(OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1")
     process = subprocess.Popen(
         list(command), cwd=str(cwd), stdin=subprocess.PIPE if stdin_payload is not None else subprocess.DEVNULL,
-        stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=_adapter_environment(),
+        stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=environment,
         preexec_fn=_resource_preexec(memory_limit_mb, timeout_s, output_limit_bytes),
         start_new_session=os.name != "nt",
         creationflags=(
@@ -291,6 +316,8 @@ def run_adapter_process(
     deadline = time.monotonic() + timeout_s
     timed_out = False
     cancelled = False
+    directory_overflow = False
+    directory_check = time.monotonic() if directory_limit_bytes is not None else 0.0
     while process.poll() is None:
         if cancellation_event is not None and cancellation_event.is_set():
             cancelled = True
@@ -300,6 +327,12 @@ def run_adapter_process(
             timed_out = not overflow.is_set()
             _terminate_process_tree(process, windows_job)
             break
+        if directory_limit_bytes is not None and time.monotonic() >= directory_check:
+            directory_check = time.monotonic() + 1.0
+            if _directory_bytes(directory_root, directory_limit_bytes) > directory_limit_bytes:
+                directory_overflow = True
+                _terminate_process_tree(process, windows_job)
+                break
         time.sleep(0.05)
     try:
         return_code = process.wait(timeout=5)
@@ -309,6 +342,11 @@ def run_adapter_process(
     for reader in readers:
         reader.join(timeout=2)
     try:
+        if directory_overflow or (
+            directory_limit_bytes is not None
+            and _directory_bytes(directory_root, directory_limit_bytes) > directory_limit_bytes
+        ):
+            raise SparseLizardAdapterError("Adapter working directory exceeded its total-byte budget.")
         if overflow.is_set():
             raise SparseLizardAdapterError("Adapter stdout or stderr exceeded its configured output limit.")
         if timed_out:

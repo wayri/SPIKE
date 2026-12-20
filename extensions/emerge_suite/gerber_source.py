@@ -1,4 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2026 Yawar B (wayri) and SPIKE contributors
 """Bounded native-Gerber source package admission and SpiDeR projection."""
 
 from __future__ import annotations
@@ -11,9 +12,7 @@ import re
 import tempfile
 
 from python.spike_core.contracts import SpiDeR, ValidationIssue
-from python.spike_core.importers import (
-    FunctionImporter, ImportPolicy, ImporterDescriptor, ImporterRegistry,
-)
+from python.spike_core.importers import FunctionImporter, ImportPolicy, ImporterDescriptor, ImporterRegistry
 
 
 CONTRACT = "spike/emerge-gerber-source/v1"

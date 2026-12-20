@@ -7,25 +7,35 @@
 <p align="center"><strong>PCB-focused multiphysics, from board to complete assembly.</strong></p>
 
 <p align="center">
-  <a href="https://github.com/wayri/SPIKE/releases/tag/v0.4.0-alpha.1"><img height="32" alt="Release 0.4.0-alpha.1" src="https://img.shields.io/badge/release-0.4.0--alpha.1-16a6a1?style=for-the-badge"></a>
-  <a href="https://github.com/wayri/SPIKE/actions/runs/39572252308"><img height="32" alt="Four-platform CI passed" src="https://img.shields.io/badge/4--platform_CI-passed-238636?style=for-the-badge"></a>
+  <a href="https://github.com/wayri/SPIKE/releases/tag/v0.5.0"><img height="32" alt="Release 0.5.0" src="https://img.shields.io/badge/release-0.5.0-16a6a1?style=for-the-badge"></a>
+  <a href="https://github.com/wayri/SPIKE/actions"><img height="32" alt="Cross-platform CI" src="https://img.shields.io/badge/CI-Windows_Linux_macOS-238636?style=for-the-badge"></a>
   <a href="https://github.com/wayri/SPIKE/releases"><img height="32" alt="GitHub release asset downloads" src="https://img.shields.io/github/downloads/wayri/SPIKE/total?style=for-the-badge&amp;label=release%20downloads&amp;color=16a6a1"></a>
   <a href="https://discord.gg/UCmeR9ypzQ"><img height="32" alt="Discord community" src="https://img.shields.io/badge/community-Discord-5865F2?style=for-the-badge&amp;logo=discord&amp;logoColor=white"></a>
   <a href="LICENSE"><img height="32" alt="Apache 2.0 license" src="https://img.shields.io/badge/license-Apache_2.0-476582?style=for-the-badge"></a>
 </p>
 
-SPIKE is an open-source, local-first workbench for power integrity (PI), signal
-integrity (SI), circuits, thermal and airflow, selected EM/RF, and bounded
-mechanical workflows. It keeps PCB, assembly, material, study, and result
-evidence together for supported 2D and 3D workflows.
+SPIKE is an open-source, local-first PCB multiphysics workbench focused on
+power integrity (PI), signal integrity (SI), thermal analysis (including opt-in
+**Elmer FEM** steady thermal and multiphysics), electromagnetic/antenna studies
+via **EMerge** and **Optycal**, and opt-in **Gmsh 5.0.0 / 4.15.2** meshing,
+plus core ECAD/MCAD import and export (`mcad-export`, `odb-import`,
+`net-inventory`).
 
 > [!WARNING]
-> **0.4.0-alpha.1 is an experimental development preview. Knowledgeable human
-> numerical and firmware review remains pending.** It is not a stable,
-> qualified, safety-assured, or production engineering release. Publication
-> does not qualify any method, model, package, or result. Read the
-> [release notes](docs/releases/v0.4.0-alpha.1.md) and
-> [solver evidence](docs/SOLVER_STATUS.md) before relying on an analysis.
+> **0.5.0 is an experimental engineering preview. Knowledgeable human numerical
+> and firmware review remains pending.** It is not a qualified, safety-assured,
+> or production engineering release. Publication does not qualify any method,
+> model, package, or result. Read the [release notes](RELEASE_NOTES.md),
+> [solver evidence](docs/SOLVER_STATUS.md), and
+> [third-party notices](THIRD_PARTY_NOTICES.md) before relying on an analysis.
+
+## What's new in 0.5.0 (zero-conflict lightweight preview)
+- **Elmer FEM (`extensions/elmer_suite/`, `python/spike_core/elmer/`):** opt-in SHA-256-pinned external `ElmerSolver` integration for steady thermal, elasticity, electrostatics, and magnetostatics (SIF/VTU), plus `vtu_field_bridge` and `field_artifact_v2`.
+- **Gmsh 5.0.0 opt-in profile (`extensions/gmsh_suite/profile_v2.py`):** dual `4.15.2` / `5.0.0` SHA-256 manifest discovery (`pdel3d`, `rtree3d`, MSH 4.2) with isolated external subprocess execution.
+- **EMerge 3.0.10 & Optycal 0.2.0 retained and refreshed:** updated `emerge_suite` & `optycal_suite` manifests, Gerber import polish, `EMergeExamples` gallery (`examples/emerge/gallery/`), and `EMPrincipalPolarPlot`.
+- **Upgraded 3D viewport & UI polish:** `elmerMultiFieldScene`, `ViewportVizController`, `fieldAppearanceControls` (CAD-over-field + 6-plane/box clip), `ScientificColorbar`, `RightPanelTabRail`, `ViewportHudPill`, `commandHistory` / `commandRegistry` (`5` menus, max depth `4`), `SelectSearchLayer.css` dropdown border fix, expanded Apache-2.0 icon set (`226` exports), and Phase D CSS grid fixes.
+- **Focused pruning:** removed `7` unfinished experimental extensions (`palace_suite`, `openems_suite`, `su2_suite`, `calculix_suite`, `xyce_suite`, `converter-analysis`, `harness-engine`), `30` incomplete UI panels, and `10` stale root development artifacts.
+- **Zero-conflict external runtime policy:** SPIKE `0.5.0` ships all `4` **Apache-2.0** adapters, UI panels, and workflows, while the third-party engine runtimes themselves remain **user-installed external subprocesses** (not redistributed inside SPIKE installers — keeping Windows/Linux/macOS installers lightweight and avoiding AGPL-3.0 / proprietary Intel MKL redistribution conflicts). Upstream licenses: `EMerge 3.0.10` (`GPL-2.0-or-later`; pulls external dependencies such as AGPL-3.0 / Intel MKL), `Optycal 0.2.0` (`MIT`), `Gmsh 5.0.0` (PyPI wheel `AGPL-3.0-or-later` / standalone SDK `GPL-2.0-or-later`), `Elmer FEM` (`GPL-2.0-or-later` / `LGPL-2.1`).
 
 ## Contents
 
@@ -192,13 +202,16 @@ code, runtime readiness, and numerical qualification remain separate states.
 
 | Extension | Capability | Dependency and limitation |
 | --- | --- | --- |
-| [openEMS Suite](extensions/openems_suite/README.md) | Explicit-port HF PI/SI preparation and execution; supported result import. | Separate openEMS/CSXCAD installation; one excited port per run; no DC PI or thermal coupling. |
+| openEMS Suite (retired in 0.5.0) | Retired from bundled extensions in 0.5.0. | External runtime not bundled. |
 | [EMerge Suite](extensions/emerge_suite/README.md) | Simplified selected-net S-parameters and relative radiation patterns. | Separate compatible runtime; selected copper, aligned ports, rectangular bounds, one dielectric, and surface PEC. |
 | [ODB++ Import](docs/ODB_AND_HARNESS_EXTENSIONS.md) | Experimental board-job import with quality diagnostics. | Unsupported symbols, compositing, and panel repeats are reported; retain the source archive. |
 | [Harness Engineering](docs/ODB_AND_HARNESS_EXTENSIONS.md) | JSON/CSV/TSV connection editing and assembly binding. | Does not import other harness database formats. |
 | [MCAD Collaboration](docs/MCAD_EXPORT.md) | Preview and named STEP, FreeCAD, BREP, and metadata export. | Requires FreeCAD; geometry exchange only. |
-| [PWM Converter Analysis](extensions/converter-analysis/spike-extension.json) | Readiness checks and versioned setup envelope. | No converter solve or efficiency/loss calculation. |
+| PWM Converter Analysis (retired in 0.5.0) | Retired from bundled extensions in 0.5.0. | No converter solve or efficiency/loss calculation. |
 | [Net Inventory](extensions/net-inventory/spike-extension.json) | Example SDK net/conductor inventory. | No numerical analysis. |
+| [Elmer FEM Suite](extensions/elmer_suite/README.md) | Opt-in SHA-256-pinned steady thermal and multiphysics (SIF/VTU). | Separately installed external `ElmerSolver`. |
+| [Gmsh OCC Mesher](extensions/gmsh_suite/README.md) | Dual `4.15.2` / `5.0.0` opt-in tetrahedral PCB/assembly meshing. | Separately installed external Gmsh runtime. |
+| [Optycal Suite](extensions/optycal_suite/spike-extension.json) | One-way PEC STEP scattering from EMerge far-zone source. | Separately installed external Optycal runtime. |
 
 External result format, source, unit, and bounds checks do not repeat an external
 engine calculation. See the [extension analysis contract](docs/EXTENSION_ANALYSIS_API.md).

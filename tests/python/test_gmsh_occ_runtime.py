@@ -1,9 +1,10 @@
 # SPDX-License-Identifier: Apache-2.0
-# Copyright (c) 2026 SigHarmonic
+# Copyright (c) 2026 Yawar B (wayri) and SPIKE contributors
 import copy
 import hashlib
 import importlib.util
 import json
+import os
 import sys
 import tempfile
 import unittest
@@ -20,7 +21,7 @@ class OccFixedLaunchTests(unittest.TestCase):
             case = Path(directory)/'case'
 
             def process(argv, **options):
-                self.assertEqual(argv[1:], ['-I', '-S', '-'])
+                self.assertEqual(argv[1:], ['-I', '-B', '-S', '-'])
                 self.assertEqual(options['windows_active_process_limit'], 1)
                 self.assertIn('sys.path.extend(', options['stdin_payload'].decode())
                 self.assertNotIn('site.addsitedir', options['stdin_payload'].decode())
@@ -48,7 +49,7 @@ class OccFixedLaunchTests(unittest.TestCase):
                 self.assertFalse(case.exists())
 
 
-@unittest.skipUnless(sys.version_info[:2] == (3, 11) and importlib.util.find_spec("shapely"), "Local OCC adapter targets Windows CPython 3.11 with Shapely")
+@unittest.skipUnless(sys.platform == 'win32' and sys.version_info[:2] >= (3, 11) and importlib.util.find_spec("shapely"), "Local OCC adapter targets Windows CPython >= 3.11 with Shapely")
 class OccRuntimeTests(unittest.TestCase):
     def test_venv_launch_uses_base_without_relaxing_process_limit(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -95,6 +96,90 @@ class OccRuntimeTests(unittest.TestCase):
     def test_duplicate_json_rejected(self):
         with self.assertRaises(ValueError):
             runtime._unique([('solids', []), ('solids', [])])
+
+    def test_gmsh5_manifest_is_default_over_legacy_415_even_on_python_312(self):
+        if sys.platform != 'win32':
+            self.skipTest('Windows runtime selection test')
+        with tempfile.TemporaryDirectory() as directory:
+            sdk = Path(directory) / 'gmsh-5.0.0-Windows64-sdk' / 'lib'
+            sdk.mkdir(parents=True)
+            api = sdk / 'gmsh.py'
+            dll = sdk / 'gmsh-5.0.dll'
+            api.write_text('GMSH_API_VERSION = "5.0.0"\n', encoding='utf-8')
+            dll.write_bytes(b'MZ-gmsh-5.0-test')
+            pins = dict(runtime.KNOWN_GMSH_PINS)
+            pins['5.0.0'] = {
+                'api': runtime._sha(api),
+                'dll': runtime._sha(dll),
+            }
+            manifest = Path(directory) / 'gmsh5-manifest.json'
+            manifest.write_text(json.dumps({
+                'contract': 'spike/gmsh-runtime-manifest/v1',
+                'version': '5.0.0',
+                'api_path': str(api),
+                'api_sha256': pins['5.0.0']['api'],
+                'dll_path': str(dll),
+                'dll_sha256': pins['5.0.0']['dll'],
+                'redistribution_approved': True,  # Must stay False in verify_installation().
+            }), encoding='utf-8')
+            with patch.object(runtime, 'KNOWN_GMSH_PINS', pins), \
+                 patch.object(runtime, 'registered_engine_record', return_value={}), \
+                 patch.object(runtime, 'gmsh_runtime_candidates', return_value=[{'source': 'msys64_legacy', 'path': 'C:/msys64/ucrt64'}]), \
+                 patch.object(runtime.sys, 'version_info', (3, 12, 9)), \
+                 patch.dict(os.environ, {'SPIKE_GMSH5_MANIFEST': str(manifest)}, clear=False):
+                info = runtime.verify_installation()
+            self.assertEqual(info['version'], '5.0.0')
+            self.assertEqual(info['default_version'], '5.0.0')
+            self.assertEqual(info['source'], 'env:SPIKE_GMSH5_MANIFEST')
+            self.assertFalse(info['redistribution_approved'])
+
+    def test_gmsh5_tampered_manifest_fails_closed_without_415_fallback(self):
+        if sys.platform != 'win32':
+            self.skipTest('Windows runtime selection test')
+        with tempfile.TemporaryDirectory() as directory:
+            sdk = Path(directory) / 'lib'
+            sdk.mkdir(parents=True)
+            api = sdk / 'gmsh.py'
+            dll = sdk / 'gmsh-5.0.dll'
+            api.write_text('GMSH_API_VERSION = "5.0.0"\n', encoding='utf-8')
+            dll.write_bytes(b'tampered-dll')
+            manifest = Path(directory) / 'gmsh5-manifest.json'
+            manifest.write_text(json.dumps({
+                'contract': 'spike/gmsh-runtime-manifest/v1',
+                'version': '5.0.0',
+                'api_path': str(api),
+                'api_sha256': runtime.KNOWN_GMSH_PINS['5.0.0']['api'],
+                'dll_path': str(dll),
+                'dll_sha256': runtime.KNOWN_GMSH_PINS['5.0.0']['dll'],
+                'redistribution_approved': False,
+            }), encoding='utf-8')
+            with patch.dict(os.environ, {'SPIKE_GMSH5_MANIFEST': str(manifest)}, clear=False), \
+                 patch.object(runtime, 'registered_engine_record', return_value={}):
+                with self.assertRaisesRegex(ValueError, 'GMSH_HASH'):
+                    runtime.resolve_gmsh_artifacts()
+
+    def test_legacy_415_fallback_only_when_gmsh5_absent(self):
+        if sys.platform != 'win32':
+            self.skipTest('Windows runtime selection test')
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            legacy = root / 'legacy-415'
+            (legacy / 'lib').mkdir(parents=True)
+            (legacy / 'bin').mkdir(parents=True)
+            api = legacy / 'lib' / 'gmsh.py'
+            dll = legacy / 'bin' / 'libgmsh.dll'
+            api.write_text('GMSH_API_VERSION = "4.15.2"\n', encoding='utf-8')
+            dll.write_bytes(b'legacy-415-dll')
+            pins = dict(runtime.KNOWN_GMSH_PINS)
+            pins['4.15.2'] = {'api': runtime._sha(api), 'dll': runtime._sha(dll)}
+            with patch.dict(os.environ, {'SPIKE_GMSH5_MANIFEST': ''}, clear=False), \
+                 patch.object(runtime, 'app_root', return_value=root / 'empty-repo'), \
+                 patch.object(runtime, 'registered_engine_record', return_value={}), \
+                 patch.object(runtime, 'KNOWN_GMSH_PINS', pins), \
+                 patch.object(runtime, 'gmsh_runtime_candidates', return_value=[{'source': 'msys64_legacy', 'path': str(legacy)}]):
+                resolved = runtime.resolve_gmsh_artifacts()
+            self.assertEqual(resolved['version'], '4.15.2')
+            self.assertEqual(resolved['source'], 'msys64_legacy')
 
 
 if __name__ == '__main__':

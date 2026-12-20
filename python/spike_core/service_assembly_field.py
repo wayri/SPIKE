@@ -34,7 +34,7 @@ def handle_assembly_field_request(method, params, *, request_id=None):
                 result = prepare_assembly_em(params['request'])
             else:
                 from uuid import uuid4
-                from extensions.openems_suite.openems_case_integrity import _state_root
+                from .openems_case_integrity import _state_root
                 result = run_assembly_em(params['request'], _state_root() / 'assembly-em-runs' / uuid4().hex)
             return {'ok': True, 'result': result}
         except Exception as exc:

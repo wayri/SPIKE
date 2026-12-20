@@ -1,4 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2026 Yawar B (wayri) and SPIKE contributors
 """Execute a generated planar PCB case with a separately installed EMerge."""
 
 from __future__ import annotations
@@ -38,10 +39,13 @@ def run_case(case: dict, em, *, radiation: bool, mesh_only: bool = False) -> dic
     pcb_type = em.geo.PCBNew
     if native_gerber:
         try:
-            from emerge.beta.gerber import FileBasedPCB
+            try:
+                from emerge.read import FileBasedPCB
+            except ImportError:
+                from emerge.beta.gerber import FileBasedPCB
         except (ImportError, ModuleNotFoundError) as error:
             raise RuntimeError(
-                "Native Gerber loading is unavailable. Install emerge[gerber] in the selected solver Python environment."
+                "Native Gerber loading is unavailable. Install emerge[cad] in the selected solver Python environment."
             ) from error
         pcb_type = FileBasedPCB
     pcb = pcb_type(thickness, unit=MM, layers=len(copper),
