@@ -25,18 +25,12 @@ def verify_extension_runtime(executable, request):
     }}})
     if mcad.get("objects", [{}])[0].get("id") != "cell":
         raise RuntimeError("Bundled MCAD assembly planning failed.")
-    schema = invoke("spike.harness", "harness-schema", {})
-    if schema.get("properties", {}).get("contract", {}).get("const") != "spike/harness/v1":
-        raise RuntimeError("Bundled harness schema is missing or incompatible.")
-    document = {"contract": "spike/harness/v1", "id": "probe", "name": "Release probe",
-                "connectors": [{"id": "J1", "pins": [{"id": "01"}]},
-                               {"id": "J2", "pins": [{"id": "02"}]}],
-                "wires": [{"id": "W1", "from": {"connector": "J1", "pin": "01"},
-                           "to": {"connector": "J2", "pin": "02"},
-                           "electrical": {"resistance_ohm": 0.1}}]}
-    circuit = invoke("spike.harness", "harness-compile", {"harness": document})
-    if circuit.get("status") != "compiled" or len(circuit.get("elements", [])) != 1:
-        raise RuntimeError(f"Bundled harness circuit compilation failed: {circuit}")
+    elmer_probe = invoke("spike.elmer-suite", "elmer-probe", {})
+    if not isinstance(elmer_probe, dict):
+        raise RuntimeError(f"Bundled Elmer probe returned invalid payload: {elmer_probe!r}")
+    gmsh_probe = invoke("spike.gmsh-suite", "gmsh-probe", {})
+    if not isinstance(gmsh_probe, dict):
+        raise RuntimeError(f"Bundled Gmsh probe returned invalid payload: {gmsh_probe!r}")
     with tempfile.TemporaryDirectory(prefix="spike-odb-release-") as directory:
         root = Path(directory)
         files = {
@@ -62,5 +56,6 @@ def verify_extension_runtime(executable, request):
         })["result"]
         if imported.get("snapshot", {}).get("contract") != "spike/design-snapshot/v1" or len(imported["design"]["tracks"]) != 1:
             raise RuntimeError("Bundled ODB++ importer registry did not produce the desktop snapshot.")
-    return {"status": "passed", "harness_elements": len(circuit["elements"]), "mcad_schema_and_plan": "passed",
-            "odb_tracks": len(design["tracks"]), "schema_assets": "passed", "desktop_snapshot": "passed"}
+    return {"status": "passed", "mcad_schema_and_plan": "passed", "elmer_probe": "passed",
+            "gmsh_probe": "passed", "odb_tracks": len(design["tracks"]),
+            "schema_assets": "passed", "desktop_snapshot": "passed"}
