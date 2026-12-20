@@ -1,6 +1,6 @@
 """Stable application contracts and local analysis service for SPIKE."""
 
-__version__ = "0.5.4"
+__version__ = "0.5.5"
 
 from .capabilities import capabilities
 from .capability_ledger import native_capability_ledger

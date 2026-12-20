@@ -47,7 +47,7 @@ class PublicSpikePluginTests(unittest.TestCase):
         manifest = json.loads((PLUGIN_ROOT / "plugin.json").read_text(encoding="utf-8"))
         self.assertEqual(set(manifest) - allowed, set())
         self.assertEqual(manifest["name"], "spike")
-        self.assertEqual(manifest["version"], "0.5.4")
+        self.assertEqual(manifest["version"], "0.5.5")
         self.assertEqual(len(manifest["suggestedPrompts"]), 3)
         self.assertTrue((PLUGIN_ROOT / manifest["logo"]).is_file())
         rules_text = (PLUGIN_ROOT / "rules" / "AGENTS.md").read_text(encoding="utf-8")

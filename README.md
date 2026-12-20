@@ -7,7 +7,7 @@
 <p align="center"><strong>Local-first PCB multiphysics from single board to coupled multi-board assembly: PI, SI, thermal, EM/RF, antennas, meshing, CLI, and MCP.</strong></p>
 
 <p align="center">
-  <a href="https://github.com/wayri/SPIKE/releases/tag/v0.5.4"><img height="32" alt="Release 0.5.4" src="https://img.shields.io/badge/release-0.5.4-16a6a1?style=for-the-badge"></a>
+  <a href="https://github.com/wayri/SPIKE/releases/tag/v0.5.5"><img height="32" alt="Release 0.5.5" src="https://img.shields.io/badge/release-0.5.5-16a6a1?style=for-the-badge"></a>
   <a href="https://github.com/wayri/SPIKE/actions"><img height="32" alt="Cross-platform CI" src="https://img.shields.io/badge/CI-Windows_Linux_macOS-238636?style=for-the-badge"></a>
   <a href="https://github.com/wayri/SPIKE/releases"><img height="32" alt="GitHub release asset downloads" src="https://img.shields.io/github/downloads/wayri/SPIKE/total?style=for-the-badge&amp;label=release%20downloads&amp;color=16a6a1"></a>
   <a href="https://discord.gg/UCmeR9ypzQ"><img height="32" alt="Discord community" src="https://img.shields.io/badge/community-Discord-5865F2?style=for-the-badge&amp;logo=discord&amp;logoColor=white"></a>
@@ -30,7 +30,7 @@ connector/harness analysis, native **`.spike` v3** packages, a **headless CLI**,
 **Model Context Protocol (MCP)** server.
 
 > [!WARNING]
-> **0.5.4 is an experimental engineering preview. Knowledgeable human numerical
+> **0.5.5 is an experimental engineering preview. Knowledgeable human numerical
 > and firmware review remains pending.** It is not a qualified, safety-assured,
 > or production engineering release. Publication does not qualify any method,
 > model, package, or result. Read the [release notes](RELEASE_NOTES.md),
@@ -54,25 +54,25 @@ Granular per-patch release history lives in [RELEASE_NOTES.md](RELEASE_NOTES.md)
 
 | Start here | Explore | Reference | Participate |
 | --- | --- | --- | --- |
-| [Download v0.5.4](#download-v054) | [Interface](#current-ui-and-navigation) | [Capabilities](#pcb-analysis-capabilities) | [Report an issue](https://github.com/wayri/SPIKE/issues) |
+| [Download v0.5.5](#download-v055) | [Interface](#current-ui-and-navigation) | [Capabilities](#pcb-analysis-capabilities) | [Report an issue](https://github.com/wayri/SPIKE/issues) |
 | [First workflow](#start-a-study) | [Analysis gallery](#analysis-gallery) | [Solver modules](#solver-modules-and-the-solver-suite) | [Contribute](CONTRIBUTING.md) |
 | [ESP32 walkthrough](docs/ESP32_QUICKSTART.md) | [`.spike` examples & benchmarks](#runnable-spike-v3-examples-and-public-benchmarks) | [CLI and MCP](#cli-mcp-and-documentation) | [Discord](https://discord.gg/UCmeR9ypzQ) |
 | [Release notes](RELEASE_NOTES.md) | [Headroom and limits](#part-limits-and-operating-headroom) | [Extensions](#extensions) | [License](#license) |
 
-## Download v0.5.4
+## Download v0.5.5
 
 Download the experimental preview package for your platform from
-[SPIKE releases](https://github.com/wayri/SPIKE/releases/tag/v0.5.4) and verify
+[SPIKE releases](https://github.com/wayri/SPIKE/releases/tag/v0.5.5) and verify
 its adjacent `.sha256` checksum. *(Verify the latest workflow run in [Actions](https://github.com/wayri/SPIKE/actions/workflows/release.yml) for publication status.)* Asset availability and CI
 success are packaging evidence, not numerical qualification or supported-platform
 acceptance.
 
 | Platform | Experimental package | SHA-256 |
 | --- | --- | --- |
-| Windows x64 | [**Download EXE**](https://github.com/wayri/SPIKE/releases/download/v0.5.4/SPIKE_0.5.4_x64-setup.exe) | [checksum](https://github.com/wayri/SPIKE/releases/download/v0.5.4/SPIKE_0.5.4_x64-setup.exe.sha256) |
-| Linux x86_64 | [**Download Flatpak**](https://github.com/wayri/SPIKE/releases/download/v0.5.4/SPIKE_0.5.4_linux-x86_64_EXPERIMENTAL.flatpak) | [checksum](https://github.com/wayri/SPIKE/releases/download/v0.5.4/SPIKE_0.5.4_linux-x86_64_EXPERIMENTAL.flatpak.sha256) |
-| macOS Apple silicon | [**Download DMG**](https://github.com/wayri/SPIKE/releases/download/v0.5.4/SPIKE_0.5.4_macos-arm64_EXPERIMENTAL.dmg) | [checksum](https://github.com/wayri/SPIKE/releases/download/v0.5.4/SPIKE_0.5.4_macos-arm64_EXPERIMENTAL.dmg.sha256) |
-| macOS Intel | [**Download DMG**](https://github.com/wayri/SPIKE/releases/download/v0.5.4/SPIKE_0.5.4_macos-x86_64_EXPERIMENTAL.dmg) | [checksum](https://github.com/wayri/SPIKE/releases/download/v0.5.4/SPIKE_0.5.4_macos-x86_64_EXPERIMENTAL.dmg.sha256) |
+| Windows x64 | [**Download EXE**](https://github.com/wayri/SPIKE/releases/download/v0.5.5/SPIKE_0.5.5_x64-setup.exe) | [checksum](https://github.com/wayri/SPIKE/releases/download/v0.5.5/SPIKE_0.5.5_x64-setup.exe.sha256) |
+| Linux x86_64 | [**Download Flatpak**](https://github.com/wayri/SPIKE/releases/download/v0.5.5/SPIKE_0.5.5_linux-x86_64_EXPERIMENTAL.flatpak) | [checksum](https://github.com/wayri/SPIKE/releases/download/v0.5.5/SPIKE_0.5.5_linux-x86_64_EXPERIMENTAL.flatpak.sha256) |
+| macOS Apple silicon | [**Download DMG**](https://github.com/wayri/SPIKE/releases/download/v0.5.5/SPIKE_0.5.5_macos-arm64_EXPERIMENTAL.dmg) | [checksum](https://github.com/wayri/SPIKE/releases/download/v0.5.5/SPIKE_0.5.5_macos-arm64_EXPERIMENTAL.dmg.sha256) |
+| macOS Intel | [**Download DMG**](https://github.com/wayri/SPIKE/releases/download/v0.5.5/SPIKE_0.5.5_macos-x86_64_EXPERIMENTAL.dmg) | [checksum](https://github.com/wayri/SPIKE/releases/download/v0.5.5/SPIKE_0.5.5_macos-x86_64_EXPERIMENTAL.dmg.sha256) |
 
 See [platform installation and CLI commands](docs/PLATFORM_PACKAGES.md).
 

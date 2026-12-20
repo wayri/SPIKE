@@ -1,8 +1,8 @@
 {
   "contract": "spike/release-source-manifest/v1",
-  "version": "0.5.4",
-  "parent_commit": "5ef1c6353c7b41c16e2298208fe8d397682ca81f",
-  "selection": "SPIKE 0.5.4 zero-conflict preview: native .spike v3 packages, Public Antigravity plugin (offline inspector, 6 skills, 4 prompts), refined CLI/MCP (110 tools), WayriCAD Quick Suite capability matrix, filled-GND-plane connected-region DC IR fix, Elmer volumetric heat-source fix, polished README, and privacy/cleanup closure; external runtimes not bundled.",
+  "version": "0.5.5",
+  "parent_commit": "411e71015a00bf0e7e9316da7b238b22a7b4385a",
+  "selection": "SPIKE 0.5.5 zero-conflict preview: native .spike v3 packages, Public Antigravity plugin (offline inspector, 6 skills, 4 prompts), refined CLI/MCP (110 tools), WayriCAD Quick Suite capability matrix, filled-GND-plane connected-region DC IR fix, Elmer volumetric heat-source fix, polished README, and privacy/cleanup closure; external runtimes not bundled. (Includes macOS Intel Apple Clang + libomp release build fix.)",
   "self_excluded": true,
   "review_status": {
     "numerical_human_review": "pending",
@@ -125,10 +125,10 @@
     },
     {
       "path": ".github/workflows/unix-release.yml",
-      "git_blob": "d2f6b9b60f35c8bfa854be1a0421643a6024704e",
+      "git_blob": "9f1930392132a42cc492a33c34998557fb950a28",
       "mode": "100644",
-      "bytes": 4140,
-      "sha256": "156b4a5dab0d3d9dc900d07e4e009c511d82c629d2cbfd525feea240570e4d83"
+      "bytes": 4135,
+      "sha256": "6e25f1d6c2b3b38f98a1a9f6c842eb7bc93c366bcbae1576d9404cb05bd537a6"
     },
     {
       "path": ".github/workflows/windows-release.yml",
@@ -160,10 +160,10 @@
     },
     {
       "path": "CMakeLists.txt",
-      "git_blob": "28238e71b5b0936e0d957ef85a026b3874a5bb0a",
+      "git_blob": "d364b9519ca02aa5c1696fa4aabd68dab71d7a0b",
       "mode": "100644",
-      "bytes": 25685,
-      "sha256": "92ce6ec63884100500eb66aa8e7e1ed072ac301abcd9446a02c6c22efadb6529"
+      "bytes": 25768,
+      "sha256": "b50afc9589d9bf7d9d309b5e4e9b729c1fd2f57edb2014252e39cb1b3db99007"
     },
     {
       "path": "CONTRIBUTING.md",
@@ -223,17 +223,17 @@
     },
     {
       "path": "README.md",
-      "git_blob": "2683f47cf390698946fde36de9c3e3737ab7d851",
+      "git_blob": "8570839c6c95ee4cd7109c4b78f9faa0355ac1b5",
       "mode": "100644",
       "bytes": 31742,
-      "sha256": "66b0c7da827b3409d0d39b107441979218a22feea687ade57e92c3ffd501dde5"
+      "sha256": "525ef01d8bee9aee6992c43bdf42339bcb9d8cda1b2b545fc94361d67c8e9425"
     },
     {
       "path": "RELEASE_NOTES.md",
-      "git_blob": "b5a0d8ea2fa4fc389863cfa7371499b5b400440d",
+      "git_blob": "cfcb51b4b89446801f2abf606a2d643bcc27b2c4",
       "mode": "100644",
-      "bytes": 46386,
-      "sha256": "49c15139753705421f635043f357880c9c74bd86807af093f286718eb1d09998"
+      "bytes": 47386,
+      "sha256": "922db4b8ca4935f9de3e95adde1945e3d9665427935af2fedd27a1c671768c94"
     },
     {
       "path": "TESTING.md",
@@ -265,10 +265,10 @@
     },
     {
       "path": "antigravity-plugin/spike/README.md",
-      "git_blob": "3f83d859d1a4bdc33d87f32abfb7ec89f4ac0b2e",
+      "git_blob": "7519296c3c07380275ef6ef9b883ea42579671e1",
       "mode": "100644",
-      "bytes": 2850,
-      "sha256": "51f4be5f82880e7e4542bc0e347f83203b201326a4f98600a3dbe2e61ec03209"
+      "bytes": 2896,
+      "sha256": "afd783f7983bf6b996cf12dca780cb2e3f6463b6dcc319187c9d0a94a06dbbf7"
     },
     {
       "path": "antigravity-plugin/spike/app/index.html",
@@ -335,10 +335,10 @@
     },
     {
       "path": "antigravity-plugin/spike/plugin.json",
-      "git_blob": "6b648a9cb7747e9a4ccde266d5e8e9397cd467ab",
+      "git_blob": "0e7d0164d9381c995cab74343f7f258d01bf8e0d",
       "mode": "100644",
-      "bytes": 1027,
-      "sha256": "a14cfa86746ac266f2e01b1be10daae86660b36ac69d2ffa4a1a0129d8af84ca"
+      "bytes": 1048,
+      "sha256": "caa81a773b7a6f00f63670e6bca41bcb2f9315353ba10655aa235a01a9c980b1"
     },
     {
       "path": "antigravity-plugin/spike/rules/AGENTS.md",
@@ -349,10 +349,10 @@
     },
     {
       "path": "antigravity-plugin/spike/server/spike_public_mcp.py",
-      "git_blob": "fa86d9f98a4d19ed04bcfa614e3e88d25dc19919",
+      "git_blob": "7ee0a995536232e762dd9bf905352182d8a24283",
       "mode": "100644",
-      "bytes": 18749,
-      "sha256": "b71eeb47e414a4c71573df4bf2a17e6c34624804fd890ce912d75605b6bff4fe"
+      "bytes": 19152,
+      "sha256": "23d2f4fc57e14c8b824923d2b34499f3c7bbed516d0959eb1679b0c2abd89d31"
     },
     {
       "path": "antigravity-plugin/spike/skills/spike-cli-and-packages/SKILL.md",
@@ -405,10 +405,10 @@
     },
     {
       "path": "antigravity-plugin/spike/tests/test_public_spike_plugin.py",
-      "git_blob": "f5e91b9a7384febb7a708f3e6689a24f31c9cb56",
+      "git_blob": "6916c64f7d17e6ca6e75169bcf99c97416c0246d",
       "mode": "100644",
-      "bytes": 10760,
-      "sha256": "31b195fdc10177fcac4efe5b96c4a71ea50083292fddcc3ee660f57f1eb1640e"
+      "bytes": 10953,
+      "sha256": "c3e78e44b54b9595eb95205110d6ff86effd6f44cfeb44a051072b84d2f733d8"
     },
     {
       "path": "app/em-machine-preview.html",
@@ -447,17 +447,17 @@
     },
     {
       "path": "app/package-lock.json",
-      "git_blob": "7045e21d9aab7fa8c67d2f1d2be3b4fdc3b73705",
+      "git_blob": "58cb963001c7cef1bf0f6cf301c21e6fd4e04be0",
       "mode": "100644",
       "bytes": 75276,
-      "sha256": "73d522cb94af76442c48f91ac3f8dcc72c6b9ba5e9c5ced3f2dee5b0b07ea9ec"
+      "sha256": "29342ac3be65520f10b3509ffccd04725845ded9edbff017bc3b66ee094763ea"
     },
     {
       "path": "app/package.json",
-      "git_blob": "cfeec415347d80f23bb7c02f0b012f0769060e8c",
+      "git_blob": "2c026c823344c5a3a5c636f8feb6fdc5268ce657",
       "mode": "100644",
       "bytes": 18091,
-      "sha256": "920c8507f39a9e7d74d907ebba23adf5deb90da931b21d9bf2fb22e24eb1ad3d"
+      "sha256": "1552773c9bbe43ebba19e8f49bae00cc65a3a5dcbeed75669aacfe79e5cfcd32"
     },
     {
       "path": "app/public/demo/ebrake1.kicad_pcb",
@@ -3359,17 +3359,17 @@
     },
     {
       "path": "app/src-tauri/Cargo.lock",
-      "git_blob": "669f0f3c4ecf107116f55efb15ef56159bd71418",
+      "git_blob": "e78163e1dc02dec15d72a75f82a5128f663cb894",
       "mode": "100644",
       "bytes": 132695,
-      "sha256": "a95aaabd7dadd2ef405281c32cc381a9c9aecf9413774742c73b40865c7f45dd"
+      "sha256": "5439f7a23d35733cbaa689d2d0745b30702b378818471965f590783cb88b4396"
     },
     {
       "path": "app/src-tauri/Cargo.toml",
-      "git_blob": "28ee78f5a49c56131af3c1a46e8d83bfc7cf2999",
+      "git_blob": "6b03ea38b723f7cdc967fd4eac05139b6f122836",
       "mode": "100644",
       "bytes": 857,
-      "sha256": "fddd7cc8117c9077e8da814b78fdc4b93e4a81b6f87a6346069121a35c43faa1"
+      "sha256": "238dfb4aa1031b9e67ed34da7ff09c8b792780db052f797f2d2b572472a8653e"
     },
     {
       "path": "app/src-tauri/build.rs",
@@ -3597,10 +3597,10 @@
     },
     {
       "path": "app/src-tauri/tauri.conf.json",
-      "git_blob": "55d6af409f622fb0cb38db4e36672008175af2c7",
+      "git_blob": "40a06d8faea7c8c76fd4f50e2a6dc53ee9dc3a4d",
       "mode": "100644",
       "bytes": 3344,
-      "sha256": "7d3c1d0b0a5d44dcb259ee6284c071e2eb1c595060b1155be93bd97ebf8c9a98"
+      "sha256": "ceba376b8c0c4e358d24230cfb3bc7f22c9a8fd8db3cfd70343a3ad9607b961f"
     },
     {
       "path": "app/src-tauri/tauri.production.conf.json",
@@ -5452,10 +5452,10 @@
     },
     {
       "path": "app/src/appVersion.ts",
-      "git_blob": "bc1a355f17130ad4b8c3224a6ed2fec2d1ee2a3a",
+      "git_blob": "7ae2b3fa406584863e1deaf81fe8cdeb7651aa2d",
       "mode": "100644",
       "bytes": 188,
-      "sha256": "1867411f1a06c8dfa26e3230b55c87240b8564abd9bf6136f4b3b87a6e63e6df"
+      "sha256": "45ac63eabb1e887e9f48e0c497dd742860f76046633698588e3f4b9d78bf1f89"
     },
     {
       "path": "app/src/assemblyAdmission.ts",
@@ -33060,10 +33060,10 @@
     },
     {
       "path": "python/spike_core/__init__.py",
-      "git_blob": "1a403d0f97877bc9fa72ae87a6b0711e31a4906e",
+      "git_blob": "94846d5a67a19cd660ba545ec4f67fde3ec5db65",
       "mode": "100644",
       "bytes": 3174,
-      "sha256": "ccf2b2916fbbf686760036056b1657d2fcc1ccf0c0e7874dd947f2d7a152fae5"
+      "sha256": "ac58d0660fc7b562817680c59b85494e45a44cbddb3183c9c4cf0212ac36b204"
     },
     {
       "path": "python/spike_core/__main__.py",
@@ -39962,10 +39962,10 @@
     },
     {
       "path": "scripts/build_unix_release.sh",
-      "git_blob": "ed2ca1582408bf20764e2609ae61fefd39f59746",
+      "git_blob": "9e5033dce5fd6d14d16c046ca96d0e887a78a3ed",
       "mode": "100644",
-      "bytes": 2028,
-      "sha256": "f86cd8bbe6948b4137ec10e88e4df3889d905f8befc9d0e1bea7c27428f10232"
+      "bytes": 2286,
+      "sha256": "bdd47c8b0a52f96a3ed785ab8c12eed912e692e35dfc8cc8628fbc4bbc5f969e"
     },
     {
       "path": "scripts/build_wave1_assembly_acceptance_fixture.py",

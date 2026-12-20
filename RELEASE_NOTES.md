@@ -1,5 +1,22 @@
 # SPIKE Release Notes
 
+## SPIKE desktop 0.5.5 — macOS Intel Apple Clang + `libomp` release build fix
+
+**Channel:** engineering preview (unsigned source preparation; not production
+or physics-signoff qualified). Knowledgeable human numerical and firmware review
+remains pending.
+
+- Switched `.github/workflows/unix-release.yml` macOS dependencies from
+  `brew install ninja libomp llvm` to `brew install ninja libomp` so
+  `macos-15-intel` no longer builds LLVM from source and times out at `75 min`.
+- Updated `scripts/build_unix_release.sh` on Darwin to use preinstalled Apple
+  Clang (`/usr/bin/clang`, `/usr/bin/clang++`) with explicit Homebrew `libomp`
+  CMake flags (`-Xpreprocessor -fopenmp`, `OpenMP_omp_LIBRARY`).
+- Guarded bare `-fopenmp` compile/link options in `CMakeLists.txt`
+  (`spike_enable_legacy_hpc`) with `if(NOT APPLE)` so Apple Clang uses
+  `OpenMP::OpenMP_CXX` cleanly without unsupported `-fopenmp` errors.
+- Bumped package/UI/Tauri/Cargo/Python/CMake/plugin versions to `0.5.5`.
+
 ## SPIKE desktop 0.5.4 — native `.spike` v3 pack, Elmer fix, polished docs & cleanup
 
 **Channel:** engineering preview (unsigned source preparation; not production

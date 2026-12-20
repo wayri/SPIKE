@@ -56,7 +56,7 @@ jobs:
           flatpak install --user --noninteractive -y flathub org.gnome.Platform//50 org.gnome.Sdk//50
       - name: macOS dependencies
         if: runner.os == 'macOS'
-        run: brew install ninja libomp llvm
+        run: brew install ninja libomp
       - name: Build and verify worker and desktop
         shell: bash
         run: bash scripts/build_unix_release.sh

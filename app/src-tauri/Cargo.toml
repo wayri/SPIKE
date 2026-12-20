@@ -1,6 +1,6 @@
 [package]
 name = "spike-desktop"
-version = "0.5.4"
+version = "0.5.5"
 description = "SPIKE PCB-focused multiphysics simulation workbench"
 license = "Apache-2.0"
 authors = ["wayri"]
