@@ -1,7 +1,7 @@
 {
   "contract": "spike/release-source-manifest/v1",
   "version": "0.5.1",
-  "parent_commit": "5e10be3b70afe4eddec56a6f4da4d617fa8826c0",
+  "parent_commit": "9e580003e8e54c227d909f3ac74198aacf2ce8cf",
   "selection": "SPIKE 0.5.0 zero-conflict lightweight preview: retained core ECAD/MCAD, PI/SI/Thermal, Elmer FEM, Gmsh 5.0.0/4.15.2, EMerge 3.0.10, Optycal 0.2.0 adapters and upgraded viewport shell; external runtimes not bundled; pruned unfinished suites and stale dev artifacts excluded.",
   "self_excluded": true,
   "review_status": {
