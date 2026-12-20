@@ -1,0 +1,318 @@
+{
+  "des-carrier": {
+    "id": "des-carrier",
+    "name": "des-carrier",
+    "nets": [
+      {
+        "id": "n_1",
+        "name": "+3V3"
+      },
+      {
+        "id": "n_2",
+        "name": "+5V"
+      },
+      {
+        "id": "n_3",
+        "name": "GND"
+      },
+      {
+        "id": "n_4",
+        "name": "SPI_CS"
+      },
+      {
+        "id": "n_5",
+        "name": "SPI_MISO"
+      },
+      {
+        "id": "n_6",
+        "name": "SPI_MOSI"
+      },
+      {
+        "id": "n_7",
+        "name": "SPI_SCK"
+      }
+    ],
+    "components": [
+      {
+        "id": "c_J1",
+        "reference": "J1",
+        "position_mm": [
+          25.0,
+          12.0
+        ]
+      }
+    ],
+    "pins": [
+      {
+        "id": "p_1",
+        "number": "1"
+      },
+      {
+        "id": "p_2",
+        "number": "2"
+      },
+      {
+        "id": "p_3",
+        "number": "3"
+      },
+      {
+        "id": "p_4",
+        "number": "4"
+      },
+      {
+        "id": "p_5",
+        "number": "5"
+      },
+      {
+        "id": "p_6",
+        "number": "6"
+      },
+      {
+        "id": "p_7",
+        "number": "7"
+      },
+      {
+        "id": "p_8",
+        "number": "8"
+      },
+      {
+        "id": "p_9",
+        "number": "9"
+      },
+      {
+        "id": "p_10",
+        "number": "10"
+      }
+    ],
+    "pads": [
+      {
+        "id": "pad_1",
+        "component_id": "c_J1",
+        "pin_id": "p_1",
+        "net_id": "n_2",
+        "name": "1"
+      },
+      {
+        "id": "pad_2",
+        "component_id": "c_J1",
+        "pin_id": "p_2",
+        "net_id": "n_2",
+        "name": "2"
+      },
+      {
+        "id": "pad_3",
+        "component_id": "c_J1",
+        "pin_id": "p_3",
+        "net_id": "n_1",
+        "name": "3"
+      },
+      {
+        "id": "pad_4",
+        "component_id": "c_J1",
+        "pin_id": "p_4",
+        "net_id": "n_1",
+        "name": "4"
+      },
+      {
+        "id": "pad_5",
+        "component_id": "c_J1",
+        "pin_id": "p_5",
+        "net_id": "n_3",
+        "name": "5"
+      },
+      {
+        "id": "pad_6",
+        "component_id": "c_J1",
+        "pin_id": "p_6",
+        "net_id": "n_3",
+        "name": "6"
+      },
+      {
+        "id": "pad_7",
+        "component_id": "c_J1",
+        "pin_id": "p_7",
+        "net_id": "n_7",
+        "name": "7"
+      },
+      {
+        "id": "pad_8",
+        "component_id": "c_J1",
+        "pin_id": "p_8",
+        "net_id": "n_6",
+        "name": "8"
+      },
+      {
+        "id": "pad_9",
+        "component_id": "c_J1",
+        "pin_id": "p_9",
+        "net_id": "n_5",
+        "name": "9"
+      },
+      {
+        "id": "pad_10",
+        "component_id": "c_J1",
+        "pin_id": "p_10",
+        "net_id": "n_4",
+        "name": "10"
+      }
+    ]
+  },
+  "des-daughter": {
+    "id": "des-daughter",
+    "name": "des-daughter",
+    "nets": [
+      {
+        "id": "n_1",
+        "name": "3.3V"
+      },
+      {
+        "id": "n_2",
+        "name": "5V0"
+      },
+      {
+        "id": "n_3",
+        "name": "DGND"
+      },
+      {
+        "id": "n_4",
+        "name": "SPI_CS"
+      },
+      {
+        "id": "n_5",
+        "name": "SPI_MISO"
+      },
+      {
+        "id": "n_6",
+        "name": "SPI_MOSI"
+      },
+      {
+        "id": "n_7",
+        "name": "SPI_SCK"
+      }
+    ],
+    "components": [
+      {
+        "id": "c_J2",
+        "reference": "J2",
+        "position_mm": [
+          25.0,
+          12.0
+        ]
+      }
+    ],
+    "pins": [
+      {
+        "id": "p_1",
+        "number": "1"
+      },
+      {
+        "id": "p_2",
+        "number": "2"
+      },
+      {
+        "id": "p_3",
+        "number": "3"
+      },
+      {
+        "id": "p_4",
+        "number": "4"
+      },
+      {
+        "id": "p_5",
+        "number": "5"
+      },
+      {
+        "id": "p_6",
+        "number": "6"
+      },
+      {
+        "id": "p_7",
+        "number": "7"
+      },
+      {
+        "id": "p_8",
+        "number": "8"
+      },
+      {
+        "id": "p_9",
+        "number": "9"
+      },
+      {
+        "id": "p_10",
+        "number": "10"
+      }
+    ],
+    "pads": [
+      {
+        "id": "pad_1",
+        "component_id": "c_J2",
+        "pin_id": "p_1",
+        "net_id": "n_2",
+        "name": "1"
+      },
+      {
+        "id": "pad_2",
+        "component_id": "c_J2",
+        "pin_id": "p_2",
+        "net_id": "n_2",
+        "name": "2"
+      },
+      {
+        "id": "pad_3",
+        "component_id": "c_J2",
+        "pin_id": "p_3",
+        "net_id": "n_1",
+        "name": "3"
+      },
+      {
+        "id": "pad_4",
+        "component_id": "c_J2",
+        "pin_id": "p_4",
+        "net_id": "n_1",
+        "name": "4"
+      },
+      {
+        "id": "pad_5",
+        "component_id": "c_J2",
+        "pin_id": "p_5",
+        "net_id": "n_3",
+        "name": "5"
+      },
+      {
+        "id": "pad_6",
+        "component_id": "c_J2",
+        "pin_id": "p_6",
+        "net_id": "n_3",
+        "name": "6"
+      },
+      {
+        "id": "pad_7",
+        "component_id": "c_J2",
+        "pin_id": "p_7",
+        "net_id": "n_7",
+        "name": "7"
+      },
+      {
+        "id": "pad_8",
+        "component_id": "c_J2",
+        "pin_id": "p_8",
+        "net_id": "n_6",
+        "name": "8"
+      },
+      {
+        "id": "pad_9",
+        "component_id": "c_J2",
+        "pin_id": "p_9",
+        "net_id": "n_5",
+        "name": "9"
+      },
+      {
+        "id": "pad_10",
+        "component_id": "c_J2",
+        "pin_id": "p_10",
+        "net_id": "n_4",
+        "name": "10"
+      }
+    ]
+  }
+}

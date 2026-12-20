@@ -42,6 +42,7 @@ class Tool:
 
     integer_keys: tuple[str, ...] = ()
     number_keys: tuple[str, ...] = ()
+    boolean_keys: tuple[str, ...] = ()
     array_keys: tuple[str, ...] = ()
     property_schemas: dict[str, Any] = field(default_factory=dict)
     read_only: bool = False
@@ -137,7 +138,25 @@ TOOLS: dict[str, Tool] = {
 
 from .contract_catalog import schema_operation as _schema_operation
 from .mcp_spider_tools import descriptors as _spider_descriptors
+from .multiboard_autolink_cli import MCP_TOOL_DESCRIPTORS as _AUTOLINK_DESCS, handle_mcp_tool as _handle_autolink_tool
 TOOLS.update({name: Tool(**descriptor) for name, descriptor in _spider_descriptors().items()})
+for _desc in _AUTOLINK_DESCS:
+    _schema = _desc["inputSchema"]
+    _req = tuple(_schema.get("required", ()))
+    _props = _schema.get("properties", {})
+    _opt = tuple(k for k in _props if k not in _req)
+    TOOLS[_desc["name"]] = Tool(
+        method=f"autolink:{_desc['name']}",
+        description=_desc["description"],
+        required=_req,
+        optional=_opt,
+        string_keys=tuple(k for k, v in _props.items() if v.get("type") == "string"),
+        number_keys=tuple(k for k, v in _props.items() if v.get("type") == "number"),
+        boolean_keys=tuple(k for k, v in _props.items() if v.get("type") == "boolean"),
+        array_keys=tuple(k for k, v in _props.items() if v.get("type") == "array"),
+        property_schemas=_props,
+        read_only=False,
+    )
 
 
 def _call_gui(command: str, arguments: dict[str, Any]) -> Any:
@@ -216,6 +235,9 @@ def _validate_arguments(tool: Tool, value: Any) -> dict[str, Any]:
         elif key in tool.number_keys:
             if type(item) not in (int, float) or not math.isfinite(item):
                 raise ValueError(key + " must be a finite number")
+        elif key in tool.boolean_keys:
+            if not isinstance(item, bool):
+                raise ValueError(key + " must be a boolean")
         elif key in tool.array_keys:
             if not isinstance(item, list):
                 raise ValueError(key + " must be an array")
@@ -275,6 +297,8 @@ class McpServer:
                 value = _schema_operation(tool.method.removeprefix("schema:"), args)
             elif tool.method.startswith("gui:"):
                 value = _call_gui(tool.method.removeprefix("gui:"), args)
+            elif tool.method.startswith("autolink:"):
+                value = _handle_autolink_tool(tool.method.removeprefix("autolink:"), args)
             else:
                 with contextlib.redirect_stdout(sys.stderr):
                     if self.automation is None:

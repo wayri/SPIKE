@@ -1,0 +1,182 @@
+{
+  "assembly_id": "asm-mezzanine-hat",
+  "name": "Stacked Mezzanine HAT Assembly",
+  "contract": "spike/assembly-ir/v1",
+  "frame": {
+    "frame_id": "assembly",
+    "parent_frame_id": "",
+    "units": "mm",
+    "handedness": "right",
+    "transform": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  },
+  "boards": [
+    {
+      "id": "carrier",
+      "source_id": "",
+      "name": "Power Carrier",
+      "extensions": {},
+      "design_id": "des-carrier",
+      "frame": {
+        "frame_id": "f-carrier",
+        "parent_frame_id": "assembly",
+        "units": "mm",
+        "handedness": "right",
+        "transform": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "id": "daughter",
+      "source_id": "",
+      "name": "Compute Daughterboard",
+      "extensions": {},
+      "design_id": "des-daughter",
+      "frame": {
+        "frame_id": "f-daughter",
+        "parent_frame_id": "assembly",
+        "units": "mm",
+        "handedness": "right",
+        "transform": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          8.5,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    }
+  ],
+  "harnesses": [],
+  "connector_mappings": [
+    {
+      "id": "conn:carrier:J1",
+      "source_id": "",
+      "name": "",
+      "extensions": {},
+      "kind": "connector",
+      "data": {
+        "board_id": "carrier",
+        "connector_id": "J1",
+        "position_mm": [
+          25.0,
+          12.0,
+          0
+        ],
+        "pins": {
+          "1": "+5V",
+          "2": "+5V",
+          "3": "+3V3",
+          "4": "+3V3",
+          "5": "GND",
+          "6": "GND",
+          "7": "SPI_SCK",
+          "8": "SPI_MOSI",
+          "9": "SPI_MISO",
+          "10": "SPI_CS"
+        }
+      }
+    },
+    {
+      "id": "conn:daughter:J2",
+      "source_id": "",
+      "name": "",
+      "extensions": {},
+      "kind": "connector",
+      "data": {
+        "board_id": "daughter",
+        "connector_id": "J2",
+        "position_mm": [
+          25.0,
+          12.0,
+          0
+        ],
+        "pins": {
+          "1": "5V0",
+          "2": "5V0",
+          "3": "3.3V",
+          "4": "3.3V",
+          "5": "DGND",
+          "6": "DGND",
+          "7": "SPI_SCK",
+          "8": "SPI_MOSI",
+          "9": "SPI_MISO",
+          "10": "SPI_CS"
+        }
+      }
+    },
+    {
+      "id": "auto-connector-mate:carrier-J1__daughter-J2",
+      "source_id": "",
+      "name": "",
+      "extensions": {},
+      "kind": "connector-mate",
+      "data": {
+        "endpoint_a": "carrier::J1",
+        "endpoint_b": "daughter::J2",
+        "pin_map": {
+          "1": "1",
+          "2": "2",
+          "3": "3",
+          "4": "4",
+          "5": "5",
+          "6": "6",
+          "7": "7",
+          "8": "8",
+          "9": "9",
+          "10": "10"
+        }
+      }
+    }
+  ],
+  "rigid_flex_links": [],
+  "parts": [],
+  "materials": [],
+  "thermal_contacts": [],
+  "electrical_bonds": [],
+  "extensions": {},
+  "metadata": {}
+}

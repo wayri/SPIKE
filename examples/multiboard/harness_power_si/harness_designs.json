@@ -1,0 +1,222 @@
+{
+  "des-psu": {
+    "id": "des-psu",
+    "name": "des-psu",
+    "nets": [
+      {
+        "id": "n_1",
+        "name": "CAN_H"
+      },
+      {
+        "id": "n_2",
+        "name": "CAN_L"
+      },
+      {
+        "id": "n_3",
+        "name": "PGND"
+      },
+      {
+        "id": "n_4",
+        "name": "UART_RX"
+      },
+      {
+        "id": "n_5",
+        "name": "UART_TX"
+      },
+      {
+        "id": "n_6",
+        "name": "VBAT"
+      }
+    ],
+    "components": [
+      {
+        "id": "c_J10",
+        "reference": "J10",
+        "position_mm": [
+          50.0,
+          20.0
+        ]
+      }
+    ],
+    "pins": [
+      {
+        "id": "p_1",
+        "number": "1"
+      },
+      {
+        "id": "p_2",
+        "number": "2"
+      },
+      {
+        "id": "p_3",
+        "number": "3"
+      },
+      {
+        "id": "p_4",
+        "number": "4"
+      },
+      {
+        "id": "p_5",
+        "number": "5"
+      },
+      {
+        "id": "p_6",
+        "number": "6"
+      }
+    ],
+    "pads": [
+      {
+        "id": "pad_1",
+        "component_id": "c_J10",
+        "pin_id": "p_1",
+        "net_id": "n_6",
+        "name": "1"
+      },
+      {
+        "id": "pad_2",
+        "component_id": "c_J10",
+        "pin_id": "p_2",
+        "net_id": "n_3",
+        "name": "2"
+      },
+      {
+        "id": "pad_3",
+        "component_id": "c_J10",
+        "pin_id": "p_3",
+        "net_id": "n_1",
+        "name": "3"
+      },
+      {
+        "id": "pad_4",
+        "component_id": "c_J10",
+        "pin_id": "p_4",
+        "net_id": "n_2",
+        "name": "4"
+      },
+      {
+        "id": "pad_5",
+        "component_id": "c_J10",
+        "pin_id": "p_5",
+        "net_id": "n_5",
+        "name": "5"
+      },
+      {
+        "id": "pad_6",
+        "component_id": "c_J10",
+        "pin_id": "p_6",
+        "net_id": "n_4",
+        "name": "6"
+      }
+    ]
+  },
+  "des-ctrl": {
+    "id": "des-ctrl",
+    "name": "des-ctrl",
+    "nets": [
+      {
+        "id": "n_1",
+        "name": "CAN_H"
+      },
+      {
+        "id": "n_2",
+        "name": "CAN_L"
+      },
+      {
+        "id": "n_3",
+        "name": "GND"
+      },
+      {
+        "id": "n_4",
+        "name": "UART_RX"
+      },
+      {
+        "id": "n_5",
+        "name": "UART_TX"
+      },
+      {
+        "id": "n_6",
+        "name": "VBAT"
+      }
+    ],
+    "components": [
+      {
+        "id": "c_J20",
+        "reference": "J20",
+        "position_mm": [
+          0.0,
+          20.0
+        ]
+      }
+    ],
+    "pins": [
+      {
+        "id": "p_1",
+        "number": "1"
+      },
+      {
+        "id": "p_2",
+        "number": "2"
+      },
+      {
+        "id": "p_3",
+        "number": "3"
+      },
+      {
+        "id": "p_4",
+        "number": "4"
+      },
+      {
+        "id": "p_5",
+        "number": "5"
+      },
+      {
+        "id": "p_6",
+        "number": "6"
+      }
+    ],
+    "pads": [
+      {
+        "id": "pad_1",
+        "component_id": "c_J20",
+        "pin_id": "p_1",
+        "net_id": "n_6",
+        "name": "1"
+      },
+      {
+        "id": "pad_2",
+        "component_id": "c_J20",
+        "pin_id": "p_2",
+        "net_id": "n_3",
+        "name": "2"
+      },
+      {
+        "id": "pad_3",
+        "component_id": "c_J20",
+        "pin_id": "p_3",
+        "net_id": "n_1",
+        "name": "3"
+      },
+      {
+        "id": "pad_4",
+        "component_id": "c_J20",
+        "pin_id": "p_4",
+        "net_id": "n_2",
+        "name": "4"
+      },
+      {
+        "id": "pad_5",
+        "component_id": "c_J20",
+        "pin_id": "p_5",
+        "net_id": "n_5",
+        "name": "5"
+      },
+      {
+        "id": "pad_6",
+        "component_id": "c_J20",
+        "pin_id": "p_6",
+        "net_id": "n_4",
+        "name": "6"
+      }
+    ]
+  }
+}

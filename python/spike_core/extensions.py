@@ -262,11 +262,19 @@ class ProcessExtension:
                 "TMP": str(job),
                 "SPIKE_EXTENSION_JOB": str(job),
                 "PYTHONNOUSERSITE": "1",
+                "PYTHONDONTWRITEBYTECODE": "1",
             }
             # Standard OS locations allow installed optional runtimes and SPIKE
             # registrations to be discovered. Do not copy arbitrary environment
             # variables (tokens, Python paths, or application credentials).
-            for key in ("USERPROFILE", "LOCALAPPDATA", "APPDATA", "ProgramFiles", "ProgramFiles(x86)", "HOME", "XDG_STATE_HOME", "XDG_DATA_HOME", "SPIKE_STATE_HOME", "OPENEMS_INSTALL_PATH", "SPIKE_OPENEMS_PYTHON", "SPIKE_EMERGE_PYTHON", "SPIKE_OPTYCAL_PYTHON", "SPIKE_CALCULIX_EXECUTABLE", "SPIKE_XYCE_EXECUTABLE", "SPIKE_PALACE_EXECUTABLE", "SPIKE_SU2_CFD", "SU2_RUN"):
+            for key in (
+                "USERPROFILE", "LOCALAPPDATA", "APPDATA", "ProgramFiles", "ProgramFiles(x86)",
+                "HOME", "XDG_STATE_HOME", "XDG_DATA_HOME",
+                "SPIKE_HOME", "SPIKE_STATE_HOME", "SPIKE_SCRATCH_ROOT", "SPIKE_RUNTIME_ROOT",
+                "SPIKE_GMSH5_MANIFEST", "SPIKE_GMSH_HOME", "SPIKE_GMSH_PATH", "SPIKE_ELMER_HOME",
+                "OPENEMS_INSTALL_PATH", "SPIKE_OPENEMS_PYTHON", "SPIKE_EMERGE_PYTHON", "SPIKE_OPTYCAL_PYTHON",
+                "SPIKE_CALCULIX_EXECUTABLE", "SPIKE_XYCE_EXECUTABLE", "SPIKE_PALACE_EXECUTABLE", "SPIKE_SU2_CFD", "SU2_RUN",
+            ):
                 if os.environ.get(key):
                     environment[key] = os.environ[key]
             try:

@@ -1,0 +1,60 @@
+{
+  "assembly_id": "asm-mezzanine-hat",
+  "name": "Stacked Mezzanine HAT Assembly",
+  "boards": [
+    {
+      "id": "carrier",
+      "name": "Power Carrier",
+      "design_id": "des-carrier",
+      "frame": {
+        "frame_id": "f-carrier",
+        "parent_frame_id": "assembly",
+        "transform": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "id": "daughter",
+      "name": "Compute Daughterboard",
+      "design_id": "des-daughter",
+      "frame": {
+        "frame_id": "f-daughter",
+        "parent_frame_id": "assembly",
+        "transform": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          8.5,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    }
+  ]
+}
