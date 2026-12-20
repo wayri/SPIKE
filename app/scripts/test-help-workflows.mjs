@@ -26,15 +26,15 @@ for (const id of ['analytics-overview', 'analytics-pi', 'analytics-si', 'analyti
  assert.ok(content.length > 300, `Analysis workflow needs authored guidance: ${id}`);
 }
 const volumeHelp=renderToStaticMarkup(React.createElement(React.Fragment,null,topics.find(t=>t.id==='volume-engines').body));
-for(const term of ['CalculiX','Gmsh','Embedded results','not production qualified']) assert.ok(volumeHelp.includes(term));
+for(const term of ['Elmer FEM','Gmsh','MSH 4.2','approximate']) assert.ok(volumeHelp.includes(term), `Missing ${term}`);
 for(const row of helpFeatureCoverage){assert.ok(row.pictured&&row.gap);assert.ok(ids.has(row.topic)||row.topic.startsWith('doc:')&&fs.existsSync(path.resolve(root,'..',row.topic.slice(4))));}
 for(const id of ['picture-guide','recorded-pic-dc','feature-coverage']){
  const topic=topics.find(t=>t.id===id);assert.ok(topic);
  const rendered=renderToStaticMarkup(React.createElement(React.Fragment,null,topic.body));
  for(const match of rendered.matchAll(/data-help-topic="([^"]+)"/g))assert.ok(ids.has(match[1])||match[1]==='evidence'||match[1].startsWith('doc:')&&fs.existsSync(path.resolve(root,'..',match[1].slice(4))));
  for(const match of rendered.matchAll(/src="(\/help\/[^\"]+)"/g))assert.ok(fs.existsSync(path.join(root,'public',match[1])));
- if(id==='picture-guide'){assert.equal((rendered.match(/<img /g)??[]).length,4);assert.match(rendered,/procedural/);assert.match(rendered,/not simulations/);assert.match(rendered,/ANALYSIS NOT RUN/);}
- if(id==='recorded-pic-dc'){assert.match(rendered,/completed \/ approximate/);assert.match(rendered,/16.382762821/);assert.match(rendered,/49 excluded/);assert.match(rendered,/separate local PI-only evaluation/);}
+ if(id==='picture-guide'){assert.equal((rendered.match(/<img /g)??[]).length,5);assert.match(rendered,/iot-esp-eth-ind\.kicad_pcb/);assert.match(rendered,/mezzanine_power_si\.spike/);assert.match(rendered,/EMerge 3\.0/);}
+ if(id==='recorded-pic-dc'){assert.match(rendered,/completed \/ approximate/);assert.match(rendered,/16.382762821/);assert.match(rendered,/49 excluded/);}
 }
 const center=fs.readFileSync(path.join(root,'src/HelpCenter.tsx'),'utf8');assert.match(center,/data-help-topic/);assert.match(center,/navigate\(link.dataset.helpTopic\)/);
 const guide=fs.readFileSync(path.join(root,'src/AnalysisGuide.tsx'),'utf8');
@@ -51,4 +51,4 @@ assert.match(app,/destination === "emerge-em-result"/);
 assert.match(app,/data-guide="emerge-em-result"/);
 assert.match(guide,/disabled=\{detached\}/, "detached guides must not highlight controls using coordinates from another window");
 assert.match(guide,/Dock the guide to highlight controls/, "detached guide explains how to restore control highlighting");
-console.log('Help picture workflows: 4 unchanged historical captures, 28 linked feature families, 8 analysis workflows plus overview, HF/SI selector targets, recordedDC provenance/status, assets and destinations passed');
+console.log('Help picture workflows: 5 v0.5.5 captures, 28 linked feature families, 8 analysis workflows plus overview, HF/SI selector targets, recordedDC provenance/status, assets and destinations passed');

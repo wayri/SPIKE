@@ -1,7 +1,7 @@
 {
   "name": "spike",
   "displayName": "SPIKE Multiphysics & PCB Integrity",
-  "version": "0.5.5",
+  "version": "0.5.6",
   "description": "Public Apache-2.0 Antigravity plugin for wayri/SPIKE: headless PCB PI/SI/Thermal analysis, Multi-Board Auto-Link, native v3 .spike packages, opt-in Gmsh 5.0.0 / Elmer FEM / EMerge 3.0.10 / Optycal 0.2.0 engines, and an offline interactive inspector.",
   "logo": "assets/logo.svg",
   "author": {

@@ -1,4 +1,4 @@
-# SPIKE Antigravity Plugin (Public `wayri/SPIKE` v0.5.5)
+# SPIKE Antigravity Plugin (Public `wayri/SPIKE` v0.5.6)
 
 Apache-2.0 Antigravity plugin for [wayri/SPIKE](https://github.com/wayri/SPIKE): headless PCB PI/SI/Thermal analysis, **Multi-Board Auto-Link**, native **`.spike` (`v3`)** project archives, all 4 opt-in external engines (**Gmsh 5.0.0**, **Elmer FEM**, **EMerge 3.0.10**, **Optycal 0.2.0**), guided MCP prompts, and an offline single-file interactive inspector.
 

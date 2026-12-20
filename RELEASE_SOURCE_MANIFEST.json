@@ -1,8 +1,8 @@
 {
   "contract": "spike/release-source-manifest/v1",
-  "version": "0.5.5",
-  "parent_commit": "411e71015a00bf0e7e9316da7b238b22a7b4385a",
-  "selection": "SPIKE 0.5.5 zero-conflict preview: native .spike v3 packages, Public Antigravity plugin (offline inspector, 6 skills, 4 prompts), refined CLI/MCP (110 tools), WayriCAD Quick Suite capability matrix, filled-GND-plane connected-region DC IR fix, Elmer volumetric heat-source fix, polished README, and privacy/cleanup closure; external runtimes not bundled. (Includes macOS Intel Apple Clang + libomp release build fix.)",
+  "version": "0.5.6",
+  "parent_commit": "69405ff76b39d2a51582d27a8bcbadf5f25872f6",
+  "selection": "SPIKE 0.5.6 zero-conflict preview: native .spike v3 packages, Public Antigravity plugin (offline inspector, 6 skills, 4 prompts), refined CLI/MCP (110 tools), WayriCAD Quick Suite capability matrix, filled-GND-plane connected-region DC IR fix, Elmer volumetric heat-source fix, polished README, and privacy/cleanup closure; external runtimes not bundled. (Includes macOS Intel Apple Clang + libomp release build fix.) (Includes v0.5.6 UI visuals, workflow GIF, Help Center refresh, /help/emerge assets, and live SelectSearchLayer mount.)",
   "self_excluded": true,
   "review_status": {
     "numerical_human_review": "pending",
@@ -160,10 +160,10 @@
     },
     {
       "path": "CMakeLists.txt",
-      "git_blob": "d364b9519ca02aa5c1696fa4aabd68dab71d7a0b",
+      "git_blob": "cb66be8d132cd81eb7827ee3af585085dd9e5350",
       "mode": "100644",
       "bytes": 25768,
-      "sha256": "b50afc9589d9bf7d9d309b5e4e9b729c1fd2f57edb2014252e39cb1b3db99007"
+      "sha256": "9c0db6214e07d378023cfcbbf448f791613fc20e291c4e943a2f845796340ccc"
     },
     {
       "path": "CONTRIBUTING.md",
@@ -223,17 +223,17 @@
     },
     {
       "path": "README.md",
-      "git_blob": "8570839c6c95ee4cd7109c4b78f9faa0355ac1b5",
+      "git_blob": "156e1d59661dd8a59301e54748566272b1f4f49b",
       "mode": "100644",
-      "bytes": 31742,
-      "sha256": "525ef01d8bee9aee6992c43bdf42339bcb9d8cda1b2b545fc94361d67c8e9425"
+      "bytes": 33252,
+      "sha256": "1c47b2d9e01915ab26564563c5f936ded1a033585f98dba973e0ab3558ef42e2"
     },
     {
       "path": "RELEASE_NOTES.md",
-      "git_blob": "cfcb51b4b89446801f2abf606a2d643bcc27b2c4",
+      "git_blob": "b4c927145c82bb41df1c3fcfce45591231e2bd89",
       "mode": "100644",
-      "bytes": 47386,
-      "sha256": "922db4b8ca4935f9de3e95adde1945e3d9665427935af2fedd27a1c671768c94"
+      "bytes": 49149,
+      "sha256": "2609dd3b53b5f1faa4092c81585089d6b2e40c3e428e86a4a75ebf842b32fb1a"
     },
     {
       "path": "TESTING.md",
@@ -265,10 +265,10 @@
     },
     {
       "path": "antigravity-plugin/spike/README.md",
-      "git_blob": "7519296c3c07380275ef6ef9b883ea42579671e1",
+      "git_blob": "1ccf6c036f280387ad6e20df243eba838f1ff3c8",
       "mode": "100644",
       "bytes": 2896,
-      "sha256": "afd783f7983bf6b996cf12dca780cb2e3f6463b6dcc319187c9d0a94a06dbbf7"
+      "sha256": "6ee9bfe0b8473d72a7e9fdc792737b9830cd841cadc1aa193e2251fc5f4a0237"
     },
     {
       "path": "antigravity-plugin/spike/app/index.html",
@@ -335,10 +335,10 @@
     },
     {
       "path": "antigravity-plugin/spike/plugin.json",
-      "git_blob": "0e7d0164d9381c995cab74343f7f258d01bf8e0d",
+      "git_blob": "c96aed877f30e46ffc128165adc7ae7e425f437b",
       "mode": "100644",
       "bytes": 1048,
-      "sha256": "caa81a773b7a6f00f63670e6bca41bcb2f9315353ba10655aa235a01a9c980b1"
+      "sha256": "52d2dc370f38537c2441b84493ab7e93d83687f0061c9d4b7b8ea7afd781ac6b"
     },
     {
       "path": "antigravity-plugin/spike/rules/AGENTS.md",
@@ -349,10 +349,10 @@
     },
     {
       "path": "antigravity-plugin/spike/server/spike_public_mcp.py",
-      "git_blob": "7ee0a995536232e762dd9bf905352182d8a24283",
+      "git_blob": "2842ff4fc234c43d917bce03eea75f4e339160a4",
       "mode": "100644",
       "bytes": 19152,
-      "sha256": "23d2f4fc57e14c8b824923d2b34499f3c7bbed516d0959eb1679b0c2abd89d31"
+      "sha256": "069f6ad2f3d378f20be943951722714da3e2d2efd41b6f8f21e81dacf1c7dae2"
     },
     {
       "path": "antigravity-plugin/spike/skills/spike-cli-and-packages/SKILL.md",
@@ -405,10 +405,10 @@
     },
     {
       "path": "antigravity-plugin/spike/tests/test_public_spike_plugin.py",
-      "git_blob": "6916c64f7d17e6ca6e75169bcf99c97416c0246d",
+      "git_blob": "ce0ac07cb195e27032f9f4eee9ddef71be0fdecc",
       "mode": "100644",
       "bytes": 10953,
-      "sha256": "c3e78e44b54b9595eb95205110d6ff86effd6f44cfeb44a051072b84d2f733d8"
+      "sha256": "5e41e67357f33a5ad183a5dce7e852349bf66f94f3175c8a4a5d9395e9c575c4"
     },
     {
       "path": "app/em-machine-preview.html",
@@ -447,17 +447,17 @@
     },
     {
       "path": "app/package-lock.json",
-      "git_blob": "58cb963001c7cef1bf0f6cf301c21e6fd4e04be0",
+      "git_blob": "1a26d078a977cf87c1225cc1b96ed92a794648ed",
       "mode": "100644",
       "bytes": 75276,
-      "sha256": "29342ac3be65520f10b3509ffccd04725845ded9edbff017bc3b66ee094763ea"
+      "sha256": "06bf79fce673fe7c2c80988dd5a53168ba0abf51bc885b2ece6b2af3652d36ee"
     },
     {
       "path": "app/package.json",
-      "git_blob": "2c026c823344c5a3a5c636f8feb6fdc5268ce657",
+      "git_blob": "b01eff7a87889eeaea78fdfab428eae036c89ce9",
       "mode": "100644",
       "bytes": 18091,
-      "sha256": "1552773c9bbe43ebba19e8f49bae00cc65a3a5dcbeed75669aacfe79e5cfcd32"
+      "sha256": "6d3c0b67c87110cc02ce41c595de2d1e398749bec4d9bd7bd1d90d5279eb752c"
     },
     {
       "path": "app/public/demo/ebrake1.kicad_pcb",
@@ -549,6 +549,90 @@
       "mode": "100644",
       "bytes": 49350,
       "sha256": "6e4be7fdf476f45e8188ce5d10124ffaf1d5e54e94506805b715ba9846c52792"
+    },
+    {
+      "path": "app/public/help/emerge/esp32_surrogate_analysis.png",
+      "git_blob": "cb143252e8cf723a292acc854efcc26076a1d517",
+      "mode": "100644",
+      "bytes": 94537,
+      "sha256": "538adefb03bf3be3888f0e7a8e260fad69aae0d3a527f85c6db6e340f20e9a67"
+    },
+    {
+      "path": "app/public/help/emerge/esp32_surrogate_sphere.png",
+      "git_blob": "056a8b525273c002b50dcf633d11a60edd5d710c",
+      "mode": "100644",
+      "bytes": 146812,
+      "sha256": "8c02348f54fb7fb8ceb83a72ec520fe59b13b2c0f4baa41e21a221c3921e33d8"
+    },
+    {
+      "path": "app/public/help/emerge/patch_analysis.png",
+      "git_blob": "082cbe796b8ca9bc86e396069977cafd183101a4",
+      "mode": "100644",
+      "bytes": 123610,
+      "sha256": "381bc19d40fc2eb12a32867a1c4bb581d65a7a1959631115662e9c761b419bb8"
+    },
+    {
+      "path": "app/public/help/emerge/patch_fields_analysis.png",
+      "git_blob": "9fd3303a9a2ea8e84a7f551a49a61eabe94bb2dc",
+      "mode": "100644",
+      "bytes": 82602,
+      "sha256": "8e048b676ed18cb412c9f5e642e0a6a85f219d43abe679361adbc84ec5ed4f0b"
+    },
+    {
+      "path": "app/public/help/emerge/patch_fields_nearfield.png",
+      "git_blob": "1ee4bdf42d8be7239be9934bc7b005aec3de64fa",
+      "mode": "100644",
+      "bytes": 45105,
+      "sha256": "608d0ea5df309ba6e58dd9423e9aaef3aab9c886f67949ac3948966e38fa1ebf"
+    },
+    {
+      "path": "app/public/help/emerge/patch_fields_plots.png",
+      "git_blob": "fc7074eebd22d1497d043b22657696a5d5a1bafa",
+      "mode": "100644",
+      "bytes": 73198,
+      "sha256": "83d7abcf7583387ed31950a142aa27ea6331f76eebaba91cc9e43ac8f6e18bc8"
+    },
+    {
+      "path": "app/public/help/emerge/patch_fields_sphere.png",
+      "git_blob": "01bc579037418d35835629747db7de8db0ccbb87",
+      "mode": "100644",
+      "bytes": 127681,
+      "sha256": "5cb9c4cfddcb91fc5408a68663fd8f0b190d50b9191daa76ec765b8c1dce894b"
+    },
+    {
+      "path": "app/public/help/emerge/patch_plots.png",
+      "git_blob": "c295bb6c325010d2d783a7d98c3cf2c848862ad7",
+      "mode": "100644",
+      "bytes": 84782,
+      "sha256": "f89dd65ef2d8f2f3529fb385bef73b93896cc38b49e4eba921ff8518b7585d46"
+    },
+    {
+      "path": "app/public/help/emerge/patch_sphere.png",
+      "git_blob": "61f33e6899b86ea3ab5cd32d78586048fab89b7e",
+      "mode": "100644",
+      "bytes": 128902,
+      "sha256": "ae9af88d03c7337a312fe19cf3d7dd31aeb6613883e426fc853a6f04af335e7f"
+    },
+    {
+      "path": "app/public/help/emerge/radome_analysis.png",
+      "git_blob": "dbf0227bfece046c4191f2af6df8e3cb0ee8ad26",
+      "mode": "100644",
+      "bytes": 118030,
+      "sha256": "5a3069b13a1d8a37bf328468cc498ecc572fabd3102769d9552e06d0ab1db998"
+    },
+    {
+      "path": "app/public/help/emerge/radome_plots.png",
+      "git_blob": "94e90a9bf99c134e0acd1e4eecd88af380bcc17a",
+      "mode": "100644",
+      "bytes": 85151,
+      "sha256": "63c1f6d2495e7a03daa830cd6189625034761f0e93e387d0a31d272589b84159"
+    },
+    {
+      "path": "app/public/help/emerge/radome_sphere.png",
+      "git_blob": "7ca06c93edb53c2f62b64a705c05ab97397cde58",
+      "mode": "100644",
+      "bytes": 130444,
+      "sha256": "9cb2767241af2e6514e6518822e7a1cefa65fc10ed7f56523ee99b76e14384fa"
     },
     {
       "path": "app/public/help/external-solver-center.png",
@@ -654,6 +738,90 @@
       "mode": "100644",
       "bytes": 99261,
       "sha256": "19f3cd2eaba8b4c2b02b904f9bd0e10be96c0e230b50d012593f25b5929119be"
+    },
+    {
+      "path": "app/public/help/v055/manifest.json",
+      "git_blob": "36c8d4345f0d29edf93ca2cbef05da98c48e78c3",
+      "mode": "100644",
+      "bytes": 4222,
+      "sha256": "53b64715629ffa754f75704cbf6f144d16f2f440045afcecfa84124ce8c9c7d5"
+    },
+    {
+      "path": "app/public/help/v055/spike-v055-emerge-examples.jpg",
+      "git_blob": "1fdcb4577c08cc79d3c026b7341169ee0ae29ddd",
+      "mode": "100644",
+      "bytes": 178718,
+      "sha256": "c970add3f675cd4c2b724701f66196067e15d70034cc7f893138435db5e21f44"
+    },
+    {
+      "path": "app/public/help/v055/spike-v055-emerge-examples.png",
+      "git_blob": "f58ed33e3ae52ac3c3fe6478967ce62d20f61988",
+      "mode": "100644",
+      "bytes": 136924,
+      "sha256": "cc0909dfb9ac81f6a6e33a9795ff21f93351ffedf1a7e44b85af767d5097bcb9"
+    },
+    {
+      "path": "app/public/help/v055/spike-v055-multiboard-autolink.jpg",
+      "git_blob": "af144e598cf99601b16f3cda5455351de82ea5e4",
+      "mode": "100644",
+      "bytes": 131974,
+      "sha256": "dbd5970c84fbc426dd27fe38db3c9f68916aaef78f2d8b5ff51fad85404c7abf"
+    },
+    {
+      "path": "app/public/help/v055/spike-v055-multiboard-autolink.png",
+      "git_blob": "183ef62277684bdabf109e786d433f029301a188",
+      "mode": "100644",
+      "bytes": 73605,
+      "sha256": "fb11fb4372bf62ae6579d046260a1b44c88de7a60a6ba02b554a2b01871629ea"
+    },
+    {
+      "path": "app/public/help/v055/spike-v055-select-search-crop.png",
+      "git_blob": "5a81746b035a5e4685fb9eb46c34d0a2733d8115",
+      "mode": "100644",
+      "bytes": 27112,
+      "sha256": "87e41f24687b531b55f18fd6dca0aa5f5d4e000957bd52bf696660b2196b8dc9"
+    },
+    {
+      "path": "app/public/help/v055/spike-v055-select-search.png",
+      "git_blob": "d58bd469049365de19c5fb0f0c6951738bc4d1a3",
+      "mode": "100644",
+      "bytes": 40392,
+      "sha256": "3a646c528a5cdeb4256069f330d6c9a7ef19713206f3191f607026709e0b10de"
+    },
+    {
+      "path": "app/public/help/v055/spike-v055-universal-search.jpg",
+      "git_blob": "d0344e54e50626ce93b27f28a924ff236db96ab3",
+      "mode": "100644",
+      "bytes": 72062,
+      "sha256": "72508e387112d5ac8e556351b3f9cab1d9840c7a6df81fcea66502b1cb531d10"
+    },
+    {
+      "path": "app/public/help/v055/spike-v055-universal-search.png",
+      "git_blob": "e4a35793e5be514187186eb1a35c3d4f39b5907f",
+      "mode": "100644",
+      "bytes": 108891,
+      "sha256": "8403864492b8d291186bc3f2a949f5cea7ac5631dfd2b2dce3f4379d4db9f9c8"
+    },
+    {
+      "path": "app/public/help/v055/spike-v055-viewport.jpg",
+      "git_blob": "b307ed1c2d99a7f8e6fdaa9c9ab747741009167b",
+      "mode": "100644",
+      "bytes": 97920,
+      "sha256": "de0c0c5234c51f48859db3c65ff24e7ed1906067b82abe4f238c1764605054cd"
+    },
+    {
+      "path": "app/public/help/v055/spike-v055-viewport.png",
+      "git_blob": "cf54336e204594b518431ed8f28d2fb988c81a51",
+      "mode": "100644",
+      "bytes": 183503,
+      "sha256": "88d2b450e57411bec3eda0f4ba2d8d3f508aedb29abed4875798f5e712b80b40"
+    },
+    {
+      "path": "app/public/help/v055/spike-workflow-demo.gif",
+      "git_blob": "0fabbdf62b1d940afbbb32616f92d09e1552834e",
+      "mode": "100644",
+      "bytes": 821479,
+      "sha256": "4947f1d2f46a5da0e5c90364d3fbc1552024aaa0743bf349256ded46f2275118"
     },
     {
       "path": "app/public/help/workspace-3d.png",
@@ -1959,10 +2127,10 @@
     },
     {
       "path": "app/scripts/test-help-workflows.mjs",
-      "git_blob": "090ced7254bb63183e27bd654d727ad4239faeef",
+      "git_blob": "476f3ea0f6d66fd18786a30ca03a2057642ca280",
       "mode": "100644",
-      "bytes": 4712,
-      "sha256": "d4cc9055b4e327b4c8b7404a77887c338cb0ce76afeb99f53f4b7f00575d778c"
+      "bytes": 4658,
+      "sha256": "4e58bfc3643f4ee785dd35f7636b4359a0ddcea08a67efe22607870fd510008a"
     },
     {
       "path": "app/scripts/test-help.mjs",
@@ -3359,17 +3527,17 @@
     },
     {
       "path": "app/src-tauri/Cargo.lock",
-      "git_blob": "e78163e1dc02dec15d72a75f82a5128f663cb894",
+      "git_blob": "0b0f7c2e29dcdb6b21fbfe07431e3f1b0f8257ef",
       "mode": "100644",
       "bytes": 132695,
-      "sha256": "5439f7a23d35733cbaa689d2d0745b30702b378818471965f590783cb88b4396"
+      "sha256": "d9d844829f1be425c4c1e6e8e78f1f825a0a43eab5899e86c142e91949ba9c8b"
     },
     {
       "path": "app/src-tauri/Cargo.toml",
-      "git_blob": "6b03ea38b723f7cdc967fd4eac05139b6f122836",
+      "git_blob": "afe4b531be745d51e75883eb48bc511c8c95ce7b",
       "mode": "100644",
       "bytes": 857,
-      "sha256": "238dfb4aa1031b9e67ed34da7ff09c8b792780db052f797f2d2b572472a8653e"
+      "sha256": "38f7de6f965d7fb04697eebde71bfd68e6a16235d0dd021d63298d9301675f38"
     },
     {
       "path": "app/src-tauri/build.rs",
@@ -3597,10 +3765,10 @@
     },
     {
       "path": "app/src-tauri/tauri.conf.json",
-      "git_blob": "40a06d8faea7c8c76fd4f50e2a6dc53ee9dc3a4d",
+      "git_blob": "177f6659cde38d7fade097732615104150ee713b",
       "mode": "100644",
       "bytes": 3344,
-      "sha256": "ceba376b8c0c4e358d24230cfb3bc7f22c9a8fd8db3cfd70343a3ad9607b961f"
+      "sha256": "cf32e9df122f299a1253c83730dc9e4ddd35cc90ea5ab1baa6ea2097939d4cf2"
     },
     {
       "path": "app/src-tauri/tauri.production.conf.json",
@@ -3653,17 +3821,17 @@
     },
     {
       "path": "app/src/AnalysisGuide.tsx",
-      "git_blob": "f06ce733471afa3629cb6b715ea946755e5f7323",
+      "git_blob": "96a37818455300ce2282aa7cfecbd1418459968a",
       "mode": "100644",
-      "bytes": 22886,
-      "sha256": "2c204133da4fbffed9278f9a8720824de695d0d3b397c84aa8e59bafcdfc96ab"
+      "bytes": 21416,
+      "sha256": "303ef6da59662ec8de6deedd90470dae11d0624355065ada5aedc39cc28f19e2"
     },
     {
       "path": "app/src/App.tsx",
-      "git_blob": "3de8bb9218bc238c372b6c89aa1c0e9793bac8e3",
+      "git_blob": "ada455988bee93b255654b477aba53eff7fc8ca3",
       "mode": "100644",
-      "bytes": 841350,
-      "sha256": "005f028714074c3dc0305db54a7edb1275025d4fab8ce025d2d167187c62e0d4"
+      "bytes": 841431,
+      "sha256": "9ee9697fd5deb6f0d78f0d47a812de8e80db8b5ed856d3ae2fc6721e880e63ed"
     },
     {
       "path": "app/src/AppErrorBoundary.tsx",
@@ -4276,10 +4444,10 @@
     },
     {
       "path": "app/src/HelpCenter.tsx",
-      "git_blob": "ba7acfc9c93b9ca1098a85237afde465ca843b48",
+      "git_blob": "c575271f2203bfcf56fb8e217d020a8fc39a282b",
       "mode": "100644",
-      "bytes": 25082,
-      "sha256": "11ea9e0c3f7a9d68c8f4bb01c809dee4eb479511ada12ad11f9c94219ab38369"
+      "bytes": 23677,
+      "sha256": "b90fbf746e9d6a15cb68f654186e315642f7934a3382c6af217a63ceb25b5822"
     },
     {
       "path": "app/src/HelpMarkdown.tsx",
@@ -4290,10 +4458,10 @@
     },
     {
       "path": "app/src/HelpTopics.tsx",
-      "git_blob": "735a71baad24fa12dd3895b1a71093ce3959a6bc",
+      "git_blob": "37c815216e71fe0ca703affdf4f1c1305eb60b55",
       "mode": "100644",
-      "bytes": 80420,
-      "sha256": "76c8d76008cd35c94321714ec1d5bd290de94e94837caae674f95d6b03d06541"
+      "bytes": 36753,
+      "sha256": "e5b1e64e919cff2d4b77c31f2a165b5373abb3d8f87d90fd654952afc8849bc4"
     },
     {
       "path": "app/src/HiddenToolsMenu.tsx",
@@ -4898,6 +5066,13 @@
       "sha256": "57ad0954193edf698593fb457abeed3377c76fdde38f5f70b381f8509b0624e6"
     },
     {
+      "path": "app/src/SelectSearchLayer.tsx",
+      "git_blob": "e455c3c50bf1ffd639b392e8456c64de3292c9a2",
+      "mode": "100644",
+      "bytes": 9870,
+      "sha256": "752f6e3cd2047e6613ea5cde086b7b7467295c2e4ec10b5a17439167378494fc"
+    },
+    {
       "path": "app/src/SheetFoldingPanel.css",
       "git_blob": "ed8b94c986bcc2e248913021a791e967ff42474b",
       "mode": "100644",
@@ -5452,10 +5627,10 @@
     },
     {
       "path": "app/src/appVersion.ts",
-      "git_blob": "7ae2b3fa406584863e1deaf81fe8cdeb7651aa2d",
+      "git_blob": "d796e65cd733182dc5f41728b10594a5d2739802",
       "mode": "100644",
       "bytes": 188,
-      "sha256": "45ac63eabb1e887e9f48e0c497dd742860f76046633698588e3f4b9d78bf1f89"
+      "sha256": "4d0777da0f5d3f095795c801fc58f5322f5b7f02219bb5ec910a3c9d5b206e60"
     },
     {
       "path": "app/src/assemblyAdmission.ts",
@@ -6348,17 +6523,17 @@
     },
     {
       "path": "app/src/helpControls.generated.json",
-      "git_blob": "df84d106971a29160c830c4b460179e253ee3044",
+      "git_blob": "082482c13cab51d0e1895e73a3016322654433b0",
       "mode": "100644",
-      "bytes": 937754,
-      "sha256": "f895823b2081ff7f64336bcb2f1710130374facb37eabb4554b82e0a53ef58f8"
+      "bytes": 828500,
+      "sha256": "6968bb5e24209eb01f94219f065f5bf89d93c2861bd9242dc74717ae8171df52"
     },
     {
       "path": "app/src/helpDemos.tsx",
-      "git_blob": "3aab16f7b71277df3c9559c27209eaea638308f4",
+      "git_blob": "99eaeca78fb6fa3f2489e2228bf26e9afe3a3807",
       "mode": "100644",
-      "bytes": 17942,
-      "sha256": "1a912a7a45d0d4fe47df164f47b9d01e44e3f562fdcd340e8aa4f2306094afdc"
+      "bytes": 19274,
+      "sha256": "9b47e79e68e8a84ea03dd6bee189c03103b7b4c0eaa674de95285f8228b2ed0e"
     },
     {
       "path": "app/src/helpModel.ts",
@@ -6369,10 +6544,10 @@
     },
     {
       "path": "app/src/helpReference.generated.json",
-      "git_blob": "61074d9a252e375b0ef06db6a32b5c71d7d26bf4",
+      "git_blob": "e0355a96bd0858721717fb9d453f3121dbfe74f9",
       "mode": "100644",
-      "bytes": 124642,
-      "sha256": "9323053a7edcd9ad59b2f4cf676821ebaea43deb025119b9860060d32ad22500"
+      "bytes": 138356,
+      "sha256": "12e2d4f71190d19896b322290e988b7833006b05552c674cb94118759a44e1b8"
     },
     {
       "path": "app/src/icons/index.tsx",
@@ -7143,6 +7318,20 @@
       "mode": "100644",
       "bytes": 734,
       "sha256": "32d5d987f6696c16ff1e6351f0621e80e7b8a0673a48d204bcd559b59955f00c"
+    },
+    {
+      "path": "app/src/searchCategory.css",
+      "git_blob": "ba1cb4f1460981b2dffcbc3dde394cd40f7544d3",
+      "mode": "100644",
+      "bytes": 1989,
+      "sha256": "9365d82d56b3d2f1c6eb89186fb94a85ebcf44ae0347692f8014df9171e2c181"
+    },
+    {
+      "path": "app/src/searchCategory.ts",
+      "git_blob": "3e86cc8628273db53e41161899958071b20c97f3",
+      "mode": "100644",
+      "bytes": 1123,
+      "sha256": "69ee90a85350a9d16d97020604728cf02a52a136b36ae0c230c3886001cb6ac4"
     },
     {
       "path": "app/src/searchPreferences.ts",
@@ -33060,10 +33249,10 @@
     },
     {
       "path": "python/spike_core/__init__.py",
-      "git_blob": "94846d5a67a19cd660ba545ec4f67fde3ec5db65",
+      "git_blob": "0b4da63e9928ab3b7a7547e2477c36af81b33488",
       "mode": "100644",
       "bytes": 3174,
-      "sha256": "ac58d0660fc7b562817680c59b85494e45a44cbddb3183c9c4cf0212ac36b204"
+      "sha256": "cf8734ee8196bab8ed8388a21979ae59a367f0d466d0c9ebd229dadcf327dc14"
     },
     {
       "path": "python/spike_core/__main__.py",

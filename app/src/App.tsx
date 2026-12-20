@@ -203,6 +203,7 @@ import PiReturnPathAssistant, { type PiReturnPathSelection } from "./PiReturnPat
 import CapacitorPlacementPanel, { parseCapacitorPlacementRequest, type CapacitorPlacementRequest, type CapacitorPlacementResult, validCapacitorPlacementResult } from "./CapacitorPlacementPanel";
 import IconGallery from "./IconGallery";
 import UniversalSearch, { UniversalSearchItem } from "./UniversalSearch";
+import SelectSearchLayer from "./SelectSearchLayer";
 import SceneNavigator, { SceneNavigatorAction } from "./SceneNavigator";
 import McadAttachmentPanel from "./McadAttachmentPanel";
 import { assemblyPartViewportStates as initialAssemblyPartViewportStates, createAssemblySceneModels, createAssemblySelectorPreviewModels, DEFAULT_ASSEMBLY_SECTION, normalizeAssemblySection, normalizeAssemblyDesigns, normalizeAssemblyIr, normalizeModelIndex, visualModelIds } from "./mcadAssembly";
@@ -6799,6 +6800,7 @@ export default function App() {
 
 
     <UniversalSearch open={globalSearchOpen} items={universalSearchItems} suggestCommands={suggestSentenceCommands} commands={focusCommandInventory} searchDocuments={() => [document, ...floatingPanelDocuments()]} onRevealPanel={id => { if (id === "command-menu") setMenu("Menu"); else {setMenu(null);setFocusTool(id);} }} onClose={() => setGlobalSearchOpen(false)} />
+    <SelectSearchLayer />
 
 
     {viewportContext && <ViewportActionMenu x={viewportContext.clientX} y={viewportContext.clientY} title={viewportContext.object?.name ?? "Viewport"} summary={smartContext.summary} groups={viewportContextGroups} essentialTools={viewportEssentials} onClose={() => setViewportContext(null)} />}

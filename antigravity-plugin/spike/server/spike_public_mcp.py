@@ -146,7 +146,7 @@ class PublicSpikeMcpServer:
         from python.spike_core.mcp_server import McpServer
 
         self.protocol = McpProtocol()
-        self.protocol.server_info = {"name": "spike-public", "version": "0.5.5"}
+        self.protocol.server_info = {"name": "spike-public", "version": "0.5.6"}
         self.pager = CatalogPager()
         self.schema_resources = SchemaResources(self.pager)
         self.automation = SpikeAutomation()
