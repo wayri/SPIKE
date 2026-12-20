@@ -10,12 +10,21 @@ python -m pip install numpy scipy shapely matplotlib mplcursors reportlab nanobi
 cmake_args=(-DCMAKE_BUILD_TYPE=Release -DBUILD_PYTHON_BINDINGS=ON -DSPIKE_PORTABLE_BUILD=ON
   "-DPython_EXECUTABLE=$(command -v python)" "-Dnanobind_DIR=$(python -m nanobind --cmake_dir)")
 if [[ "$(uname)" == Darwin ]]; then
-  export CC="$(brew --prefix llvm)/bin/clang"
-  export CXX="$(brew --prefix llvm)/bin/clang++"
+  export CC=/usr/bin/clang
+  export CXX=/usr/bin/clang++
+  omp_prefix="$(brew --prefix libomp)"
   git clone --depth 1 --branch 3.4.0 https://gitlab.com/libeigen/eigen.git build/eigen-source
   cmake -S build/eigen-source -B build/eigen-config -DBUILD_TESTING=OFF -DCMAKE_INSTALL_PREFIX="$PWD/build/eigen"
   cmake --install build/eigen-config
-  cmake_args+=("-DOpenMP_ROOT=$(brew --prefix libomp)" "-DCMAKE_PREFIX_PATH=$PWD/build/eigen;$(brew --prefix libomp)")
+  cmake_args+=(
+    "-DOpenMP_ROOT=$omp_prefix"
+    "-DOpenMP_C_FLAGS=-Xpreprocessor -fopenmp -I$omp_prefix/include"
+    "-DOpenMP_C_LIB_NAMES=omp"
+    "-DOpenMP_CXX_FLAGS=-Xpreprocessor -fopenmp -I$omp_prefix/include"
+    "-DOpenMP_CXX_LIB_NAMES=omp"
+    "-DOpenMP_omp_LIBRARY=$omp_prefix/lib/libomp.dylib"
+    "-DCMAKE_PREFIX_PATH=$PWD/build/eigen;$omp_prefix"
+  )
 fi
 cmake -S . -B build-spikes-hybrid -G Ninja "${cmake_args[@]}"
 cmake --build build-spikes-hybrid --target spike_peec_native spikes_c_api --parallel 2

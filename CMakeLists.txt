@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(SPIKE VERSION 0.5.4 LANGUAGES CXX)
+project(SPIKE VERSION 0.5.5 LANGUAGES CXX)
 
 set(SPIKES_ENGINE_PRERELEASE "beta.1" CACHE STRING
     "SPIKES engine prerelease identifier")
@@ -42,10 +42,12 @@ else()
     target_compile_options(${TARGET_NAME} PRIVATE
         $<$<CONFIG:Release>:-O3>
         $<$<NOT:$<BOOL:${SPIKE_PORTABLE_BUILD}>>:-march=native>
-        -fopenmp
         -ffast-math
     )
-    target_link_options(${TARGET_NAME} PRIVATE -fopenmp)
+    if(NOT APPLE)
+        target_compile_options(${TARGET_NAME} PRIVATE -fopenmp)
+        target_link_options(${TARGET_NAME} PRIVATE -fopenmp)
+    endif()
 endif()
 endfunction()
 
