@@ -7,7 +7,7 @@
 <p align="center"><strong>PCB-focused multiphysics, from board to complete assembly.</strong></p>
 
 <p align="center">
-  <a href="https://github.com/wayri/SPIKE/releases/tag/v0.5.0"><img height="32" alt="Release 0.5.0" src="https://img.shields.io/badge/release-0.5.0-16a6a1?style=for-the-badge"></a>
+  <a href="https://github.com/wayri/SPIKE/releases/tag/v0.5.1"><img height="32" alt="Release 0.5.1" src="https://img.shields.io/badge/release-0.5.1-16a6a1?style=for-the-badge"></a>
   <a href="https://github.com/wayri/SPIKE/actions"><img height="32" alt="Cross-platform CI" src="https://img.shields.io/badge/CI-Windows_Linux_macOS-238636?style=for-the-badge"></a>
   <a href="https://github.com/wayri/SPIKE/releases"><img height="32" alt="GitHub release asset downloads" src="https://img.shields.io/github/downloads/wayri/SPIKE/total?style=for-the-badge&amp;label=release%20downloads&amp;color=16a6a1"></a>
   <a href="https://discord.gg/UCmeR9ypzQ"><img height="32" alt="Discord community" src="https://img.shields.io/badge/community-Discord-5865F2?style=for-the-badge&amp;logo=discord&amp;logoColor=white"></a>
@@ -22,12 +22,15 @@ plus core ECAD/MCAD import and export (`mcad-export`, `odb-import`,
 `net-inventory`).
 
 > [!WARNING]
-> **0.5.0 is an experimental engineering preview. Knowledgeable human numerical
+> **0.5.1 is an experimental engineering preview. Knowledgeable human numerical
 > and firmware review remains pending.** It is not a qualified, safety-assured,
 > or production engineering release. Publication does not qualify any method,
 > model, package, or result. Read the [release notes](RELEASE_NOTES.md),
 > [solver evidence](docs/SOLVER_STATUS.md), and
 > [third-party notices](THIRD_PARTY_NOTICES.md) before relying on an analysis.
+
+## What's new in 0.5.1 (canonical squash preview release)
+Includes the full `0.5.0` feature set (Elmer FEM, Gmsh 5.0.0/4.15.2, EMerge 3.0.10, Optycal 0.2.0, upgraded 3D viewport, Multi-Board Auto-Link, 5 curated Apache-2.0 benchmarks, and `BUG-001..003` fixes) republished via a canonical GitHub squash commit for signed Windows, Linux, and macOS release builds.
 
 ## What's new in 0.5.0 (zero-conflict lightweight preview)
 - **Elmer FEM (`extensions/elmer_suite/`, `python/spike_core/elmer/`):** opt-in SHA-256-pinned external `ElmerSolver` integration for steady thermal, elasticity, electrostatics, and magnetostatics (SIF/VTU), plus `vtu_field_bridge` and `field_artifact_v2`.

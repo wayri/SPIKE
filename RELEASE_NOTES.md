@@ -1,5 +1,18 @@
 # SPIKE Release Notes
 
+## SPIKE desktop 0.5.1 — canonical squash preview release
+
+**Channel:** engineering preview (unsigned source preparation; not production
+or physics-signoff qualified). Knowledgeable human numerical and firmware review
+remains pending.
+
+- Republishes the full `0.5.0` feature set (Elmer FEM, Gmsh 5.0.0/4.15.2,
+  EMerge 3.0.10, Optycal 0.2.0, upgraded 3D viewport, Multi-Board Auto-Link,
+  5 curated Apache-2.0 examples/benchmarks, and `BUG-001..003` fixes) on a
+  canonical `wayri` / GitHub `web-flow` squash commit so cross-platform
+  `release.yml` publication checks succeed cleanly.
+- Syncs `app/src-tauri/Cargo.lock` `spike-desktop` version to `0.5.1`.
+
 ## SPIKE desktop 0.5.0 — focused engineering preview
 
 **Channel:** engineering preview (unsigned source preparation; not production
