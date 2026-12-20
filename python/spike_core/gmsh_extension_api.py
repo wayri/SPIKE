@@ -1,9 +1,10 @@
 # SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2026 Yawar B (wayri) and SPIKE contributors
 """First-party typed mesh contributions for the optional Gmsh runtime."""
 from pathlib import Path
-import tempfile
 
 from .extension_analysis_results import design_binding
+from .runtime_locations import temporary_job_dir
 from .gmsh_extension_mesh import mesh_result
 from .pcb_volume_mesh import prepare_pcb_volume_mesh
 
@@ -43,8 +44,8 @@ def execute(request):
     if contribution == 'gmsh-prepare-pcb':
         return envelope('Prepared complete PCB solids; mesh not generated', {**prepared, 'design_binding': binding, 'solved': False})
     from .gmsh_occ_runtime import run_occ_case
-    with tempfile.TemporaryDirectory(prefix='spike-gmsh-extension-') as directory:
-        case = Path(directory)/'case'
+    with temporary_job_dir(prefix='spike-gmsh-extension-') as directory:
+        case = directory/'case'
         try:
             generated = run_occ_case(prepared['job'], case, timeout_s=parameters.get('timeout_s', 180),
                                      memory_limit_mb=parameters.get('memory_limit_mb', 2048))

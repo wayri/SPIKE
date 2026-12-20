@@ -51,7 +51,6 @@ jobs:
           npm run build
           npm run test:parser
           npm run test:pi-engineering-tools
-          npm run test:harness-engineering
           npm run test:tetra-mesh-panel
           npm run test:em-viewport
           npm run test:mcp-analysis

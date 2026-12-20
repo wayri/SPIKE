@@ -8,6 +8,7 @@ from pathlib import Path
 from typing import Any, Dict, Iterable, List
 
 from .openfoam_runtime import detect_openfoam_runtime
+from .runtime_locations import elmer_runtime_candidates, gmsh_runtime_candidates
 from .solver_state import registered_solver_path
 from .sparselizard_adapter import discover_sparselizard_adapter
 from .sparselizard_runtime import detect_sparselizard_runtime
@@ -152,25 +153,33 @@ def _flotherm() -> Dict[str, Any]:
 def _elmer() -> Dict[str, Any]:
     """Describe a locally discoverable Elmer runtime without enabling it.
 
-    ElmerSolver accepts solver-input files, but SPIKE does not yet own a
-    bounded Elmer case translator, execution adapter, or result importer.  A
+    A bounded opt-in steady thermal adapter exists, but has no admitted native
+    correlation evidence. A
     discovered executable therefore remains evidence of a local installation,
     not a runnable PI, SI, thermal, or EMI backend.
     """
     names = ("ElmerSolver", "ElmerSolver.exe", "elmersolver", "elmersolver.exe")
     configured = _registered("external.elmer", "SPIKE_ELMER_HOME")
     local_runtime = _app_root() / "runtime" / "external" / "elmer"
-    configured_path = Path(configured).expanduser() if configured else None
-    if configured_path and configured_path.is_file():
-        executable = str(configured_path.resolve()) if configured_path.name.lower() in {name.lower() for name in names} else ""
+    if configured:
+        configured_path = Path(configured).expanduser()
+        if configured_path.is_file():
+            executable = str(configured_path.resolve()) if configured_path.name.lower() in {name.lower() for name in names} else ""
+        else:
+            executable = _find(names, configured)
     else:
-        executable = _find(names, configured, (local_runtime,))
+        executable = _find(names, "", (local_runtime,))
+        if not executable:
+            executable = next(
+                (str(cand.resolve()) for cand in elmer_runtime_candidates() if cand.is_file() and not cand.is_symlink()),
+                "",
+            )
     registered = bool(configured)
     return {
         "id": "external.elmer",
         "name": "Elmer FEM",
         "role": "FEM multiphysics adapter candidate for independent comparison workflows",
-        "license": "GPL-2.0-or-later; SPIKE adapter license and redistribution review required",
+        "license": "GPL-2.0-or-later; SPIKE adapter Apache-2.0",
         "homepage": "https://www.elmerfem.org/",
         "executable": executable,
         "state": "installed_adapter_pending" if executable else "unavailable",
@@ -183,8 +192,8 @@ def _elmer() -> Dict[str, Any]:
         ],
         "actions": ["detect", "register", "forget_registration"] if executable else ["detect", "register"],
         "reason": (
-            "ElmerSolver is detected, but SPIKE has no bounded Elmer case translator, "
-            "process adapter, normalized result importer, or validation corpus."
+            "ElmerSolver is detected; the opt-in thermal adapter lacks native correlation "
+            "and independent qualification. Discovery does not grant execution."
             if executable else
             (
                 "An Elmer path is registered, but ElmerSolver was not found at that location."
@@ -192,9 +201,105 @@ def _elmer() -> Dict[str, Any]:
                 "Elmer is not registered or discoverable. Managed download is intentionally disabled."
             )
         ),
-        "result_contract": "spike/external-result/v1 (future adapter)",
+        "result_contract": "spike/assembly-tetra-thermal-result/v1 (opt-in; not qualified)",
         "trust": "signed_manifest_and_sha256_required",
         "model_status": "unsupported",
+    }
+
+
+def _gmsh() -> Dict[str, Any]:
+    from .gmsh_occ_runtime import verify_installation
+    configured = _registered("external.gmsh", "SPIKE_GMSH_HOME")
+    try:
+        info = verify_installation()
+        backend_meta: Dict[str, Any] = {
+            "default_version": info.get("default_version", "5.0.0"),
+            "source": info.get("source", ""),
+            "redistribution_approved": bool(info.get("redistribution_approved", False)),
+        }
+        if info.get("manifest_path"):
+            backend_meta["manifest_path"] = info["manifest_path"]
+        return {
+            "id": "external.gmsh",
+            "name": "Gmsh OCC Mesher",
+            "role": "Tetrahedral CAD/PCB volume mesher (Gmsh 5.0.0 default; 4.15.2 fallback)",
+            "license": "AGPL-3.0-or-later (Gmsh 5.0.0) / GPL-2.0-or-later (4.15.2); SPIKE adapter Apache-2.0",
+            "homepage": "https://gmsh.info/",
+            "executable": next(iter(info["entry_artifacts"]), ""),
+            "version": info["version"],
+            "state": "available",
+            "interface": "spike_gmsh_occ_runtime_v1",
+            "capabilities": ["tetrahedral_pcb_mesh", "retained_assembly_mesh"],
+            "candidate_capabilities": ["occ_boolean_fragmentation", "msh42_export", "curvature_sizing"],
+            "actions": ["detect", "register", "forget_registration"],
+            "trust": "sha256_entry_artifacts_pinned",
+            "runtime_backend": backend_meta,
+            "reason": f"Gmsh {info['version']} entry artifacts hash-verified via {info['source']}.",
+            "model_status": "experimental",
+        }
+    except ValueError as exc:
+        candidates = gmsh_runtime_candidates()
+        return {
+            "id": "external.gmsh",
+            "name": "Gmsh OCC Mesher",
+            "role": "Tetrahedral CAD/PCB volume mesher (Gmsh 5.0.0 default; 4.15.2 fallback)",
+            "license": "AGPL-3.0-or-later (Gmsh 5.0.0) / GPL-2.0-or-later (4.15.2); SPIKE adapter Apache-2.0",
+            "homepage": "https://gmsh.info/",
+            "executable": configured,
+            "version": "",
+            "state": "unavailable",
+            "interface": "spike_gmsh_occ_runtime_v1",
+            "capabilities": [],
+            "candidate_capabilities": ["occ_boolean_fragmentation", "msh42_export", "curvature_sizing"],
+            "actions": ["detect", "register", "forget_registration"] if configured else ["detect", "register"],
+            "trust": "sha256_entry_artifacts_pinned",
+            "runtime_backend": {
+                "default_version": "5.0.0",
+                "redistribution_approved": False,
+                "candidates": [c["path"] for c in candidates[:6]],
+            },
+            "reason": str(exc),
+            "model_status": "unsupported",
+        }
+
+
+def _emerge() -> Dict[str, Any]:
+    configured = _registered("external.emerge", "SPIKE_EMERGE_PYTHON")
+    executable = _find(("python", "python.exe"), configured) if configured else ""
+    return {
+        "id": "external.emerge",
+        "name": "EMerge FEM",
+        "role": "Full-wave finite-element electromagnetic and S-parameter solver",
+        "license": "GPL-2.0-or-later (EMerge); AGPL-3.0-or-later (Gmsh 5.0/SPARTA); Intel Simplified Software License (MKL); SPIKE adapter Apache-2.0",
+        "homepage": "https://pypi.org/project/emerge/",
+        "executable": executable,
+        "state": "experimental" if executable else "unavailable",
+        "interface": "spike_emerge_extension_v1",
+        "capabilities": ["em_fem", "s_parameters", "radiation"] if executable else [],
+        "candidate_capabilities": ["em_fem", "s_parameters", "radiation", "si"],
+        "actions": ["detect", "register", "forget_registration"] if executable else ["detect", "register"],
+        "reason": "" if executable else "EMerge Python runtime is not registered (set SPIKE_EMERGE_PYTHON or register external.emerge).",
+        "model_status": "experimental" if executable else "unsupported",
+    }
+
+
+def _optycal() -> Dict[str, Any]:
+    configured = _registered("external.optycal", "SPIKE_OPTYCAL_PYTHON")
+    executable = _find(("python", "python.exe"), configured) if configured else ""
+    return {
+        "id": "external.optycal",
+        "name": "Optycal",
+        "role": "Antenna array and optical/far-field radiation solver",
+        "license": "MIT (Optycal 0.2.0); SPIKE adapter Apache-2.0",
+        "homepage": "https://pypi.org/project/optycal/",
+        "executable": executable,
+        "state": "experimental" if executable else "unavailable",
+        "interface": "spike_optycal_extension_v1",
+        "capabilities": ["antenna_radiation", "far_field"] if executable else [],
+        "candidate_capabilities": ["antenna_radiation", "far_field", "array_factor"],
+        "actions": ["detect", "register", "forget_registration"] if executable else ["detect", "register"],
+        "reason": "" if executable else "Optycal Python runtime is not registered (set SPIKE_OPTYCAL_PYTHON or register external.optycal).",
+        "model_status": "experimental" if executable else "unsupported",
     }
 
 
@@ -230,6 +335,9 @@ def discover_adapter_pending_engines(*, refresh: bool = False) -> List[Dict[str,
     return [
         _sparselizard(),
         _elmer(),
+        _gmsh(),
+        _emerge(),
+        _optycal(),
         _flotherm(),
         {
             "id": "external.fasthenry", "name": "FastHenry",

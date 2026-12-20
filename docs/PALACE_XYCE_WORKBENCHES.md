@@ -59,5 +59,5 @@ was available. No automatic circuit/field coupling, MPI execution or GPU support
 is claimed. Native solver accuracy and packaged execution need independent checks
 before a release claims those capabilities.
 
-- [PALACE adapter details](../extensions/palace_suite/README.md)
-- [Xyce adapter details](../extensions/xyce_suite/README.md)
+- PALACE adapter package (`extensions/palace_suite/README.md`) — retired in 0.5.0
+- Xyce adapter package (`extensions/xyce_suite/README.md`) — retired in 0.5.0

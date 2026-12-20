@@ -2,7 +2,7 @@
   "contract": "spike/extension/v1", "api_version": 1,
   "id": "spike.odb-import", "name": "ODB++ Design Import", "version": "0.1.0",
   "provider": "SPIKE", "description": "Import ODB++ board jobs with geometry, connectivity, vendor properties and auditable coverage.",
-  "execution": "process", "runtime": "python", "entrypoint": "extension.py", "state": "experimental", "bundled": true,
+  "execution": "process", "runtime": "python", "entrypoint": "extension.py", "state": "experimental", "license": "Apache-2.0", "bundled": true,
   "permissions": ["filesystem.workspace"],
   "limits": {"timeout_seconds": 300, "max_result_bytes": 268435456},
   "contributes": {

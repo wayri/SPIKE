@@ -46,7 +46,9 @@
         "output_contract": "spike/extension-result/v1",
         "input_schema": {
           "type": "object",
-          "required": ["source"],
+          "required": [
+            "source"
+          ],
           "additionalProperties": false,
           "properties": {
             "source": {
@@ -320,8 +322,12 @@
       {
         "id": "emerge-gerber-design",
         "name": "EMerge native Gerber package",
-        "source_formats": ["emerge-gerber"],
-        "extensions": [".spike-gerber.json"],
+        "source_formats": [
+          "emerge-gerber"
+        ],
+        "extensions": [
+          ".spike-gerber.json"
+        ],
         "accepts_directories": false,
         "output_contract": "spike/v1",
         "input_schema": {
@@ -587,5 +593,25 @@
         ]
       }
     ]
-  }
+  },
+  "ipc": {
+    "mode": "file_backed_binary",
+    "max_control_bytes": 8388608,
+    "max_bulk_bytes": 536870912,
+    "bulk_formats": [
+      "json",
+      "npz",
+      "msh42"
+    ]
+  },
+  "runtime_requirements": {
+    "engine_id": "external.emerge",
+    "shared_runtime_pool": "emerge"
+  },
+  "capabilities": [
+    "em_fem",
+    "s_parameters",
+    "antenna_radiation",
+    "gerber_import"
+  ]
 }

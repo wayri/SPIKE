@@ -1,15 +1,21 @@
 # SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2026 Yawar B (wayri) and SPIKE contributors
 """Owned complete tetrahedral extension result, independent of solver choice."""
 import copy
 import json
 import itertools
 
+from extension_sdk.python.spike_extension_sdk import read_bulk_artifact, write_bulk_artifact
 from .assembly_field_handoff import digest
 from .multiboard_identity import canonical_json_digest
+from .runtime_locations import spike_scratch_root
 from .tetra_mesh_refinement import _validate
 
 CONTRACT = 'spike/gmsh-mesh/v1'
 MAX_BYTES = 8 * 1024**2
+MAX_BULK_BYTES = 512 * 1024**2
+MAX_BULK_CELLS = 2_000_000
+MAX_BULK_VERTICES = 1_000_000
 
 
 def admit_gmsh_mesh(raw, binding, *, extension_id='spike.gmsh-suite'):
@@ -18,14 +24,19 @@ def admit_gmsh_mesh(raw, binding, *, extension_id='spike.gmsh-suite'):
     fields = {'contract','status','solved','model_status','production_qualified','units','coordinate_frame',
               'solver_mesh','nodes_mm','tetrahedra','triangles','boundary_faces','interface_faces','metrics',
               'fragment_ownership','geometry_evidence','provenance','compatibility'}
-    if not fields <= set(raw) or set(raw)-fields-{'admission'}:
+    optional_fields = {'admission', 'bulk_artifact'}
+    if not (fields - {'solver_mesh', 'nodes_mm', 'tetrahedra', 'triangles', 'boundary_faces', 'interface_faces'}) <= set(raw):
+        raise ValueError('GMSH_MESH_FIELDS: unexpected or missing result fields')
+    if 'bulk_artifact' not in raw and (not fields <= set(raw) or set(raw)-fields-optional_fields):
+        raise ValueError('GMSH_MESH_FIELDS: unexpected or missing result fields')
+    if set(raw) - fields - optional_fields:
         raise ValueError('GMSH_MESH_FIELDS: unexpected or missing result fields')
     if (raw.get('status') != 'completed' or raw.get('solved') is not False or
             raw.get('model_status') != 'experimental' or raw.get('units') != 'mm' or
             raw.get('coordinate_frame') != 'normalized_board_local_mm' or raw.get('production_qualified') is not False):
         raise ValueError('GMSH_MESH_STATE: geometry result cannot claim a solved or qualified field')
     if len(json.dumps(raw, allow_nan=False).encode()) > MAX_BYTES:
-        raise ValueError('GMSH_MESH_BUDGET: complete result exceeds 8 MiB; use coarser sizing')
+        raise ValueError('GMSH_MESH_BUDGET: complete result exceeds 8 MiB; use coarser sizing or bulk_artifact')
     provenance = raw.get('provenance', {})
     if (provenance.get('design_id') != binding['design_id'] or
             provenance.get('design_digest_sha256') != binding['digest_sha256'] or
@@ -33,6 +44,19 @@ def admit_gmsh_mesh(raw, binding, *, extension_id='spike.gmsh-suite'):
         raise ValueError('GMSH_MESH_BINDING: result does not belong to the current design/extension')
     for key in ('request_sha256', 'job_sha256', 'mesh_sha256'):
         digest(provenance.get(key))
+
+    if 'bulk_artifact' in raw:
+        artifact = raw['bulk_artifact']
+        read_bulk_artifact(artifact, allowed_roots=(spike_scratch_root(),), max_bytes=MAX_BULK_BYTES)
+        counts = artifact.get('counts', {})
+        if not isinstance(counts, dict) or not (0 < int(counts.get('cells', 0)) <= MAX_BULK_CELLS and 4 <= int(counts.get('vertices', 0)) <= MAX_BULK_VERTICES):
+            raise ValueError('GMSH_MESH_BUDGET: bulk mesh cell/vertex counts exceed bounded admission limits')
+        result = copy.deepcopy(raw)
+        result['admission'] = {'contract': 'spike/extension-mesh-admission/v1', 'design_bound': True,
+                               'complete_connectivity': True, 'physics_validated': False, 'cross_engine_reuse': False,
+                               'bulk_backed': True}
+        return result
+
     mesh = raw['solver_mesh']
     boundary = raw['boundary_faces']
     _validate(mesh, [{'vertices': f['vertices'], 'label': str(i)} for i,f in enumerate(boundary)], 100000, 100000)
@@ -72,22 +96,70 @@ def admit_gmsh_mesh(raw, binding, *, extension_id='spike.gmsh-suite'):
     return result
 
 
-def mesh_result(generated, prepared, binding):
+def mesh_result(generated, prepared, binding, *, artifact_dir=None):
     mesh = generated['mesh']
-    result = {'contract': CONTRACT, 'status': 'completed', 'solved': False, 'model_status': 'experimental',
-              'production_qualified': False, 'units': 'mm', 'coordinate_frame': 'normalized_board_local_mm',
-              'solver_mesh': mesh, 'nodes_mm': mesh['vertices'], 'tetrahedra': [c['vertices'] for c in mesh['cells']],
-              'triangles': generated['boundary_triangles'], 'boundary_faces': generated['boundary_faces'],
-              'interface_faces': generated['interface_faces'], 'metrics': generated['metrics'],
-              'fragment_ownership': generated['fragment_ownership'],
-              'geometry_evidence': prepared['geometry_evidence'],
-              'provenance': {'extension_id': 'spike.gmsh-suite', 'design_id': binding['design_id'],
-                  'design_digest_sha256': binding['digest_sha256'], 'request_sha256': prepared['request_sha256'],
-                  'job_sha256': prepared['job_sha256'], 'mesh_sha256': canonical_json_digest(mesh),
-                  'runtime': {**generated['runtime_provenance'],
-                              'isolated_environment': generated.get('runtime_environment')}, 'operation': 'mesh_only',
-                  'geometry_source': 'explicit_normalized_complete_pcb_volume_model'},
-              'compatibility': {'thermal': 'Explicit physical materials and boundary/contact bindings required.',
-                  'em': 'Geometry only; no Maxwell ports, air region or absorbing boundaries created.',
-                  'si': 'Geometry only; no conductor terminals or S-parameter solver translator created.'}}
+    mesh_sha = canonical_json_digest(mesh)
+    provenance = {
+        'extension_id': 'spike.gmsh-suite',
+        'design_id': binding['design_id'],
+        'design_digest_sha256': binding['digest_sha256'],
+        'request_sha256': prepared['request_sha256'],
+        'job_sha256': prepared['job_sha256'],
+        'mesh_sha256': mesh_sha,
+        'runtime': {**generated['runtime_provenance'],
+                    'isolated_environment': generated.get('runtime_environment')},
+        'operation': 'mesh_only',
+        'geometry_source': 'explicit_normalized_complete_pcb_volume_model',
+    }
+    compatibility = {
+        'thermal': 'Explicit physical materials and boundary/contact bindings required.',
+        'em': 'Geometry only; no Maxwell ports, air region or absorbing boundaries created.',
+        'si': 'Geometry only; no conductor terminals or S-parameter solver translator created.',
+    }
+    result = {
+        'contract': CONTRACT, 'status': 'completed', 'solved': False, 'model_status': 'experimental',
+        'production_qualified': False, 'units': 'mm', 'coordinate_frame': 'normalized_board_local_mm',
+        'solver_mesh': mesh, 'nodes_mm': mesh['vertices'], 'tetrahedra': [c['vertices'] for c in mesh['cells']],
+        'triangles': generated['boundary_triangles'], 'boundary_faces': generated['boundary_faces'],
+        'interface_faces': generated['interface_faces'], 'metrics': generated['metrics'],
+        'fragment_ownership': generated['fragment_ownership'],
+        'geometry_evidence': prepared['geometry_evidence'],
+        'provenance': provenance,
+        'compatibility': compatibility,
+    }
+    encoded = json.dumps(result, allow_nan=False).encode()
+    if len(encoded) > MAX_BYTES:
+        import numpy as np
+        target_dir = artifact_dir or (spike_scratch_root() / 'artifacts' / prepared['job_sha256'])
+        arrays = {
+            'vertices_mm': np.asarray(mesh['vertices'], dtype=np.float64),
+            'tetrahedra': np.asarray([c['vertices'] for c in mesh['cells']], dtype=np.int32),
+            'triangles': np.asarray(generated['boundary_triangles'], dtype=np.int32),
+        }
+        bulk_ref = write_bulk_artifact(
+            target_dir,
+            'gmsh-mesh.npz',
+            arrays,
+            fmt='npz',
+            counts={
+                'vertices': len(mesh['vertices']),
+                'cells': len(mesh['cells']),
+                'triangles': len(generated['boundary_triangles']),
+                'boundary_faces': len(generated['boundary_faces']),
+                'interface_faces': len(generated['interface_faces']),
+            },
+            summary={'metrics': generated['metrics'], 'mesh_sha256': mesh_sha},
+            solved=False,
+            mesh_kind='tetrahedral',
+        )
+        result = {
+            'contract': CONTRACT, 'status': 'completed', 'solved': False, 'model_status': 'experimental',
+            'production_qualified': False, 'units': 'mm', 'coordinate_frame': 'normalized_board_local_mm',
+            'bulk_artifact': bulk_ref,
+            'metrics': generated['metrics'],
+            'fragment_ownership': generated['fragment_ownership'],
+            'geometry_evidence': prepared['geometry_evidence'],
+            'provenance': provenance,
+            'compatibility': compatibility,
+        }
     return admit_gmsh_mesh(result, binding)

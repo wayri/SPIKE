@@ -1,4 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2026 Yawar B (wayri) and SPIKE contributors
 """Deterministic, readable standalone Python for the admitted GUI case.
 
 Only SPIKE-owned adapter functions are emitted. The separately installed
@@ -71,6 +72,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--result", required=True)
     args = parser.parse_args()
+    if sys.platform == "win32" and hasattr(os, "add_dll_directory"):
+        _scripts = Path(sys.prefix) / "Scripts"
+        if (_scripts / "python3.dll").is_file():
+            os.add_dll_directory(str(_scripts))
     import emerge as em
     result = run_case(CASE, em, radiation=RADIATION_REQUESTED, mesh_only=MESH_ONLY)
     output = Path(args.result)

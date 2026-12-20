@@ -1,4 +1,8 @@
-import type { EmMachineStudy } from "./EmMachineWorkbench";
+export type EmMachineStudy = {
+  request: Record<string, number | string> & { model: string };
+  result: Record<string, unknown> | null;
+  fieldStudy?: Record<string, unknown>;
+};
 import { validEmiFarField } from "./emiFieldData";
 import { EmiFieldPlots } from "./EmiFieldPlots";
 import PlotlyChart from "./PlotlyChart";

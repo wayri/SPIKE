@@ -1,0 +1,97 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* Copyright (c) 2026 Yawar B (wayri) and SPIKE contributors */
+.viewport-hud-pill {
+  position: absolute;
+  left: 50%;
+  bottom: 10px;
+  z-index: 18;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  max-width: calc(100% - 20px);
+  padding: 3px 5px;
+  overflow-x: auto;
+  border: 1px solid var(--spike-table-border-strong);
+  border-radius: 999px;
+  background: var(--spike-table-toolbar);
+  box-shadow: var(--spike-popup-shadow);
+  backdrop-filter: blur(8px);
+  user-select: none;
+}
+
+.viewport-hud-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.viewport-hud-pill button {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 28px;
+  min-height: 26px;
+  padding: 0 7px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  color: var(--spike-table-text);
+  background: transparent;
+  font: 500 11px/1 Inter, "Segoe UI", sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.viewport-hud-pill button:hover:not(:disabled) {
+  background: var(--spike-table-hover);
+  border-color: var(--spike-table-border);
+}
+
+.viewport-hud-pill button:focus-visible {
+  outline: 2px solid var(--spike-control-focus);
+  outline-offset: 1px;
+}
+
+.viewport-hud-pill button[aria-pressed="true"] {
+  color: var(--spike-table-edit);
+  background: var(--spike-table-edit-hover);
+  border-color: var(--spike-table-edit-border);
+}
+
+.viewport-hud-pill button:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+
+.viewport-hud-sep {
+  flex: 0 0 1px;
+  height: 16px;
+  margin: 0 2px;
+  background: var(--spike-table-border);
+}
+
+.viewport-hud-axis {
+  font: 700 10px/1 ui-monospace, Consolas, monospace;
+  letter-spacing: 0.02em;
+}
+
+@media (max-width: 1080px) {
+  .viewport-hud-pill {
+    gap: 1px;
+    padding: 2px 4px;
+  }
+  .viewport-hud-pill button {
+    min-width: 24px;
+    min-height: 24px;
+    padding: 0 4px;
+    gap: 0;
+  }
+  .viewport-hud-pill button span {
+    display: none;
+  }
+  .viewport-hud-sep {
+    margin: 0 1px;
+  }
+}

@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-# Copyright (c) 2026 SigHarmonic
+# Copyright (c) 2026 Yawar B (wayri) and SPIKE contributors
 import copy
 import importlib.util
 import unittest

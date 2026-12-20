@@ -1,4 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2026 Yawar B (wayri) and SPIKE contributors
 """Original typed extension round-trip and complete PCB source oracles."""
 import copy
 import json
@@ -66,11 +67,17 @@ class GmshExtensionTests(unittest.TestCase):
         self.assertFalse(result['data']['available'])
         self.assertEqual(result['data']['physics_solvers'], [])
 
-    @unittest.skipUnless(sys.platform == 'win32' and Path('C:/msys64/ucrt64/lib/gmsh.py').is_file(), 'Requires local optional Gmsh runtime')
+    @unittest.skipUnless(sys.platform == 'win32', 'Requires local optional Gmsh runtime')
     def test_real_extension_mesh_preserves_complete_conductors_and_ownership(self):
+        from python.spike_core.gmsh_occ_runtime import verify_installation
+        try:
+            runtime_info = verify_installation()
+        except ValueError as exc:
+            self.skipTest(str(exc))
         data = request('gmsh-mesh-pcb')
         result = dispatch(data)
         mesh = result['data']['mesh_result']
+        self.assertEqual(mesh['provenance'].get('runtime', {}).get('version'), runtime_info['version'])
         admitted = admit_gmsh_mesh(mesh, data['context']['design_binding'])
         self.assertFalse(admitted['solved'])
         self.assertFalse(admitted['admission']['cross_engine_reuse'])

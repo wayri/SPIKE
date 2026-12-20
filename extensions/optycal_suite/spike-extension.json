@@ -180,5 +180,23 @@
         ]
       }
     ]
-  }
+  },
+  "ipc": {
+    "mode": "file_backed_binary",
+    "max_control_bytes": 8388608,
+    "max_bulk_bytes": 268435456,
+    "bulk_formats": [
+      "json",
+      "npz"
+    ]
+  },
+  "runtime_requirements": {
+    "engine_id": "external.optycal",
+    "shared_runtime_pool": "optycal"
+  },
+  "capabilities": [
+    "antenna_radiation",
+    "far_field",
+    "optycal"
+  ]
 }

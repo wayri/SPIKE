@@ -4,14 +4,12 @@ import TableIdentityInput from "./TableIdentityInput";
 import { Cable, CircuitBoard, Network, Plus, ShieldCheck } from "./icons";
 import { placementFromTransform, transformFromPlacement, type AssemblyDesigns, type AssemblyIr, type AssemblyPlacement } from "./mcadAssembly";
 import { runLocalWorker, runNativeProjectWorker, selectNativeAssemblySources } from "./workerBridge";
-import HarnessAutoPlanner from "./HarnessAutoPlanner";
 import ConnectorGraphEditor from "./ConnectorGraphEditor";
 import AssemblyHarnessWiring from "./AssemblyHarnessWiring";
 import type { GraphConnector } from "./connectorGraphModel";
 import AssemblySiBatch from "./AssemblySiBatch";
 import MultiboardStudyEditor from "./MultiboardStudyEditor";
 import AssemblyFieldStudyEditor from "./AssemblyFieldStudyEditor";
-import FreecadCollaboration from "./FreecadCollaboration";
 import { formatPinMappings, parsePinMappings } from "./connectorPresets";
 import { retainedDesignBoardEnvelope, separatedBoardTransform, type BoardDraftOccurrence } from "./assemblyBoardDraft";
 import { duplicateBoardInstance, removeBoardInstance, type BoardInstance } from "./assemblyBoardLifecycle";
@@ -278,7 +276,6 @@ export default function AssemblyStructureEditor({ projectPath, projectManifestDi
       <li>Save this structure before importing more sources or running project-backed studies.</li>
     </ol>
     <h4>Board instances</h4>
-    <FreecadCollaboration projectPath={projectPath} manifestDigest={projectManifestDigest} disabled={busy || dirty} onUpdated={onUpdated} onStatus={onStatus} />
     <button className="secondary-btn" disabled={busy || dirty || !projectPath || !projectManifestDigest} onClick={() => void importSource()}>{busyAction === "import" ? "Importing boards…" : "Import boards / external assemblies…"}</button>
     <p>Select one or more KiCad or IPC-2581 boards, or portable .spikeassembly files, in one import. Native boards receive separated starter placements; edit XYZ and rotation below. {!projectPath || !projectManifestDigest ? "Save the active design as a native .spike project to enable file import." : dirty ? "This draft has unsaved changes. Save boards and links before importing another source." : "The structure is saved; the active board and existing assembly will be retained."}</p>
     {importSummary.length > 0 && <div className="mcad-gate" role="status"><b>Last import</b><ul>{importSummary.map((source, index) => <li key={`${source.source_name}:${index}`}>{source.source_name}: {source.board_count} board{source.board_count === 1 ? "" : "s"}, {source.part_count} mechanical part{source.part_count === 1 ? "" : "s"}</li>)}</ul></div>}
@@ -343,7 +340,6 @@ export default function AssemblyStructureEditor({ projectPath, projectManifestDi
       </tr>;
     })}</tbody></DataTable>
     <button className="secondary-btn" onClick={() => { const id = identity("connector-mate"); setConnectorMappings(current => [...current, { id, name: "Mated connector", kind: "connector-mate", data: { endpoint_a: "", endpoint_b: "", pin_map: {} } }]); setLinkDrafts(current => ({ ...current, [id]: JSON.stringify({ endpoint_a: "", endpoint_b: "", pin_map: {} }) })); }}><Plus size={13} /> Add stacked connector mate</button>
-    {plannerAssembly && <HarnessAutoPlanner assembly={plannerAssembly} designs={assemblyDesigns} onStatus={onStatus} onApply={applyHarnessPlan} />}
     {([[
       "Connector mappings", connectorMappings.filter(row => row.kind !== "connector-mate"), setConnectorMappings, "connector-map",
     ], [

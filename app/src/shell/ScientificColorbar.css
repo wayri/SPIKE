@@ -1,0 +1,122 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* Copyright (c) 2026 Yawar B (wayri) and SPIKE contributors */
+.sci-colorbar {
+  position: absolute;
+  left: 14px;
+  bottom: 54px;
+  z-index: 19;
+  width: min(320px, calc(100% - 28px));
+  padding: 6px 8px 5px;
+  color: var(--spike-table-text);
+  background: transparent;
+  user-select: none;
+  pointer-events: auto;
+}
+
+.sci-colorbar__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 3px;
+}
+
+.sci-colorbar__titles {
+  min-width: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  text-shadow: 0 1px 2px var(--spike-table-surface);
+}
+
+.sci-colorbar__titles b {
+  font: 600 11px/1.2 Inter, "Segoe UI", sans-serif;
+  color: var(--spike-table-text-strong);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sci-colorbar__titles small {
+  font: 500 10px/1.2 ui-monospace, Consolas, monospace;
+  color: var(--spike-table-muted);
+  white-space: nowrap;
+}
+
+.sci-colorbar__toggle {
+  flex: none;
+  opacity: 0.78;
+}
+
+.sci-colorbar__toggle:hover,
+.sci-colorbar__toggle:focus-visible {
+  opacity: 1;
+}
+
+.sci-colorbar__ramp {
+  height: 10px;
+  width: 100%;
+  border-radius: 3px;
+  border: 1px solid var(--spike-table-border-strong);
+  background-color: var(--spike-table-toolbar);
+}
+
+.sci-colorbar__ticks {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 2px;
+  font: 500 10px/1.15 ui-monospace, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+  color: var(--spike-table-text);
+  text-shadow: 0 1px 2px var(--spike-table-surface);
+}
+
+.sci-colorbar__popover {
+  margin-top: 6px;
+  padding: 8px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  border: 1px solid var(--spike-table-border-strong);
+  border-radius: 6px;
+  background: var(--spike-table-toolbar);
+  box-shadow: var(--spike-popup-shadow);
+}
+
+.sci-colorbar__popover label {
+  display: grid;
+  gap: 2px;
+  font-size: 10px;
+  color: var(--spike-table-muted);
+}
+
+.sci-colorbar__popover select,
+.sci-colorbar__popover input {
+  height: 24px;
+  padding: 1px 5px;
+  border: 1px solid var(--spike-table-border);
+  border-radius: 4px;
+  color: var(--spike-table-text);
+  background: var(--spike-table-surface);
+  font: 500 11px/1.2 Inter, "Segoe UI", sans-serif;
+}
+
+.sci-colorbar__custom {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+/* Calm matte vertical-gradient backdrop tokens (Light / Dark Graphite / AMOLED). */
+.spike-backdrop-light {
+  background: linear-gradient(180deg, var(--spike-table-surface) 0%, var(--spike-table-toolbar) 100%);
+}
+
+.spike-backdrop-graphite {
+  background: linear-gradient(180deg, var(--spike-table-toolbar) 0%, var(--spike-table-surface) 100%);
+}
+
+.spike-backdrop-amoled {
+  background: linear-gradient(180deg, var(--spike-table-surface) 0%, var(--spike-table-surface) 100%);
+}

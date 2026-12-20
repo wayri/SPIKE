@@ -80,9 +80,8 @@ extension remains visible but cannot run until explicitly trusted for the
 session.
 
 See `../extensions/net-inventory` for a complete Python example.
-The bundled `../extensions/openems_suite` package shows a multi-workflow
-external solver integration for PI and SI. OpenEMS itself has no native thermal
-solver; its extension exposes no thermal contribution.
+External solver extensions (`gmsh_suite`, `elmer_suite`, `emerge_suite`,
+`optycal_suite`) isolate third-party runtimes behind separate subprocesses.
 
 ## External analysis round trip
 

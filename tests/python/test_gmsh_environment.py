@@ -1,4 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2026 Yawar B (wayri) and SPIKE contributors
 """Actual fresh isolated dependency checks and declared venv inheritance."""
 import json
 import os
@@ -28,11 +29,12 @@ class MesherEnvironmentTests(unittest.TestCase):
                 names = ('numpy',) if missing == 'scipy' else ('numpy', 'scipy') if missing == 'shapely' else ('numpy', 'scipy', 'shapely')
                 for name in names:
                     (packages/(name+'.py')).write_text('__version__="original-preflight-test-fixture"')
-                process = subprocess.run([str(executable), '-I', '-S', '-'], cwd=job, capture_output=True,
+                process = subprocess.run([str(executable), '-I', '-B', '-S', '-'], cwd=job, capture_output=True,
                     input=isolated_preflight_source(root, [packages]).encode(), timeout=30,
                     env={**os.environ, 'PYTHONPATH': str(poison)})
                 evidence = json.loads((job/'environment.json').read_text())
                 self.assertFalse(marker.exists(), 'Neither PYTHONPATH nor executable .pth is admitted')
+                self.assertTrue(evidence['dont_write_bytecode'])
                 if missing:
                     self.assertNotEqual(process.returncode, 0)
                     self.assertIn('GMSH_DEPENDENCY: '+missing, evidence['diagnostic'])
@@ -45,12 +47,13 @@ class MesherEnvironmentTests(unittest.TestCase):
         for admitted, expected in ((packages, 'passed'), ([], 'failed')):
             with self.subTest(expected=expected), tempfile.TemporaryDirectory() as directory:
                 code = isolated_preflight_source(root, admitted)
-                process = subprocess.run([str(executable), '-I', '-S', '-'], input=code.encode(),
+                process = subprocess.run([str(executable), '-I', '-B', '-S', '-'], input=code.encode(),
                                          cwd=directory, capture_output=True, timeout=30)
                 evidence = json.loads((Path(directory)/'environment.json').read_text())
                 self.assertEqual(evidence['status'], expected, process.stderr)
                 self.assertTrue(evidence['isolated'])
                 self.assertTrue(evidence['site_disabled'])
+                self.assertTrue(evidence['dont_write_bytecode'])
                 if expected == 'passed':
                     self.assertEqual(process.returncode, 0, process.stderr)
                     self.assertEqual(set(evidence['dependencies']), {'numpy', 'scipy', 'shapely'})
@@ -92,6 +95,11 @@ class MesherEnvironmentTests(unittest.TestCase):
             (base/'Lib'/'site-packages').mkdir(parents=True)
             (base/'python.exe').write_bytes(b'fixture')
             with patch.object(bridge.sys, 'platform', 'win32'), patch.object(bridge.sys, 'version_info', (3, 12)), \
+                 patch.object(bridge, '_active_gmsh_version', return_value='5.0.0'), \
+                 patch.object(bridge, '_local_appdata', return_value=root):
+                self.assertIsNone(bridge._interpreter())
+            with patch.object(bridge.sys, 'platform', 'win32'), patch.object(bridge.sys, 'version_info', (3, 12)), \
+                 patch.object(bridge, '_active_gmsh_version', return_value='4.15.2'), \
                  patch.object(bridge, '_local_appdata', return_value=root), \
                  patch.dict(bridge.os.environ, {'LOCALAPPDATA': str(root/'poisoned')}):
                 self.assertEqual(bridge._interpreter(), (base/'python.exe').resolve())

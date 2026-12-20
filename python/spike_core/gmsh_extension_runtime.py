@@ -1,16 +1,18 @@
 # SPDX-License-Identifier: Apache-2.0
+# Copyright (c) 2026 Yawar B (wayri) and SPIKE contributors
 """Fixed-code bridge from desktop Python to the pinned local OCC environment."""
 import json
 import os
 from pathlib import Path
 import sys
-import tempfile
 import subprocess
 
+from .runtime_locations import temporary_job_dir
 from .gmsh_extension_api import execute
 
 MAX_REQUEST = 64 * 1024**2
 MAX_RESULT = 8 * 1024**2
+MAX_CONTROL_RESULT = 8 * 1024**2
 
 
 def _local_appdata():
@@ -22,16 +24,42 @@ def _local_appdata():
     return Path(buffer.value)
 
 
+def _active_gmsh_version() -> str:
+    try:
+        from .gmsh_occ_runtime import verify_installation
+        return str(verify_installation().get('version', '')).strip()
+    except ValueError:
+        return ''
+
+
 def _interpreter():
     if sys.platform != 'win32':
-        raise ValueError('GMSH_RUNTIME: this development integration requires Windows CPython 3.11')
+        raise ValueError('GMSH_RUNTIME: this development integration requires Windows CPython >= 3.11')
+    version = _active_gmsh_version()
+    # Gmsh 5.0.0 runs directly in the active CPython >= 3.11 interpreter (e.g. .venv 3.12.9).
+    if (version.startswith('5.') or not version) and sys.version_info[:2] >= (3, 11) and not getattr(sys, 'frozen', False):
+        return None
     if sys.version_info[:2] == (3, 11) and not getattr(sys, 'frozen', False):
         return None
     base = _local_appdata() / 'Programs' / 'Python' / 'Python311'
     executable = base/'python.exe'
-    if not executable.is_file() or executable.is_symlink() or not (base/'Lib'/'site-packages').is_dir():
-        raise ValueError('GMSH_RUNTIME: install the supported local CPython 3.11 OCC dependencies; no interpreter was selected')
-    return executable.resolve()
+    if executable.is_file() and not executable.is_symlink() and (base/'Lib'/'site-packages').is_dir():
+        return executable.resolve()
+    if sys.version_info[:2] == (3, 12) and not getattr(sys, 'frozen', False):
+        return None
+    raise ValueError('GMSH_RUNTIME: install Gmsh 5.0.0 or the supported local CPython 3.11/3.12 OCC dependencies; no interpreter was selected')
+
+
+def _is_bulk_backed(result) -> bool:
+    data = result.get('data') if isinstance(result, dict) else None
+    if not isinstance(data, dict):
+        return False
+    mesh_result = data.get('mesh_result')
+    return bool(
+        data.get('bulk_artifacts')
+        or data.get('bulk_artifact')
+        or (isinstance(mesh_result, dict) and mesh_result.get('bulk_artifact'))
+    )
 
 
 def worker():
@@ -42,8 +70,9 @@ def worker():
     from .gmsh_occ_runtime import _unique
     result = execute(json.loads(path.read_bytes(), object_pairs_hook=_unique))
     encoded = json.dumps(result, allow_nan=False, separators=(',', ':')).encode()
-    if len(encoded) > MAX_RESULT:
-        raise ValueError('GMSH_RESULT: result exceeds 8 MiB; use a coarser mesh')
+    limit = MAX_CONTROL_RESULT if _is_bulk_backed(result) else MAX_RESULT
+    if len(encoded) > limit:
+        raise ValueError('GMSH_RESULT: result exceeds 8 MiB; use bulk_artifact handoff or coarser mesh')
     Path('result.tmp').write_bytes(encoded)
     os.replace('result.tmp', 'result.json')
 
@@ -63,15 +92,14 @@ def dispatch(request):
     from .gmsh_environment import isolated_preflight_source
     bootstrap = isolated_preflight_source(root, [packages]) + (
                  '\nfrom python.spike_core.gmsh_extension_runtime import worker\nworker()\n')
-    with tempfile.TemporaryDirectory(prefix='spike-gmsh-bridge-') as directory:
-        job = Path(directory)
+    with temporary_job_dir(prefix='spike-gmsh-bridge-') as job:
         (job/'request.json').write_bytes(payload)
         # Windows rejects this runtime's nested Job Objects. The fixed Python
         # bridge has a wall-clock bound; each native OCC child retains its own
         # existing memory/time/process Job limits. Killing this parent closes
         # its owned native Job handle (KILL_ON_JOB_CLOSE).
         with (job/'bridge.log').open('wb') as diagnostic:
-            process = subprocess.run([str(executable), '-I', '-S', '-'], cwd=job,
+            process = subprocess.run([str(executable), '-I', '-B', '-S', '-'], cwd=job,
                 input=bootstrap.encode(), timeout=900, stdout=diagnostic, stderr=subprocess.STDOUT,
                 shell=False, creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
         result_path = job/'result.json'

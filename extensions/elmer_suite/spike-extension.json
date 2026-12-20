@@ -1,0 +1,243 @@
+{
+  "contract": "spike/extension/v1",
+  "api_version": 1,
+  "id": "spike.elmer-suite",
+  "name": "Elmer FEM Suite",
+  "version": "0.2.0",
+  "provider": "SPIKE",
+  "description": "Separately installed Elmer FEM steady thermal and multiphysics workflows (Heat, Elasticity, Electrostatics, Magnetostatics, Thermoelastic) with D:-backed staging and executable SHA-256 pinning.",
+  "execution": "process",
+  "runtime": "python",
+  "entrypoint": "extension.py",
+  "state": "experimental",
+  "license": "Apache-2.0",
+  "bundled": true,
+  "permissions": [
+    "design.read",
+    "results.write"
+  ],
+  "limits": {
+    "timeout_seconds": 1800,
+    "max_result_bytes": 67108864,
+    "max_control_bytes": 8388608,
+    "max_bulk_bytes": 536870912
+  },
+  "ipc": {
+    "mode": "file_backed_binary",
+    "max_control_bytes": 8388608,
+    "max_bulk_bytes": 536870912,
+    "bulk_formats": [
+      "json",
+      "npz",
+      "vtu"
+    ]
+  },
+  "runtime_requirements": {
+    "engine_id": "external.elmer",
+    "shared_runtime_pool": "elmer"
+  },
+  "capabilities": [
+    "solid_thermal",
+    "volumetric_heat_source",
+    "robin_convection",
+    "linear_elasticity",
+    "thermoelastic",
+    "electrostatics",
+    "magnetostatics"
+  ],
+  "ui": {
+    "menu_bar": true,
+    "title_bar": true,
+    "menu_items": [
+      "elmer-probe",
+      "elmer-thermal-run",
+      "elmer-multiphysics-run"
+    ]
+  },
+  "contributes": {
+    "applications": [
+      {
+        "id": "elmer-probe",
+        "name": "Check Elmer FEM runtime",
+        "category": "Thermal",
+        "role": "solver",
+        "solver_domains": [
+          "thermal",
+          "mechanics",
+          "em"
+        ],
+        "output_contract": "spike/extension-result/v1",
+        "input_schema": {
+          "type": "object",
+          "additionalProperties": false
+        }
+      },
+      {
+        "id": "elmer-thermal-prepare",
+        "name": "Prepare Elmer thermal case",
+        "category": "Thermal",
+        "role": "solver",
+        "solver_domains": [
+          "thermal"
+        ],
+        "output_contract": "spike/extension-result/v1",
+        "input_schema": {
+          "type": "object",
+          "required": [
+            "request"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "request": {
+              "type": "object"
+            }
+          }
+        }
+      },
+      {
+        "id": "elmer-thermal-run",
+        "name": "Run Elmer thermal",
+        "category": "Thermal",
+        "role": "solver",
+        "solver_domains": [
+          "thermal"
+        ],
+        "output_contract": "spike/extension-result/v1",
+        "input_schema": {
+          "type": "object",
+          "required": [
+            "request",
+            "expected_executable_sha256"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "request": {
+              "type": "object"
+            },
+            "opt_in": {
+              "type": "boolean"
+            },
+            "expected_executable_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "timeout_seconds": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 120
+            }
+          }
+        },
+        "workspace_routes": [
+          {
+            "id": "elmer-thermal-workspace",
+            "workspace": "thermal",
+            "operation": "solve",
+            "label": "Elmer FEM steady thermal",
+            "setup_contribution_id": "elmer-thermal-prepare",
+            "model_status": "experimental",
+            "requires_board": false,
+            "role": "solver",
+            "solver_domains": [
+              "thermal"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "elmer-multiphysics-prepare",
+        "name": "Prepare Elmer multiphysics case",
+        "category": "Multiphysics",
+        "role": "solver",
+        "solver_domains": [
+          "thermal",
+          "mechanics",
+          "em"
+        ],
+        "output_contract": "spike/extension-result/v1",
+        "input_schema": {
+          "type": "object",
+          "required": [
+            "request"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "request": {
+              "type": "object"
+            }
+          }
+        }
+      },
+      {
+        "id": "elmer-multiphysics-run",
+        "name": "Run Elmer multiphysics",
+        "category": "Multiphysics",
+        "role": "solver",
+        "solver_domains": [
+          "thermal",
+          "mechanics",
+          "em"
+        ],
+        "output_contract": "spike/extension-result/v1",
+        "input_schema": {
+          "type": "object",
+          "required": [
+            "request",
+            "expected_executable_sha256"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "request": {
+              "type": "object"
+            },
+            "opt_in": {
+              "type": "boolean"
+            },
+            "expected_executable_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "timeout_seconds": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1800
+            },
+            "memory_limit_mb": {
+              "type": "integer",
+              "minimum": 256,
+              "maximum": 16384
+            }
+          }
+        },
+        "workspace_routes": [
+          {
+            "id": "elmer-mechanics-workspace",
+            "workspace": "mechanics",
+            "operation": "solve",
+            "label": "Elmer FEM linear elasticity",
+            "setup_contribution_id": "elmer-multiphysics-prepare",
+            "model_status": "experimental",
+            "requires_board": false,
+            "role": "solver",
+            "solver_domains": [
+              "mechanics"
+            ]
+          },
+          {
+            "id": "elmer-em-workspace",
+            "workspace": "em",
+            "operation": "solve",
+            "label": "Elmer FEM electrostatics / magnetostatics",
+            "setup_contribution_id": "elmer-multiphysics-prepare",
+            "model_status": "experimental",
+            "requires_board": false,
+            "role": "solver",
+            "solver_domains": [
+              "em"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

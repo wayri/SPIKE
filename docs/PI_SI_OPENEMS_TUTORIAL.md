@@ -174,7 +174,7 @@ distribution-owned location. See the [extension API](EXTENSION_ANALYSIS_API.md)
 for package and trust details.
 
 If the catalog is empty, click **Refresh**. This source checkout includes
-`extensions/openems_suite/spike-extension.json`; a package built without it
+`extensions/openems_suite/spike-extension.json` (retired in 0.5.0); a package built without it
 will not show OpenEMS Suite. For a separately obtained extension, place its
 package folder under the workspace `extensions` directory or set
 `SPIKE_EXTENSION_PATH` to the **parent directory** containing that folder,
@@ -329,7 +329,7 @@ meet that bar.
 | Symptom | Next check |
 | --- | --- |
 | Board imports but solve is blocked | Read Import Quality and the solver's exact geometry/stackup/port diagnostic. |
-| Extension absent | Confirm `extensions/openems_suite/spike-extension.json` is in the package; refresh catalog or add an external package root via `SPIKE_EXTENSION_PATH`. |
+| Extension absent | `extensions/openems_suite/` was retired in 0.5.0; add an external package root via `SPIKE_EXTENSION_PATH` if using a separately supplied extension. |
 | Extension visible but cannot run | Review state, permissions, and whether an unbundled package needs **Trust for session**. |
 | `installed_interface_missing` | Verify `CSXCAD_INSTALL_PATH`, matching Python wheels/DLLs, and `SPIKE_OPENEMS_PYTHON`; rerun native-object smoke checks. |
 | openEMS times out | Review generated mesh size and minimum cell spacing; preserve the failed case/log and reduce the case only with an explicit new assumption. |

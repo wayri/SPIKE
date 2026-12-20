@@ -2,7 +2,7 @@
   "name": "spike-desktop",
   "license": "Apache-2.0",
   "private": true,
-  "version": "0.4.0-alpha.1",
+  "version": "0.5.0",
   "type": "module",
   "scripts": {
     "test:workspace-intents": "node scripts/test-workspace-intents.mjs && node scripts/test-workspace-intent-review.mjs && node scripts/test-si-search-draft.mjs",
@@ -16,7 +16,6 @@
     "test:su2": "node scripts/test-su2-results.mjs && node scripts/test-extension-workspace.mjs",
     "test:assistant": "node scripts/test-assistant-chat.mjs && node scripts/test-assistant-assembly.mjs && node scripts/test-assistant-window.mjs",
     "test:parallel-pool": "node scripts/test-parallel-worker-panel.mjs",
-    "test:harness-engineering": "node scripts/test-harness-diagram.mjs && node scripts/test-assembly-harness-conductors.mjs && node scripts/test-harness-signal-panel.mjs && node scripts/test-harness-visualization.mjs && node scripts/test-harness-pi-panel-render.mjs && node scripts/test-connector-pin-editor.mjs",
     "test:pi-quick-tune": "node scripts/test-pi-quick-tune.mjs && node scripts/test-pi-quick-tune-bar.mjs",
     "test:pi-engineering-tools": "node scripts/test-smps-converter-panel.mjs && node scripts/test-pi-return-assistant.mjs && node scripts/test-capacitor-placement-panel.mjs && node scripts/test-pi-engineering-assistant-integration.mjs && node scripts/test-pwm-electrothermal-panel.mjs",
     "test:plot-interaction": "node scripts/test-plot-interaction.mjs && node scripts/test-plot-wheel-events.mjs && node scripts/test-report-plot-interaction.mjs",

@@ -446,6 +446,7 @@ class OdbImportTests(unittest.TestCase):
 
 
 class HarnessTests(unittest.TestCase):
+    @unittest.skip("harness-engine extension retired in SPIKE 0.5.0")
     def test_frozen_extension_host_dispatch_runs_the_extension_protocol(self):
         registry = ExtensionRegistry()
         registry.discover([ROOT / "extensions"], trusted_roots=[ROOT / "extensions"])
@@ -514,6 +515,7 @@ class HarnessTests(unittest.TestCase):
         data = harness(); data["wires"][0].pop("material")
         with self.assertRaisesRegex(ValueError, "unresolved"): compile_harness(data)
 
+    @unittest.skip("harness-engine extension retired in 0.5.0")
     def test_harness_extension_process(self):
         registry = ExtensionRegistry()
         registry.discover([ROOT / "extensions"], trusted_roots=[ROOT / "extensions"])

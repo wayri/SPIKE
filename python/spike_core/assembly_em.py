@@ -20,7 +20,7 @@ REQUEST_CONTRACT = 'spike/assembly-em-request/v1'
 
 
 def prepare_assembly_em(request):
-    from extensions.openems_suite.retained_volume_geometry import compile_retained_volume_geometry
+    raise ValueError("ASSEMBLY_EM_RETIRED: OpenEMS extension is not included in SPIKE 0.5.0; use EMerge.")
     if not isinstance(request,dict) or set(request)!={'contract','geometry','ports','settings'}:
         raise ValueError('ASSEMBLY_EM_FIELDS: contract, geometry, ports and settings required')
     limits=field_resource_limits(request['geometry'])
@@ -64,11 +64,7 @@ def prepare_assembly_em(request):
 
 
 def run_assembly_em(request, directory):
-    from extensions.openems_suite.retained_volume_geometry import emit_retained_volume_geometry
-    from extensions.openems_suite.retained_volume_driver import WORKER
-    from extensions.openems_suite.openems_mesh_policy import ACTUAL_GRID_POLICY_SOURCE
-    from extensions.openems_suite.engine import _run_isolated_python
-    from extensions.openems_suite.runtime import openems_python,openems_install_root
+    raise ValueError("ASSEMBLY_EM_RETIRED: OpenEMS extension is not included in SPIKE 0.5.0; use EMerge.")
     prepared=prepare_assembly_em(request)
     prepared['run_id']=uuid4().hex
     directory=Path(directory).resolve()

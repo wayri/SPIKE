@@ -2,7 +2,7 @@
   "contract": "spike/extension/v1", "api_version": 1,
   "id": "spike.mcad", "name": "MCAD Collaboration", "version": "0.1.0", "provider": "SPIKE",
   "description": "Export named STEP assemblies and a STEP/FreeCAD/BREP collaboration bundle with material and source metadata. Requires the optional FreeCAD runtime. Preview reports omitted geometry before export.",
-  "execution": "process", "runtime": "python", "entrypoint": "extension.py", "state": "experimental", "bundled": true,
+  "execution": "process", "runtime": "python", "entrypoint": "extension.py", "state": "experimental", "license": "Apache-2.0", "bundled": true,
   "permissions": ["design.read", "project.read", "harness.read"],
   "limits": {"timeout_seconds": 360, "max_result_bytes": 268435456},
   "contributes": {

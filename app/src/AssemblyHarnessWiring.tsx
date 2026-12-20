@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 import { useEffect, useMemo, useState } from "react";
-import HarnessDocumentEditor from "./HarnessDocumentEditor";
-import { ASSEMBLY_CONDUCTORS_KEY, assemblyHarnessDocument, retainAssemblyHarnessDocument, type AssemblyHarnessRow } from "./assemblyHarnessConductors";
+import { ASSEMBLY_CONDUCTORS_KEY, assemblyHarnessDocument, type AssemblyHarnessRow } from "./assemblyHarnessConductors";
 
 export default function AssemblyHarnessWiring({ rows, onChange }: { rows: AssemblyHarnessRow[]; onChange: (row: AssemblyHarnessRow) => void }) {
   const [selected, setSelected] = useState(rows[0]?.id ?? "");
@@ -22,9 +21,6 @@ export default function AssemblyHarnessWiring({ rows, onChange }: { rows: Assemb
     {resolved.error && row?.extensions?.[ASSEMBLY_CONDUCTORS_KEY] && <button className="spike-control--danger" onClick={() => {
       const extensions = { ...row.extensions }; delete extensions[ASSEMBLY_CONDUCTORS_KEY]; onChange({ ...row, extensions }); setError("");
     }}>Clear saved conductor metadata from draft</button>}
-    {resolved.document && row && <HarnessDocumentEditor key={row.id} value={resolved.document} onChange={next => {
-      try { onChange(retainAssemblyHarnessDocument(row, next)); setError(""); }
-      catch (reason) { setError(reason instanceof Error ? reason.message : String(reason)); }
-    }} />}
+    {resolved.document && row && <p role="status">Standalone harness editor is not included in SPIKE 0.5.0; saved pin-map records for {row.name || row.id} remain preserved.</p>}
   </details>;
 }
