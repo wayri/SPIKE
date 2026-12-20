@@ -1,5 +1,22 @@
 # SPIKE Release Notes
 
+## SPIKE desktop 0.5.3 — cross-platform Gmsh probe fix
+
+**Channel:** engineering preview (unsigned source preparation; not production
+or physics-signoff qualified). Knowledgeable human numerical and firmware review
+remains pending.
+
+- Switched `scripts/verify_extension_runtime.py` from `gmsh-probe` to the
+  pure-Python offline `gmsh-probe-v2` probe (verifies `"profiles"` presence on
+  Windows, Linux, macOS arm64, and macOS Intel without requiring a local Python
+  3.11 bridge).
+- Updated `python/spike_core/gmsh_extension_runtime.py` `dispatch()` so
+  `gmsh-probe` returns a structured offline `completed` result (`available:
+  false`) instead of an unhandled `ValueError` when `_interpreter()` finds no
+  compatible bridge runtime.
+- Carries forward the full `0.5.2` / `0.5.1` / `0.5.0` feature set and
+  PyInstaller hidden-import fixes.
+
 ## SPIKE desktop 0.5.2 — packaging verification fix
 
 **Channel:** engineering preview (unsigned source preparation; not production

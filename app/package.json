@@ -2,7 +2,7 @@
   "name": "spike-desktop",
   "license": "Apache-2.0",
   "private": true,
-  "version": "0.5.2",
+  "version": "0.5.3",
   "type": "module",
   "scripts": {
     "test:workspace-intents": "node scripts/test-workspace-intents.mjs && node scripts/test-workspace-intent-review.mjs && node scripts/test-si-search-draft.mjs",
