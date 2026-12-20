@@ -7,7 +7,7 @@
 <p align="center"><strong>Local-first PCB multiphysics from single board to coupled multi-board assembly: PI, SI, thermal, EM/RF, antennas, meshing, CLI, and MCP.</strong></p>
 
 <p align="center">
-  <a href="https://github.com/wayri/SPIKE/releases/tag/v0.5.5"><img height="32" alt="Release 0.5.5" src="https://img.shields.io/badge/release-0.5.5-16a6a1?style=for-the-badge"></a>
+  <a href="https://github.com/wayri/SPIKE/releases/tag/v0.5.6"><img height="32" alt="Release 0.5.6" src="https://img.shields.io/badge/release-0.5.6-16a6a1?style=for-the-badge"></a>
   <a href="https://github.com/wayri/SPIKE/actions"><img height="32" alt="Cross-platform CI" src="https://img.shields.io/badge/CI-Windows_Linux_macOS-238636?style=for-the-badge"></a>
   <a href="https://github.com/wayri/SPIKE/releases"><img height="32" alt="GitHub release asset downloads" src="https://img.shields.io/github/downloads/wayri/SPIKE/total?style=for-the-badge&amp;label=release%20downloads&amp;color=16a6a1"></a>
   <a href="https://discord.gg/UCmeR9ypzQ"><img height="32" alt="Discord community" src="https://img.shields.io/badge/community-Discord-5865F2?style=for-the-badge&amp;logo=discord&amp;logoColor=white"></a>
@@ -30,7 +30,7 @@ connector/harness analysis, native **`.spike` v3** packages, a **headless CLI**,
 **Model Context Protocol (MCP)** server.
 
 > [!WARNING]
-> **0.5.5 is an experimental engineering preview. Knowledgeable human numerical
+> **0.5.6 is an experimental engineering preview. Knowledgeable human numerical
 > and firmware review remains pending.** It is not a qualified, safety-assured,
 > or production engineering release. Publication does not qualify any method,
 > model, package, or result. Read the [release notes](RELEASE_NOTES.md),
@@ -54,25 +54,25 @@ Granular per-patch release history lives in [RELEASE_NOTES.md](RELEASE_NOTES.md)
 
 | Start here | Explore | Reference | Participate |
 | --- | --- | --- | --- |
-| [Download v0.5.5](#download-v055) | [Interface](#current-ui-and-navigation) | [Capabilities](#pcb-analysis-capabilities) | [Report an issue](https://github.com/wayri/SPIKE/issues) |
+| [Download v0.5.6](#download-v056) | [Interface](#current-ui-and-navigation) | [Capabilities](#pcb-analysis-capabilities) | [Report an issue](https://github.com/wayri/SPIKE/issues) |
 | [First workflow](#start-a-study) | [Analysis gallery](#analysis-gallery) | [Solver modules](#solver-modules-and-the-solver-suite) | [Contribute](CONTRIBUTING.md) |
 | [ESP32 walkthrough](docs/ESP32_QUICKSTART.md) | [`.spike` examples & benchmarks](#runnable-spike-v3-examples-and-public-benchmarks) | [CLI and MCP](#cli-mcp-and-documentation) | [Discord](https://discord.gg/UCmeR9ypzQ) |
 | [Release notes](RELEASE_NOTES.md) | [Headroom and limits](#part-limits-and-operating-headroom) | [Extensions](#extensions) | [License](#license) |
 
-## Download v0.5.5
+## Download v0.5.6
 
 Download the experimental preview package for your platform from
-[SPIKE releases](https://github.com/wayri/SPIKE/releases/tag/v0.5.5) and verify
+[SPIKE releases](https://github.com/wayri/SPIKE/releases/tag/v0.5.6) and verify
 its adjacent `.sha256` checksum. *(Verify the latest workflow run in [Actions](https://github.com/wayri/SPIKE/actions/workflows/release.yml) for publication status.)* Asset availability and CI
 success are packaging evidence, not numerical qualification or supported-platform
 acceptance.
 
 | Platform | Experimental package | SHA-256 |
 | --- | --- | --- |
-| Windows x64 | [**Download EXE**](https://github.com/wayri/SPIKE/releases/download/v0.5.5/SPIKE_0.5.5_x64-setup.exe) | [checksum](https://github.com/wayri/SPIKE/releases/download/v0.5.5/SPIKE_0.5.5_x64-setup.exe.sha256) |
-| Linux x86_64 | [**Download Flatpak**](https://github.com/wayri/SPIKE/releases/download/v0.5.5/SPIKE_0.5.5_linux-x86_64_EXPERIMENTAL.flatpak) | [checksum](https://github.com/wayri/SPIKE/releases/download/v0.5.5/SPIKE_0.5.5_linux-x86_64_EXPERIMENTAL.flatpak.sha256) |
-| macOS Apple silicon | [**Download DMG**](https://github.com/wayri/SPIKE/releases/download/v0.5.5/SPIKE_0.5.5_macos-arm64_EXPERIMENTAL.dmg) | [checksum](https://github.com/wayri/SPIKE/releases/download/v0.5.5/SPIKE_0.5.5_macos-arm64_EXPERIMENTAL.dmg.sha256) |
-| macOS Intel | [**Download DMG**](https://github.com/wayri/SPIKE/releases/download/v0.5.5/SPIKE_0.5.5_macos-x86_64_EXPERIMENTAL.dmg) | [checksum](https://github.com/wayri/SPIKE/releases/download/v0.5.5/SPIKE_0.5.5_macos-x86_64_EXPERIMENTAL.dmg.sha256) |
+| Windows x64 | [**Download EXE**](https://github.com/wayri/SPIKE/releases/download/v0.5.6/SPIKE_0.5.6_x64-setup.exe) | [checksum](https://github.com/wayri/SPIKE/releases/download/v0.5.6/SPIKE_0.5.6_x64-setup.exe.sha256) |
+| Linux x86_64 | [**Download Flatpak**](https://github.com/wayri/SPIKE/releases/download/v0.5.6/SPIKE_0.5.6_linux-x86_64_EXPERIMENTAL.flatpak) | [checksum](https://github.com/wayri/SPIKE/releases/download/v0.5.6/SPIKE_0.5.6_linux-x86_64_EXPERIMENTAL.flatpak.sha256) |
+| macOS Apple silicon | [**Download DMG**](https://github.com/wayri/SPIKE/releases/download/v0.5.6/SPIKE_0.5.6_macos-arm64_EXPERIMENTAL.dmg) | [checksum](https://github.com/wayri/SPIKE/releases/download/v0.5.6/SPIKE_0.5.6_macos-arm64_EXPERIMENTAL.dmg.sha256) |
+| macOS Intel | [**Download DMG**](https://github.com/wayri/SPIKE/releases/download/v0.5.6/SPIKE_0.5.6_macos-x86_64_EXPERIMENTAL.dmg) | [checksum](https://github.com/wayri/SPIKE/releases/download/v0.5.6/SPIKE_0.5.6_macos-x86_64_EXPERIMENTAL.dmg.sha256) |
 
 See [platform installation and CLI commands](docs/PLATFORM_PACKAGES.md).
 
@@ -112,6 +112,11 @@ citations and clean-room licensing: [examples/public_benchmarks/LICENSE.md](exam
 
 ## Current UI and navigation
 
+<p align="center">
+  <img src="app/public/help/v055/spike-workflow-demo.gif" alt="SPIKE 0.5.x end-to-end UI workflow capture: clean shell, ESP32 2D/3D import, orbit, menu, Ctrl+K search, SelectSearchLayer, Multi-board Auto-Link, and EMerge 3.0 gallery" width="900">
+</p>
+<p align="center"><em>9-frame animated workflow capture sequenced from real Chromium renders (no solver executed during capture; see <a href="app/public/help/v055/manifest.json">capture manifest</a>).</em></p>
+
 ![SPIKE navigation map showing the two command rows, contextual panels, and study loop](app/public/help/ui-current/navigation-map.svg)
 
 Clean mode keeps a global header plus document and assembly tabs. Open a domain
@@ -121,17 +126,25 @@ The [visual navigation guide](docs/UI_NAVIGATION.md) maps section ownership, men
 depth, keyboard navigation, and the import → setup → mesh → solve → results → save
 loop.
 
-| Actual development UI, 19 October 2026 | Actual command search, 19 October 2026 |
+| 3D Board Viewport + HUD | `Ctrl+K` Universal Command Search |
 | --- | --- |
-| ![Clean UI showing the public ESP32 board in the light viewport](app/public/help/ui-current/clean-viewport.jpg) | ![Universal command search showing PI suggestions](app/public/help/ui-current/universal-search.jpg) |
-| Imported geometry and component stand-ins; no analysis was executed. | Search suggestions only; no command or analysis was executed. |
+| ![Live ESP32 3D viewport capture with floating ViewportHudPill](app/public/help/v055/spike-v055-viewport.jpg) | ![Ctrl+K universal search popup filtering PI actions](app/public/help/v055/spike-v055-universal-search.jpg) |
+| Public `iot-esp-eth-ind.kicad_pcb` imported with stand-in 3D bodies; no solver run. | Search suggestions only; no command or analysis was executed. |
 
-These are actual local **browser development UI captures**, not mockups, solver
-results, native desktop acceptance captures, or packaged application evidence.
-They use the public ESP32 board recorded in the
-[capture manifest](app/public/help/ui-current/manifest.json). Graphite/Light
-workspace appearance and Graphite/Light/AMOLED viewport appearance are separate
-preferences.
+| Searchable Dropdown (`SelectSearchLayer`) | Multi-Board Auto-Link (`mezzanine_power_si.spike`) |
+| --- | --- |
+| ![SelectSearchLayer dropdown with 1px rounded borders and inset category pills](app/public/help/v055/spike-v055-select-search-crop.png) | ![Multi-Board Auto-Link proposals showing 94% match, Board-to-Board Mate, GND ok, and 10 pin pairs](app/public/help/v055/spike-v055-multiboard-autolink.jpg) |
+| Uniform 1px rounded borders and inset vertical category pills (`SelectSearchLayer.tsx` mounted in the desktop shell). | Unlinked connectors hydrated from `mezzanine_power_si.spike` after clicking **Auto-Link Boards** (`94%` local match, `4` exact + `6` normalized aliases). |
+
+| EMerge 3.0 Examples Gallery (`examples/emerge/gui_workflow/`) |
+| --- |
+| ![EMerge 3.0 examples gallery showing retained radiation sphere, radome cuts, and near-field plots](app/public/help/v055/spike-v055-emerge-examples.jpg) |
+| Retained solver plots from `examples/emerge/gui_workflow/` bundled under `app/public/help/emerge/`; unvalidated physical models, no new EM solve executed. |
+
+These are actual local **browser UI captures** (not mockups or new solver runs)
+recorded with SHA-256 digests and honest provenance notes in the
+[capture manifest](app/public/help/v055/manifest.json). Graphite/Light workspace
+appearance and Graphite/Light/AMOLED viewport appearance are separate preferences.
 
 The upgraded viewport (`ViewportVizController`, `elmerMultiFieldScene`,
 `ScientificColorbar`, `ViewportHudPill`) displays supplied cells, points,

@@ -1,5 +1,35 @@
 # SPIKE Release Notes
 
+## SPIKE desktop 0.5.6 — README visuals, workflow GIF, Help Center refresh & `SelectSearchLayer`
+
+**Channel:** engineering preview (unsigned source preparation; not production
+or physics-signoff qualified). Knowledgeable human numerical and firmware review
+remains pending.
+
+- **Verified UI visuals & animated workflow GIF (`app/public/help/v055/`):**
+  embedded `spike-workflow-demo.gif` (`9` frames, `960×570`) and fresh real
+  browser/component captures (`spike-v055-viewport`, `spike-v055-universal-search`,
+  `spike-v055-select-search-crop`, `spike-v055-multiboard-autolink`,
+  `spike-v055-emerge-examples`) with full provenance in
+  `app/public/help/v055/manifest.json` in both `README.md` and the in-app Help
+  Center.
+- **`/help/emerge/` production asset fix:** copied
+  `examples/emerge/gui_workflow/*.png` (`12` plots) into
+  `app/public/help/emerge/` so `EMergeExamples.tsx` plots render cleanly in
+  packaged builds.
+- **`SelectSearchLayer` mounted live:** promoted `app/src/SelectSearchLayer.tsx`,
+  `app/src/searchCategory.ts`, and `app/src/searchCategory.css` (Apache-2.0) and
+  mounted `<SelectSearchLayer />` in `app/src/App.tsx` alongside
+  `SelectSearchLayer.css`.
+- **In-app Help Center refresh & regenerated inventories:** updated
+  `HelpTopics.tsx`, `helpDemos.tsx`, `HelpCenter.tsx`, `AnalysisGuide.tsx`, and
+  `app/scripts/test-help-workflows.mjs` for `Elmer FEM & Gmsh 5.0.0`,
+  `EMerge 3.0.10 & Optycal 0.2.0`, `Multi-board Auto-Link`, `.spike` v3
+  packages, CLI/110-tool MCP/Antigravity plugin, and `WayriCAD Quick Suite`
+  matrix; regenerated `app/src/helpReference.generated.json` and
+  `app/src/helpControls.generated.json`.
+- Bumped package/UI/Tauri/Cargo/Python/CMake/plugin versions to `0.5.6`.
+
 ## SPIKE desktop 0.5.5 — macOS Intel Apple Clang + `libomp` release build fix
 
 **Channel:** engineering preview (unsigned source preparation; not production

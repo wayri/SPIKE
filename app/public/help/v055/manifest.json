@@ -1,0 +1,126 @@
+{
+  "artifact_class": "readme_and_help_visual_captures_not_new_solver_execution",
+  "captured_date": "2026-12-20",
+  "source_repo": "D:\\SPIKE",
+  "source_commit": "69405ff7 (Release 0.5.5)",
+  "disclosure": {
+    "spike-v055-viewport": "Live browser capture against D:\\SPIKE\\app\\dist after importing examples/esp32/source/iot-esp-eth-ind.kicad_pcb; procedural stand-in bodies, no solver executed.",
+    "spike-v055-universal-search": "Live browser capture of Ctrl+K UniversalSearch against D:\\SPIKE\\app\\dist with ESP32 board loaded; typed 'PI' without executing.",
+    "spike-v055-select-search": "Rendered using SelectSearchLayer.css + SelectSearchLayer.tsx (promoted and mounted in the desktop shell in v0.5.6).",
+    "spike-v055-multiboard-autolink": "Live Vite build of D:\\SPIKE\\app\\src\\AssemblyConnectorLinks.tsx hydrated with unlinked connectors from examples/packages/mezzanine_power_si.spike after clicking Auto-Link Boards (94% local match, 4 exact + 6 normalized net aliases, GND return ok).",
+    "spike-v055-emerge-examples": "Live Vite build of D:\\SPIKE\\app\\src\\EMergeExamples.tsx displaying retained solver plots from examples/emerge/gui_workflow/ (unvalidated physical models; no new EM solve executed).",
+    "spike-workflow-demo.gif": "Sequenced from the real Chromium captures above (9 frames, shared adaptive palette, loop=0, honest provenance labels). No fabricated solver fields."
+  },
+  "files": [
+    {
+      "file": "spike-v055-emerge-examples.jpg",
+      "bytes": 178718,
+      "dimensions": [
+        1280,
+        920
+      ],
+      "frames": 1,
+      "sha256": "c970add3f675cd4c2b724701f66196067e15d70034cc7f893138435db5e21f44"
+    },
+    {
+      "file": "spike-v055-emerge-examples.png",
+      "bytes": 136924,
+      "dimensions": [
+        1280,
+        920
+      ],
+      "frames": 1,
+      "sha256": "cc0909dfb9ac81f6a6e33a9795ff21f93351ffedf1a7e44b85af767d5097bcb9"
+    },
+    {
+      "file": "spike-v055-multiboard-autolink.jpg",
+      "bytes": 131974,
+      "dimensions": [
+        1280,
+        820
+      ],
+      "frames": 1,
+      "sha256": "dbd5970c84fbc426dd27fe38db3c9f68916aaef78f2d8b5ff51fad85404c7abf"
+    },
+    {
+      "file": "spike-v055-multiboard-autolink.png",
+      "bytes": 73605,
+      "dimensions": [
+        1280,
+        820
+      ],
+      "frames": 1,
+      "sha256": "fb11fb4372bf62ae6579d046260a1b44c88de7a60a6ba02b554a2b01871629ea"
+    },
+    {
+      "file": "spike-v055-select-search-crop.png",
+      "bytes": 27112,
+      "dimensions": [
+        440,
+        544
+      ],
+      "frames": 1,
+      "sha256": "87e41f24687b531b55f18fd6dca0aa5f5d4e000957bd52bf696660b2196b8dc9"
+    },
+    {
+      "file": "spike-v055-select-search.png",
+      "bytes": 40392,
+      "dimensions": [
+        1280,
+        760
+      ],
+      "frames": 1,
+      "sha256": "3a646c528a5cdeb4256069f330d6c9a7ef19713206f3191f607026709e0b10de"
+    },
+    {
+      "file": "spike-v055-universal-search.jpg",
+      "bytes": 72062,
+      "dimensions": [
+        1280,
+        760
+      ],
+      "frames": 1,
+      "sha256": "72508e387112d5ac8e556351b3f9cab1d9840c7a6df81fcea66502b1cb531d10"
+    },
+    {
+      "file": "spike-v055-universal-search.png",
+      "bytes": 108891,
+      "dimensions": [
+        1280,
+        760
+      ],
+      "frames": 1,
+      "sha256": "8403864492b8d291186bc3f2a949f5cea7ac5631dfd2b2dce3f4379d4db9f9c8"
+    },
+    {
+      "file": "spike-v055-viewport.jpg",
+      "bytes": 97920,
+      "dimensions": [
+        1280,
+        760
+      ],
+      "frames": 1,
+      "sha256": "de0c0c5234c51f48859db3c65ff24e7ed1906067b82abe4f238c1764605054cd"
+    },
+    {
+      "file": "spike-v055-viewport.png",
+      "bytes": 183503,
+      "dimensions": [
+        1280,
+        760
+      ],
+      "frames": 1,
+      "sha256": "88d2b450e57411bec3eda0f4ba2d8d3f508aedb29abed4875798f5e712b80b40"
+    },
+    {
+      "file": "spike-workflow-demo.gif",
+      "bytes": 821479,
+      "dimensions": [
+        960,
+        570
+      ],
+      "frames": 9,
+      "sha256": "4947f1d2f46a5da0e5c90364d3fbc1552024aaa0743bf349256ded46f2275118"
+    }
+  ]
+}

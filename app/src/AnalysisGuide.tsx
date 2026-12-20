@@ -1,47 +1,93 @@
 // SPDX-License-Identifier: Apache-2.0
+// Copyright (c) 2026 Yawar B (wayri) and SPIKE contributors
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, CircleHelp, Focus, X } from "./icons";
 import { usePanelPresentation } from "./panelPresentation";
 import "./AnalysisGuide.css";
 
 export type GuideDestination = "board-import" | "emerge" | "emerge-emi" | "emerge-em-result" | "pi" | "si" | "emi" | "thermal" | "circuit" | "results";
-type GuideFlow = "emerge-si" | "emerge-radiation" | "pi" | "pi-peec" | "si" | "emi" | "thermal" | "thermal-board" | "circuit";
-type GuideStep = {
-  title: string;
-  instruction: string;
-  destination?: GuideDestination;
-  selectors: string[];
-  optional?: boolean;
-};
+type GuideFlow = "elmer-gmsh" | "emerge-si" | "emerge-radiation" | "multiboard-autolink" | "pi" | "pi-peec" | "si" | "emi" | "thermal" | "thermal-board" | "circuit";
+type GuideStep = { title: string; instruction: string; destination?: GuideDestination; selectors: string[]; optional?: boolean };
 
 const importStep: GuideStep = {
-  title: "Import a board",
-  instruction: "Use Import to load a KiCad board. Inspect the imported stackup and any validation issues before configuring an analysis.",
+  title: "Import a board or open a .spike v3 example",
+  instruction: "Use Import to load a KiCad/IPC-2581/ODB++ board or open a package from examples/packages/. Inspect the stackup and validation warnings first.",
   destination: "board-import",
   selectors: ['[data-guide="board-import"]', '.ribbon-home .tool[title="Import"]', '.ribbon-tools .tool[title="Import"]'],
 };
 
 const resultStep: GuideStep = {
   title: "Inspect the result",
-  instruction: "Open the result view and inspect plots, warnings, model status, and run details. A visible curve alone does not establish solver validation.",
+  instruction: "Review returned plots, units, model status, residuals, and warnings. A visible curve alone does not establish solver validation.",
   destination: "results",
   selectors: ['[data-guide="emerge-result"]', '.result-visualizer', '[data-guide="results"]', '.extension-output'],
   optional: true,
 };
 
 const flows: Record<GuideFlow, { label: string; capability: string; next: string; steps: GuideStep[] }> = {
+  "elmer-gmsh": {
+    label: "Elmer FEM & Gmsh 5.0.0 (opt-in)",
+    capability: "Requires user-installed Gmsh 5.0.0 (or 4.15.2) and SHA-256-pinned ElmerSolver. Supports steady thermal (q / rho), elasticity, electrostatics, and magnetostatics via SIF/VTU.",
+    next: "Inspect returned VTU field ranges, heat/force balance, and mesh refinement sensitivity; keep external-engine versions recorded.",
+    steps: [importStep, {
+      title: "Verify Gmsh & Elmer runtimes",
+      instruction: "Open Settings → External engines and confirm offline probe readiness for Gmsh 5.0.0/4.15.2 and ElmerSolver.",
+      destination: "thermal",
+      selectors: ['[data-guide="thermal-setup"]', '.ribbon-thermal'],
+      optional: true,
+    }, {
+      title: "Generate tetrahedral OCC volume mesh",
+      instruction: "Assign reviewed layer and solid material properties, set refinement limits, and emit MSH 4.2 tetra volumes.",
+      destination: "thermal",
+      selectors: ['[data-guide="thermal-run"]'],
+      optional: true,
+    }, {
+      title: "Run Elmer FEM case",
+      instruction: "Review SIF boundaries (heat sources, contacts, convection, fixed faces) and execute ElmerSolver. Results return via vtu_field_bridge.",
+      destination: "thermal",
+      selectors: ['[data-guide="thermal-run"]'],
+      optional: true,
+    }, resultStep],
+  },
+  "multiboard-autolink": {
+    label: "Multi-board Auto-Link & harness",
+    capability: "Scores cross-board pairs by 3D proximity, pin count, and normalized nets (5V/3V3/GND/SPI/I2C/UART/CAN/diff pairs). User review is required before saving.",
+    next: "Save boards and links into the .spike v3 package before running coupled multi-board PI, SI, thermal, or EM studies.",
+    steps: [{
+      title: "Load two or more board occurrences",
+      instruction: "Open Multi-board workspace (or mezzanine_power_si.spike / harness_power_si.spike from examples/packages/).",
+      destination: "board-import",
+      selectors: ['[data-guide="board-import"]'],
+      optional: true,
+    }, {
+      title: "Run Auto-Link Boards",
+      instruction: "Open Connector links or Link Manager and click Auto-Link Boards. Inspect confidence %, Mate vs Harness badge, and GND return check.",
+      selectors: ['.connector-link-autolink-btn', '.connector-graph-autolink-btn'],
+      optional: true,
+    }, {
+      title: "Review pin mapping & presets",
+      instruction: "Choose Auto by net, Straight 1→1, Reversed 1→N, or Custom, swap pins if needed, and pick a preset (22/24 AWG, 10/25 mΩ, Z₀ = 50/90/100 Ω).",
+      selectors: ['.connector-autolink-panel', '.connector-graph-autolink-panel'],
+      optional: true,
+    }, {
+      title: "Apply & save",
+      instruction: "Click Apply Selected / Apply All, then Save boards and links.",
+      selectors: ['.connector-autolink-actions button.primary'],
+      optional: true,
+    }],
+  },
   "emerge-si": {
-    label: "HF / SI EMerge S-parameters",
+    label: "HF / SI EMerge 3.0 S-parameters",
     capability: "EMerge is optional. SPIKE enables its S-parameter route only when the trusted runtime probe reports si_s_parameters; imported-board results remain unvalidated.",
-    next: "Compare the selected frequency traces and port definitions with the setup; keep the reported model status and warnings with exports.",
+    next: "Compare selected frequency traces and port definitions with the setup; retain model status and warnings with exports.",
     steps: [importStep, {
       title: "Open HF / SI",
-      instruction: "Open HF / SI. The S-parameter solver selector controls only S-parameters and Ports; impedance, crosstalk, eye, PAM4, protocol suites, and Touchstone keep their internal paths.",
+      instruction: "Open HF / SI. The S-parameter solver selector controls S-parameters and Ports; impedance, crosstalk, eye, and Touchstone keep internal paths.",
       destination: "si",
       selectors: ['[data-guide="si-setup"]'],
     }, {
       title: "Check and select EMerge",
-      instruction: "Use Check Emerge when needed. Select EMerge only after the trusted runtime probe reports si_s_parameters. If EMerge remains unavailable, keep SPIKE internal selected and inspect the extension/runtime status.",
+      instruction: "Use Check Emerge when needed. Select EMerge only after the trusted runtime probe reports si_s_parameters.",
       destination: "si",
       selectors: ['[data-guide="si-sparameter-solver"]', '[data-guide="si-check-emerge"]'],
     }, {
@@ -50,129 +96,107 @@ const flows: Record<GuideFlow, { label: string; capability: string; next: string
       destination: "si",
       selectors: ['[data-guide="si-sparameters"]', '[data-guide="si-ports"]'],
     }, {
-      title: "Set nets and ports",
-      instruction: "Choose the signal and return nets, then aligned signal/return pads. Add the receive pair for a two-port solve.",
+      title: "Set nets, ports, sweep & mesh",
+      instruction: "Choose signal and return nets, aligned pads, frequency range, sample count, and mesh resolution.",
       destination: "si",
-      selectors: ['[data-guide="emerge-emi-setup"]'],
-    }, {
-      title: "Set sweep and mesh",
-      instruction: "Enter start/stop frequency, sample count, and mesh resolution. Check the board geometry limits shown in the EMerge setup.",
-      destination: "si",
-      selectors: ['[data-guide="emerge-frequency"]'],
+      selectors: ['[data-guide="emerge-emi-setup"]', '[data-guide="emerge-frequency"]'],
     }, {
       title: "Run S-parameters",
-      instruction: "Review the setup, then click Run beside EMerge SI/S-parameters. The guide highlights the button but will not start the solver for you.",
+      instruction: "Review setup, then click Run beside EMerge SI/S-parameters.",
       destination: "si",
       selectors: ['[data-guide="emerge-si-run"]'],
     }, { ...resultStep, destination: "si", selectors: ['[data-guide="emerge-si-result"]'] }],
   },
   "emerge-radiation": {
-    label: "EMerge radiation",
-    capability: "External EMerge: the installed runtime must expose the radiation contribution. Relative patterns do not establish EMI compliance.",
-    next: "Inspect the 3D pattern and angular cuts at the requested frequency, then review units, normalization and solver warnings.",
+    label: "EMerge 3.0 & Optycal radiation",
+    capability: "External EMerge 3.0.10 (+ optional Optycal 0.2.0 PEC structural scattering). Relative patterns do not establish calibrated gain or EMI compliance.",
+    next: "Inspect the 3D pattern, angular principal cuts, S11, and optional dielectric/PEC scattering warnings.",
     steps: [importStep, {
       title: "Open EMerge in EM",
-      instruction: "Open EM → EMerge. Check the runtime probe and the radiation capability before setup.",
+      instruction: "Open EM → EMerge. Browse EMergeExamples for retained radiation, radome, and near-field studies.",
       destination: "emerge-emi",
       selectors: ['[data-guide="emerge-emi-setup"]', '.tool[title="EMerge"]'],
     }, {
-      title: "Set geometry and ports",
-      instruction: "Select the board signal/return nets and aligned pads, then set the frequency sweep and mesh resolution.",
+      title: "Set geometry, ports & optional radome",
+      instruction: "Select signal/return nets and pads, sweep frequency, and optionally add a dielectric radome cover or Optycal PEC obstacle.",
       destination: "emerge-emi",
-      selectors: ['[data-guide="emerge-emi-setup"]'],
-    }, {
-      title: "Add a dielectric cover (optional)",
-      instruction: "For a radome comparison, first solve the bare antenna. Then enable the dielectric cover, set its gap, dimensions and relative permittivity, and run the same sweep again.",
-      destination: "emerge-emi",
-      selectors: ['[data-guide="emerge-radome"]'],
-      optional: true,
+      selectors: ['[data-guide="emerge-emi-setup"]', '[data-guide="emerge-radome"]'],
     }, {
       title: "Check runtime",
-      instruction: "Click Check EMerge runtime and confirm the selected interpreter reports radiation_pattern. This does not start the solver.",
+      instruction: "Click Check EMerge runtime and confirm the selected interpreter reports radiation_pattern.",
       destination: "emerge-emi",
       selectors: ['[data-guide="emerge-emi-probe"]'],
     }, {
       title: "Run radiation analysis",
-      instruction: "Click Run beside EMerge radiation when ready. The guide will not click Run or change solver parameters.",
+      instruction: "Click Run beside EMerge radiation when ready. The guide never clicks Run automatically.",
       destination: "emerge-emi",
       selectors: ['[data-guide="emerge-emi-run-radiation"]'],
     }, {
       ...resultStep,
       destination: "emerge-em-result",
       selectors: ['[data-guide="emerge-em-result"]'],
-      instruction: "Inspect solved and display-interpolated 3D patterns, angular plots, and the chamber overlay. The bench visibility control changes only the view. Review units, model status, warnings, and run settings; relative patterns are not an EMI compliance prediction.",
+      instruction: "Inspect 3D patterns, angular cuts, and chamber overlay. Relative patterns are not an EMI compliance prediction.",
     }],
   },
   pi: {
     label: "SPIKE copper DC / PI",
-    capability: "SPIKE Copper Geometry DC solves an approximate resistive network over tracks, vias, pads and copper zones. Zone results need mesh convergence review.",
-    next: "Compare source-to-load voltage drop and current density against your limits; refine the copper-zone mesh where the result is sensitive.",
+    capability: "SPIKE Copper Geometry DC solves an approximate resistive network over tracks, vias, pads, and zones. Zone results require convergence review.",
+    next: "Compare voltage drop and current density against limits; refine zone meshes where sensitive.",
     steps: [importStep, {
       title: "Choose copper DC",
-      instruction: "Open PI → DC drop. Check that SPIKE Copper Geometry DC is selected in the setup; this is the approximate board DC path.",
+      instruction: "Open PI → DC drop and verify SPIKE Copper Geometry DC is selected.",
       destination: "pi",
       selectors: ['[data-guide="pi-analysis"]', '.tool[title="DC drop"]'],
     }, {
-      title: "Configure sources and loads",
-      instruction: "Select the nets, source and load terminals, stackup, and analysis limits. Review validation issues before running.",
+      title: "Configure sources, loads & returns",
+      instruction: "Select power/return nets, exact anchors, stackup, and limits.",
       destination: "pi",
       selectors: ['[data-guide="pi-setup"]', '.pi-run-dialog'],
     }, {
       title: "Run PI",
-      instruction: "Click Run PI once terminals, solver eligibility and warnings are reviewed. The guide never executes an analysis automatically.",
+      instruction: "Click Run PI after reviewing preflight warnings.",
       destination: "pi",
       selectors: ['[data-guide="pi-run"]', '.tool[title="Run PI"]'],
     }, resultStep],
   },
   "pi-peec": {
     label: "SPIKE PEEC AC / transient",
-    capability: "Native PEEC AC/RLCG and geometry transient are experimental and approximate; they are not calibrated SI S-parameters or full-wave radiation.",
-    next: "Check passivity, energy or convergence diagnostics and compare a simpler DC result or an independent reference before using the waveform or impedance.",
+    capability: "Native PEEC AC/RLCG and transient modes are experimental and approximate.",
+    next: "Check passivity, energy conservation, and convergence diagnostics against a DC or analytical reference.",
     steps: [importStep, {
-      title: "Choose the PEEC workflow",
-      instruction: "Open PI → AC sweep or Transient. The selected native PEEC solver must be present in the packaged worker.",
+      title: "Choose PEEC workflow",
+      instruction: "Open PI → AC sweep or Transient.",
       destination: "pi",
       selectors: ['.tool[title="AC sweep"]', '.tool[title="Transient"]'],
     }, {
-      title: "Review model and limits",
-      instruction: "Set terminals, excitation, frequency or time range, stackup, mesh and resource limits. Confirm the solver catalog marks this exact workflow eligible.",
+      title: "Review model & limits",
+      instruction: "Set terminals, excitation, frequency/time grid, and memory budget.",
       destination: "pi",
       selectors: ['[data-guide="pi-setup"]', '.pi-run-dialog'],
     }, {
       title: "Run experimental PEEC",
-      instruction: "Run only after the setup accepts the selected native PEEC mode. Treat driving-point RLCG and transient fields as approximate.",
+      instruction: "Start Run only after eligibility checks pass.",
       destination: "pi",
       selectors: ['.tool[title="Run PI"]'],
     }, resultStep],
   },
   si: {
     label: "HF / SI SPIKE internal",
-    capability: "Internal geometry-derived SI supports bounded simple channel and coupled-pair cases experimentally. Arbitrary PCB S-parameter extraction is not validated.",
-    next: "Check reference path and geometry assumptions, then inspect passivity, port matching and convergence before comparing Touchstone or measured data.",
+    capability: "Internal geometry-derived SI supports bounded channel and coupled-pair studies experimentally. SPIKE internal is the default.",
+    next: "Check reference paths, passivity, reciprocity, and port matching before comparing Touchstone or measured data.",
     steps: [importStep, {
-      title: "Open HF / SI",
-      instruction: "Open HF / SI and keep SPIKE internal selected for its bounded channel workflows.",
+      title: "Keep SPIKE internal selected",
+      instruction: "Open HF / SI and confirm SPIKE internal is selected in the S-parameter solver selector.",
       destination: "si",
-      selectors: ['[data-guide="si-setup"]'],
-    }, {
-      title: "Choose SPIKE internal",
-      instruction: "The S-parameter solver selector affects only S-parameters and Ports. SPIKE internal is the default; EMerge becomes selectable only after a trusted probe reports si_s_parameters.",
-      destination: "si",
-      selectors: ['[data-guide="si-sparameter-solver"]'],
+      selectors: ['[data-guide="si-setup"]', '[data-guide="si-sparameter-solver"]'],
     }, {
       title: "Choose an SI analysis",
-      instruction: "Select the impedance, S-parameter, coupling, or channel workflow you need. SPIKE internal S-parameters and Ports open the internal workbench.",
+      instruction: "Open impedance, S-parameters, NEXT/FEXT, eye, or Touchstone workflows.",
       destination: "si",
       selectors: ['[data-guide="si-sparameters"]'],
     }, {
-      title: "Configure the channel",
-      instruction: "Select nets, ports, stackup, and analysis settings. Check the workbench for capability and validity warnings.",
-      destination: "si",
-      selectors: ['[data-guide="si-setup"]', '.floating-panel:has([data-guide="si-run"])'],
-      optional: true,
-    }, {
-      title: "Run the supported analysis",
-      instruction: "Use the workbench Run button only when it reports a supported setup. No solve is started by this guide.",
+      title: "Run supported channel",
+      instruction: "Configure endpoints and click Run when preflight reports a supported setup.",
       destination: "si",
       selectors: ['[data-guide="si-run"]'],
       optional: true,
@@ -180,22 +204,16 @@ const flows: Record<GuideFlow, { label: string; capability: string; next: string
   },
   emi: {
     label: "SPIKE EMI screening",
-    capability: "Built-in EMI screening is a risk estimate. SPIKE has no packaged general 3D full-wave solver or compliance prediction.",
-    next: "Review the flagged nets and return paths; use a qualified external field workflow and measurements when an emission level matters.",
+    capability: "Built-in EMI screening is a prioritization risk estimate, not a full-wave compliance solver.",
+    next: "Review flagged loops and return discontinuities; use opt-in EMerge/Optycal or lab measurements for emission levels.",
     steps: [importStep, {
-      title: "Open EM setup",
-      instruction: "Open EM and configure domains, nets, ports, excitation, and measurement settings.",
+      title: "Open EM setup & run preflight",
+      instruction: "Select candidate/return nets and enter traceable dV/dt, dI/dt, and loop parameters.",
       destination: "emi",
-      selectors: ['[data-guide="emi-setup"]', '.ribbon-emi'],
+      selectors: ['[data-guide="emi-setup"]', '[data-guide="emi-preflight"]', '.ribbon-emi'],
     }, {
-      title: "Run preflight",
-      instruction: "Check the preflight issues and solver capability before asking for a full-wave or screening run.",
-      destination: "emi",
-      selectors: ['[data-guide="emi-preflight"]'],
-      optional: true,
-    }, {
-      title: "Run available analysis",
-      instruction: "Run the available risk screen after reviewing its inputs and limitations. Full-wave Run solver requires a separately qualified external engine.",
+      title: "Run risk screen",
+      instruction: "Inspect relative risk rankings and warnings.",
       destination: "emi",
       selectors: ['[data-guide="emi-run"]', '.tool[title="Risk screen"]'],
       optional: true,
@@ -203,22 +221,16 @@ const flows: Record<GuideFlow, { label: string; capability: string; next: string
   },
   thermal: {
     label: "SPIKE object thermal",
-    capability: "Built-in steady/transient object thermal is an approximate lumped network with explicit power and heat paths; it is not a spatial board temperature field.",
-    next: "Inspect each object peak and time history, then check heat balance and the assumed resistance and capacity values.",
+    capability: "Built-in steady/transient object thermal is a lumped RC estimate, not a spatial temperature field.",
+    next: "Inspect object peaks, transient histories, and energy balance; escalate to Elmer FEM for solid 3D conduction.",
     steps: [importStep, {
-      title: "Open thermal setup",
-      instruction: "Open Thermal and review stackup, components, heat sources, and ambient conditions.",
+      title: "Open Thermal setup",
+      instruction: "Assign component power W, Rth K/W, heat capacity J/K, and ambient conditions.",
       destination: "thermal",
       selectors: ['[data-guide="thermal-setup"]', '.ribbon-thermal'],
     }, {
-      title: "Review the thermal model",
-      instruction: "Choose the supported steady or transient workflow and inspect its stated geometry and material assumptions.",
-      destination: "thermal",
-      selectors: ['[data-guide="thermal-run"]'],
-      optional: true,
-    }, {
       title: "Run thermal analysis",
-      instruction: "Start the thermal run only after checking inputs and warnings. The guide does not start it automatically.",
+      instruction: "Click Run after verifying explicit heat paths.",
       destination: "thermal",
       selectors: ['[data-guide="thermal-run"]'],
       optional: true,
@@ -226,42 +238,32 @@ const flows: Record<GuideFlow, { label: string; capability: string; next: string
   },
   "thermal-board": {
     label: "SPIKE board thermal",
-    capability: "Built-in board thermal uses an approximate 2D plate or layered stack grid. It does not resolve package blocks, airflow or CFD.",
-    next: "Inspect layer maps and heat balance, then vary mesh and uncertain material or boundary inputs to see how the peak temperature changes.",
+    capability: "Approximate 2D plate or layered stack grid. Use Elmer FEM for 3D solid conduction.",
+    next: "Inspect layer maps and sensitivity to conductivity, mesh, and convection coefficients.",
     steps: [importStep, {
       title: "Open board thermal",
-      instruction: "Open Thermal and find the 2D/layered board thermal section. Layered mode needs a complete physical stackup.",
+      instruction: "Choose plate or layered mode with a complete physical stackup.",
       destination: "thermal",
       selectors: ['[data-guide="thermal-board-setup"]', '.board-thermal-section'],
     }, {
-      title: "Set board assumptions",
-      instruction: "Choose plate or layered mode and enter power, conductivity and boundary conditions. Imported copper coverage does not supply missing thermal properties.",
-      destination: "thermal",
-      selectors: ['.board-thermal-section .board-thermal-settings'],
-    }, {
       title: "Run board thermal",
-      instruction: "Review the input warnings, then run the approximate board model.",
+      instruction: "Review input warnings and start the approximate model.",
       destination: "thermal",
       selectors: ['[data-guide="thermal-board-run"]', '.board-thermal-section .run-btn'],
     }, { ...resultStep, destination: "thermal", selectors: ['.board-thermal-section .thermal-validation.valid'] }],
   },
   circuit: {
-    label: "SPIKE native circuit MNA",
-    capability: "The native MNA workspace accepts reviewed explicit linear R/L/C circuits and sources. PEEC coupling and the owned SPIKES route remain experimental.",
-    next: "Review the composed netlist, model status and waveforms; verify element values and node mapping against a known circuit case.",
+    label: "SPIKE native circuit MNA / ngspice",
+    capability: "Accepts reviewed explicit linear R/L/C circuits (MNA) or isolated ngspice netlists.",
+    next: "Review element values, node bindings, waveforms, and diagnostics.",
     steps: [importStep, {
-      title: "Open the circuit workspace",
-      instruction: "Open PI → SPICE models. The native MNA route needs an explicitly composed and validated circuit.",
+      title: "Open circuit workspace",
+      instruction: "Assign models and nodes, then Compose & validate.",
       destination: "circuit",
-      selectors: ['[data-guide="circuit-workspace"]', '.spice-workbench'],
+      selectors: ['[data-guide="circuit-workspace"]', '[data-guide="circuit-compose"]', '.spice-workbench'],
     }, {
-      title: "Compose and validate",
-      instruction: "Assign models and nodes, open Run, select SPIKE native MNA (linear), then Compose & validate. Resolve blocking diagnostics.",
-      destination: "circuit",
-      selectors: ['[data-guide="circuit-compose"]', '.spice-run-controls'],
-    }, {
-      title: "Run the circuit",
-      instruction: "Start the native circuit run only after the composed workspace passes validation. This does not infer a whole-board circuit automatically.",
+      title: "Run circuit",
+      instruction: "Execute only after validation passes.",
       destination: "circuit",
       selectors: ['[data-guide="circuit-run"]', '.spice-workbench footer .run-btn'],
     }, resultStep],
@@ -279,19 +281,16 @@ function findTarget(selectors: string[], ownerDocument: Document, ownerWindow: W
     try {
       const target = [...ownerDocument.querySelectorAll<HTMLElement>(selector)].find(element => visible(element, ownerWindow));
       if (target) return target;
-    } catch { /* An unsupported fallback selector is ignored. */ }
+    } catch { /* Ignore unsupported fallback selector. */ }
   }
   return null;
 }
 
 export default function AnalysisGuide({ boardLoaded, resultAvailable, onNavigate, onClose }: {
-  boardLoaded: boolean;
-  resultAvailable: boolean;
-  onNavigate: (destination: GuideDestination) => void;
-  onClose: () => void;
+  boardLoaded: boolean; resultAvailable: boolean; onNavigate: (destination: GuideDestination) => void; onClose: () => void;
 }) {
   const { ownerDocument, ownerWindow, detached } = usePanelPresentation();
-  const [flow, setFlow] = useState<GuideFlow>("emerge-si");
+  const [flow, setFlow] = useState<GuideFlow>("elmer-gmsh");
   const [index, setIndex] = useState(0);
   const [target, setTarget] = useState<HTMLElement | null>(null);
   const [pulse, setPulse] = useState(0);
@@ -302,17 +301,15 @@ export default function AnalysisGuide({ boardLoaded, resultAvailable, onNavigate
   const completed = useMemo(() => index === 0 && boardLoaded, [boardLoaded, index]);
   const recommendation = detached
     ? "Dock the guide to highlight and focus controls in the SPIKE workspace."
-    : !boardLoaded
-    ? "Import a board, then check its stackup and validation issues."
-    : !target && !step.optional
-      ? "Open the indicated workspace or setup panel, then use Find control. If the control remains absent, check runtime availability."
-      : index < workflow.steps.length - 1
-        ? `Continue with “${workflow.steps[index + 1].title}” after reviewing this step.`
-        : `For this workflow's result: ${workflow.next}`;
+    : !boardLoaded ? "Import a board, then check its stackup and validation issues."
+      : !target && !step.optional ? "Open the indicated workspace or setup panel, then use Find control."
+        : index < workflow.steps.length - 1 ? `Continue with “${workflow.steps[index + 1].title}” after reviewing this step.`
+          : `For this workflow's result: ${workflow.next}`;
 
   useEffect(() => {
     if (step.destination) navigateRef.current(step.destination);
-    const doc = ownerDocument, view = ownerWindow; if (!doc || !view || detached) { setTarget(null); return; }
+    const doc = ownerDocument, view = ownerWindow;
+    if (!doc || !view || detached) { setTarget(null); return; }
     const realm = view as Window & typeof globalThis;
     let highlighted: HTMLElement | null = null;
     let initialized = false;
@@ -330,11 +327,7 @@ export default function AnalysisGuide({ boardLoaded, resultAvailable, onNavigate
     const observer = realm.MutationObserver ? new realm.MutationObserver(update) : null;
     observer?.observe(doc.body, { childList: true, subtree: true });
     update();
-    return () => {
-      realm.cancelAnimationFrame(frame);
-      observer?.disconnect();
-      highlighted?.classList.remove("analysis-guide-highlight");
-    };
+    return () => { realm.cancelAnimationFrame(frame); observer?.disconnect(); highlighted?.classList.remove("analysis-guide-highlight"); };
   }, [ownerDocument, ownerWindow, detached, flow, index, step]);
 
   const findControl = () => {
@@ -343,8 +336,7 @@ export default function AnalysisGuide({ boardLoaded, resultAvailable, onNavigate
     const next = findTarget(step.selectors, ownerDocument, ownerWindow);
     if (!next) { setTarget(null); return; }
     next.scrollIntoView({ block: "center", inline: "nearest", behavior: "smooth" });
-    const focusable = next.matches("button, input, select, textarea, [tabindex]")
-      ? next : next.querySelector<HTMLElement>("button, input, select, textarea, [tabindex]");
+    const focusable = next.matches("button, input, select, textarea, [tabindex]") ? next : next.querySelector<HTMLElement>("button, input, select, textarea, [tabindex]");
     focusable?.focus({ preventScroll: true });
     next.classList.remove("analysis-guide-highlight");
     void next.offsetWidth;
@@ -362,7 +354,7 @@ export default function AnalysisGuide({ boardLoaded, resultAvailable, onNavigate
       </select>
       <p className="analysis-guide-capability">{workflow.capability}</p>
       <div className="analysis-guide-progress" aria-label={`Step ${index + 1} of ${flows[flow].steps.length}`}>
-        {flows[flow].steps.map((item, position) => <button key={position} type="button" className={position === index ? "active" : ""} title={`Step ${position + 1}: ${item.title}`} aria-label={`Go to step ${position + 1}: ${item.title}`} onClick={() => setIndex(position)} />)}
+        {flows[flow].steps.map((_, position) => <button key={position} type="button" className={position === index ? "active" : ""} title={`Step ${position + 1}: ${flows[flow].steps[position].title}`} aria-label={`Go to step ${position + 1}: ${flows[flow].steps[position].title}`} onClick={() => setIndex(position)} />)}
       </div>
       <small>Step {index + 1} of {flows[flow].steps.length}</small>
       <h3>{step.title}</h3>
