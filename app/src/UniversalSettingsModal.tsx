@@ -1,6 +1,6 @@
 import { Gauge, Globe2, MonitorCog, Ruler, ShieldCheck, SlidersHorizontal, UserRound, X } from "./icons";
 import { useEffect, useState } from "react";
-import { AppSettings, LANGUAGE_NAMES } from "./appSettings";
+import { AppSettings, LANGUAGE_NAMES, themeToViewportBackground } from "./appSettings";
 import { usePanelPresentation } from "./panelPresentation";
 
 type SettingsTab = "General" | "Units" | "Interface" | "Language" | "Profile" | "Privacy";
@@ -22,7 +22,7 @@ export default function UniversalSettingsModal({ settings, onSave, onClose, onOp
   ];
   return <div className="modal-shade settings-shade" role="dialog" aria-modal="true" aria-label="SPIKE settings">
     <section className="universal-settings">
-      <header><div><b>Settings</b><span>Application, units, interface, language, profile, and privacy</span></div><button className="canvas-icon" onClick={onClose} aria-label="Close settings"><X size={16} /></button></header>
+      <header><div><b>Settings</b><span>Application, units, interface, language, profile, and privacy</span></div><button type="button" className="spike-panel-close spike-control--icon" onClick={onClose} aria-label="Close settings" title="Close settings"><X size={15} /></button></header>
       <div className="settings-layout">
         <nav>{tabs.map(item => <button key={item.id} className={tab === item.id ? "active" : ""} onClick={() => setTab(item.id)}><item.icon size={15} />{item.id}</button>)}</nav>
         <main>
@@ -44,7 +44,7 @@ export default function UniversalSettingsModal({ settings, onSave, onClose, onOp
             <Setting label="Interface layout"><select value={draft.interfaceMode} onChange={event => setDraft(current=>({...current,interfaceMode:event.target.value as AppSettings["interfaceMode"],ribbonVisible:event.target.value==="classic"}))}><option value="clean">Clean · context tools and soft menus</option><option value="classic">Classic · menus, workspace tabs and ribbon</option></select></Setting>
             <p className="settings-note">Both layouts use the same project, solvers and saved inputs. Change layout without restarting. Classic restores persistent command access; Clean keeps the viewport prominent.</p>
             <Setting label="Show optional quick-tools bar"><input type="checkbox" checked={draft.quickToolsVisible} onChange={event => update("quickToolsVisible", event.target.checked)} /></Setting>
-            <Setting label="Theme"><select value={draft.theme} onChange={event => update("theme", event.target.value as AppSettings["theme"])}><option value="professional-dark">Graphite + Teal</option><option value="light">Light + Teal</option><option value="high-contrast">High contrast</option><option value="system">Follow system</option></select></Setting>
+            <Setting label="Theme"><select value={draft.theme} onChange={event => { const nextTheme = event.target.value as AppSettings["theme"]; setDraft(current => ({ ...current, theme: nextTheme, viewportBackground: themeToViewportBackground(nextTheme) })); }}><option value="professional-dark">Graphite + Teal</option><option value="light">Light + Teal</option><option value="amoled">AMOLED (True Black)</option><option value="high-contrast">High contrast</option><option value="system">Follow system</option></select></Setting>
             <Setting label="UI scale"><select value={draft.uiScale} onChange={event => update("uiScale", Number(event.target.value))}>{[.65, .75, .9, 1, 1.1, 1.25, 1.5].map(value => <option key={value} value={value}>{Math.round(value * 100)}%</option>)}</select></Setting>
             <Setting label="Viewport background"><select value={draft.viewportBackground} onChange={event => update("viewportBackground", event.target.value as AppSettings["viewportBackground"])}><option value="dark">Graphite</option><option value="light">Light</option><option value="amoled">AMOLED · true black</option></select></Setting>
             <Setting label="Orientation grid"><input type="checkbox" checked={draft.viewportGrid} onChange={event => update("viewportGrid", event.target.checked)} /></Setting>

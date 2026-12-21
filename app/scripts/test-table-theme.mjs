@@ -7,7 +7,7 @@ const paletteSheet = postcss.parse(readFileSync(new URL("../src/tableTheme.css",
 const tableSheet = postcss.parse(readFileSync(new URL("../src/DataTable.css", import.meta.url), "utf8"));
 const palettes = new Map();
 paletteSheet.walkRules(rule => {
-  for (const name of ["professional-dark", "light", "high-contrast"]) {
+  for (const name of ["professional-dark", "light", "amoled", "high-contrast"]) {
     if (!rule.selector.includes(`[data-table-theme="${name}"]`)) continue;
     palettes.set(name, {
       ...(palettes.get(name) ?? {}),
@@ -50,9 +50,9 @@ for (const [name, tokens] of palettes) {
     for (const [, token] of decl.value.matchAll(/var\((--spike-table-[\w-]+)\)/g)) assert.ok(token in tokens, `${name}: missing ${token}`);
   });
 }
-assert.equal(palettes.size, 3);
+assert.equal(palettes.size, 4);
 const systemRules = [];
 paletteSheet.walkRules(rule => { if (rule.selector.includes('[data-table-theme="system"]')) systemRules.push(rule); });
 assert.ok(systemRules.some(rule => rule.parent.type === "root" && rule.nodes.some(n => n.prop === "--spike-table-scheme" && n.value === "dark")));
 assert.ok(systemRules.some(rule => rule.parent.type === "atrule" && rule.parent.params === "(prefers-color-scheme: light)" && rule.nodes.some(n => n.prop === "--spike-table-scheme" && n.value === "light")));
-console.log("Dark, light and high-contrast table palettes passed text/cue contrast, icon colors, token coverage and system preference checks.");
+console.log("Dark, light, AMOLED and high-contrast table palettes passed text/cue contrast, icon colors, token coverage and system preference checks.");

@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 import { FileArchive, FilePlus2, FolderOpen, History, ListTree, Save, SaveAll, Upload, X } from "./icons";
+import BundledExamplesPanel from "./BundledExamplesPanel";
 import "./projectManager.css";
 
 export type RecentProject = { name: string; path: string | null; openedAt: string };
@@ -18,6 +19,8 @@ type ProjectManagerProps = {
   onSaveWithoutResults: () => void;
   onSaveResultsFile: () => void;
   onStudies: () => void;
+  onOpenExample?: (fileName: string) => void | Promise<void>;
+  openingExampleFile?: string | null;
   onClose: () => void;
 };
 
@@ -59,7 +62,7 @@ export default function ProjectManager(props: ProjectManagerProps) {
     <section className="project-manager-modal" role="dialog" aria-modal="true" aria-labelledby="project-manager-title">
       <header className="project-manager-header">
         <div><FileArchive size={18} aria-hidden="true" /><span><b id="project-manager-title">Project manager</b><small>Project package, design summary, and recent work</small></span></div>
-        <button type="button" className="canvas-icon spike-control--icon" onClick={props.onClose} aria-label="Close Project manager" title="Close Project manager"><X size={16} /></button>
+        <button type="button" className="spike-panel-close spike-control--icon" onClick={props.onClose} aria-label="Close Project manager" title="Close Project manager"><X size={15} /></button>
       </header>
 
       <div className="project-manager-scroll">
@@ -72,6 +75,8 @@ export default function ProjectManager(props: ProjectManagerProps) {
           <ActionGroup label="Open and create" actions={openActions} />
           <ActionGroup label="Save and export" actions={saveActions} />
         </div>
+
+        {props.onOpenExample && <BundledExamplesPanel onOpenExample={props.onOpenExample} busyFile={props.openingExampleFile ?? null} />}
 
         <section className="recent-projects" aria-labelledby="recent-projects-title">
           <h3 id="recent-projects-title"><History size={14} aria-hidden="true" /> Recent projects</h3>

@@ -4,7 +4,6 @@ import { Move, Link2 } from "./icons";
 import "./interfaceLayout.css";
 import "./SelectSearchLayer.css";
 import ScientificColorbar, { type ScientificColorbarSettings } from "./shell/ScientificColorbar";
-import RightPanelTabRail from "./shell/RightPanelTabRail";
 import ViewportHudPill from "./shell/ViewportHudPill";
 import { CommandHistoryManager } from "./commandHistory";
 import type { RightPanelTab } from "./commandRegistry";
@@ -219,7 +218,8 @@ import {
   defaultEmiSetup, EmiDashboard, EmiFieldResult, EmiPreflight, EmiScreening, EmiSetup, EmiSetupPanel, EmiSetupSection,
   normalizeEmiFieldResult, normalizeEmiSetup,
 } from "./EmiWorkbench";
-import { AppSettings, loadAppSettings, saveAppSettings, toggleLegacyRibbon, translate } from "./appSettings";
+import { AppSettings, loadAppSettings, saveAppSettings, themeToViewportBackground, toggleLegacyRibbon, translate } from "./appSettings";
+import { BUNDLED_EXAMPLES, approveBundledExample, formatExampleSize } from "./bundledExamples";
 import { createProjectPackage, parseProjectPackage, projectFileName } from "./projectPackage";
 import { DockTabId, normalizeWorkspaceState, Viewport2DState, Viewport3DCameraState, ViewportRestoreCommand, WorkspaceState } from "./workspaceState";
 import BondManager, { BondRecord, BondValidationResult } from "./BondManager";
@@ -1322,6 +1322,7 @@ export default function App() {
   const [appUpdateOpen, setAppUpdateOpen] = useFocusToolState("appUpdateOpen", false, activateFocusTool);
   const [iconGalleryOpen, setIconGalleryOpen] = useFocusToolState("iconGalleryOpen", false, activateFocusTool);
   const [projectManagerOpen, setProjectManagerOpen] = useFocusToolState("projectManagerOpen", false, activateFocusTool);
+  const [openingExampleFile, setOpeningExampleFile] = useState<string | null>(null);
   const [helpOpen, setHelpOpen] = useFocusToolState("helpOpen", false, activateFocusTool);
   const [guideOpen, setGuideOpen] = useFocusToolState("guideOpen", false, activateFocusTool);
   const [helpDiagnosticCode, setHelpDiagnosticCode] = useState<string>();
@@ -2416,6 +2417,25 @@ export default function App() {
       setStatus(`Older project loaded from ${fileName}; upgrade to .spike v3 is available`);
     }
     } catch (error) { projectLoad.fail(load, error); throw error; }
+  };
+  const openBundledExample = (fileName: string) => {
+    if (!desktopShell) {
+      setStatus(`Opening bundled .spike package "${fileName}" requires the SPIKE desktop app.`);
+      return;
+    }
+    requestUnsavedAction(`open bundled example ${fileName}`, async () => {
+      setOpeningExampleFile(fileName);
+      try {
+        const approved = await approveBundledExample(fileName);
+        await loadNativeProjectFromApprovedPath(approved.path, approved.fileName);
+        setProjectManagerOpen(false);
+        setStatus(`Opened bundled example ${approved.fileName}`);
+      } catch (error) {
+        setStatus(error instanceof Error ? error.message : `Failed to open bundled example ${fileName}`);
+      } finally {
+        setOpeningExampleFile(null);
+      }
+    });
   };
   useEffect(() => {
     if (!desktopShell || startupProjectConsumedRef.current) return;
@@ -5281,9 +5301,15 @@ export default function App() {
     setAppSettings(current=>({...current,interfaceMode:mode,ribbonVisible:mode==="classic",quickToolsVisible:false}));
     setMenu(null);setStatus(`${mode==="classic"?"Classic menus and ribbon":"Clean context tools"} interface selected. Project and solver inputs retained.`);
   };
+  const setWorkspaceTheme = (nextTheme: AppSettings["theme"]) => {
+    setAppSettings(current => ({ ...current, theme: nextTheme, viewportBackground: themeToViewportBackground(nextTheme) }));
+  };
   const universalSearchItems: UniversalSearchItem[] = [
-    {id:"appearance:light",label:"Use light workspace theme",category:"Appearance",keywords:"workspace light theme background",icon:Eye,run:()=>setAppSettings(current=>({...current,theme:"light"}))},
-    {id:"appearance:dark",label:"Use graphite workspace theme",category:"Appearance",keywords:"workspace dark teal theme",icon:Eye,run:()=>setAppSettings(current=>({...current,theme:"professional-dark"}))},
+    {id:"appearance:light",label:"Use light workspace theme",category:"Appearance",keywords:"workspace light theme background",icon:Eye,run:()=>setWorkspaceTheme("light")},
+    {id:"appearance:dark",label:"Use graphite workspace theme",category:"Appearance",keywords:"workspace dark teal theme",icon:Eye,run:()=>setWorkspaceTheme("professional-dark")},
+    {id:"appearance:amoled",label:"Use AMOLED true black theme",category:"Appearance",keywords:"amoled oled pure black dark theme",icon:Eye,run:()=>setWorkspaceTheme("amoled")},
+    {id:"appearance:high-contrast",label:"Use high contrast workspace theme",category:"Appearance",keywords:"accessibility high contrast theme",icon:Eye,run:()=>setWorkspaceTheme("high-contrast")},
+    {id:"appearance:system",label:"Use system workspace theme",category:"Appearance",keywords:"os system auto theme",icon:Eye,run:()=>setWorkspaceTheme("system")},
     {id:"viewport:light",label:"Use light viewport background",category:"View",keywords:"light white canvas board results",icon:Eye,run:()=>setAppSettings(current=>({...current,viewportBackground:"light"}))},
     {id:"interface:classic",label:"Use classic interface",category:"Interface",keywords:"older legacy complex menus ribbon layout",icon:PanelTop,run:()=>setInterfaceMode("classic")},
     {id:"interface:clean",label:"Use clean interface",category:"Interface",keywords:"new minimalistic simple context layout",icon:LayoutDashboard,run:()=>setInterfaceMode("clean")},
@@ -5306,7 +5332,17 @@ export default function App() {
     { id: "project:new", label: "New project", category: "Project", description: "Create an empty SPIKE project", icon: FilePlus, run: newProject },
     { id: "project:open", label: "Open file or project", category: "Project", description: "Open SPIKE projects, boards, ODB++, harness connections or MCAD models", keywords: "load recall file", icon: FolderOpen, run: () => void openProject() },
     { id: "project:save", label: "Save project", category: "Project", description: "Save the current project package", icon: Save, run: () => void saveProject() },
-    { id: "project:manager", label: "Project manager", category: "Project", description: "Browse recent projects and project metadata", icon: FileArchive, run: () => setProjectManagerOpen(true) },
+    { id: "project:manager", label: "Project manager", category: "Project", description: "Browse recent projects, bundled examples, and project metadata", icon: FileArchive, run: () => setProjectManagerOpen(true) },
+    { id: "examples:browse", label: "Open base example packages (6)", category: "Examples", description: "Browse and open bundled .spike v3 example packages in Project manager", keywords: "demo sample starter spike esp32 mezzanine harness usb patch mast", icon: FileArchive, run: () => setProjectManagerOpen(true) },
+    ...BUNDLED_EXAMPLES.map(example => ({
+      id: `example:${example.id}`,
+      label: `Example: ${example.title}`,
+      category: "Examples",
+      description: `${example.domain} · ${example.fileName}${example.sizeBytes ? ` (${formatExampleSize(example.sizeBytes)})` : ""} — ${example.summary}`,
+      keywords: `example sample demo starter spike ${example.domain} ${example.fileName}`,
+      icon: FileArchive,
+      run: () => openBundledExample(example.fileName),
+    })),
     { id: "analysis:dc", label: "DC voltage-drop analysis", category: "PI analysis", description: "Configure sources, loads, return path, mesh, and DC solver", keywords: "dcir ir drop", icon: BatteryCharging, run: () => { setAnalysisMode("DC IR Drop"); setAnalysisSetupWorkflow("single"); openSharedWorkspace("Mesh", "pi"); } },
     { id: "analysis:ac", label: "AC impedance sweep", category: "PI analysis", description: "Configure frequency-dependent PEEC impedance extraction", keywords: "acir skin effect rlc pdn", icon: ChartSpline, run: () => { setAnalysisMode("AC Impedance Sweep"); openSharedWorkspace("Mesh", "pi"); } },
     { id: "analysis:transient", label: "Transient PI analysis", category: "PI analysis", description: "Configure pulse, step, PWL, timing, and transient output controls", keywords: "time pulse step spice", icon: AudioWaveform, run: () => { setAnalysisMode("Transient PI"); openSharedWorkspace("Mesh", "pi"); } },
@@ -5762,8 +5798,10 @@ export default function App() {
   const contextNetReason = smartContext.boardReason ?? smartContext.netReason;
   const viewportContextGroups:ContextMenuGroup[] = [
     {id:"appearance",label:"Appearance",actions:[
-      {id:"workspace-light",label:appSettings.theme==="light"?"Use graphite workspace":"Use light workspace",run:()=>setAppSettings(current=>({...current,theme:current.theme==="light"?"professional-dark":"light"}))},
-      ...(["light","dark","amoled"] as const).map(mode=>({id:`background-${mode}`,label:`${mode==="light"?"Light":mode==="dark"?"Graphite":"AMOLED black"} viewport`,run:()=>setAppSettings(current=>({...current,viewportBackground:mode}))}))
+      {id:"workspace-light",label:"Light workspace + viewport",run:()=>setWorkspaceTheme("light")},
+      {id:"workspace-dark",label:"Graphite workspace + viewport",run:()=>setWorkspaceTheme("professional-dark")},
+      {id:"workspace-amoled",label:"AMOLED true black workspace",run:()=>setWorkspaceTheme("amoled")},
+      ...(["light","dark","amoled"] as const).map(mode=>({id:`background-${mode}`,label:`${mode==="light"?"Light":mode==="dark"?"Graphite":"AMOLED black"} viewport only`,run:()=>setAppSettings(current=>({...current,viewportBackground:mode}))}))
     ]},
     {id:"workspace",label:"Workspace",actions:[
       {id:"viewport-help",label:"Viewport and assembly help",description:"Camera controls, selection, board layers and linked views",run:()=>setHelpOpen(true)},
@@ -5889,6 +5927,9 @@ export default function App() {
         <MenuItem icon={Save} label="Save project" shortcut="Ctrl+S" onClick={() => { void saveProject(); setMenu(null); }} />
         <MenuSubmenu label="Project management">
           <MenuItem icon={FileArchive} label="Project manager" onClick={() => { setProjectManagerOpen(true); setMenu(null); }} />
+          <MenuSubmenu label="Base example packages">
+            {BUNDLED_EXAMPLES.map(example => <MenuItem key={example.id} icon={FileArchive} label={example.title} onClick={() => { openBundledExample(example.fileName); setMenu(null); }} />)}
+          </MenuSubmenu>
           <MenuItem icon={ListTree} label="Simulation studies" onClick={() => { setStudyNavigatorOpen(true); setMenu(null); }} />
         </MenuSubmenu>
         <MenuSubmenu label="Save options">
@@ -6017,8 +6058,11 @@ export default function App() {
   const viewportEssentials = <ViewportEssentialTools viewMode={viewMode} navigationMode={navigationMode} selectionFilter={selectionFilter} onMode={mode=>{setViewMode(mode);if(mode==="2D")setNavigationMode("pan");}} onNavigation={setNavigationMode} onFilter={changeSelectionFilter} onCamera={commandCamera}/>;
   const focusViewportTools = <>
 <ToolbarMenu label="Appearance" icon={Eye} actions={[
-  {label:"Light workspace",icon:Eye,checked:appSettings.theme==="light",radio:true,section:"Workspace theme",run:()=>setAppSettings(current=>({...current,theme:"light"}))},
-  {label:"Graphite workspace",icon:Eye,checked:appSettings.theme==="professional-dark",radio:true,section:"Workspace theme",run:()=>setAppSettings(current=>({...current,theme:"professional-dark"}))},
+  {label:"Light workspace",icon:Eye,checked:appSettings.theme==="light",radio:true,section:"Workspace theme",run:()=>setWorkspaceTheme("light")},
+  {label:"Graphite workspace",icon:Eye,checked:appSettings.theme==="professional-dark",radio:true,section:"Workspace theme",run:()=>setWorkspaceTheme("professional-dark")},
+  {label:"AMOLED (true black)",icon:Eye,checked:appSettings.theme==="amoled",radio:true,section:"Workspace theme",run:()=>setWorkspaceTheme("amoled")},
+  {label:"High contrast",icon:Eye,checked:appSettings.theme==="high-contrast",radio:true,section:"Workspace theme",run:()=>setWorkspaceTheme("high-contrast")},
+  {label:"Follow system",icon:Eye,checked:appSettings.theme==="system",radio:true,section:"Workspace theme",run:()=>setWorkspaceTheme("system")},
   ...(["light","dark","amoled"] as const).map(mode=>({label:`${mode==="light"?"Light":mode==="dark"?"Graphite":"AMOLED black"} viewport`,icon:Eye,checked:appSettings.viewportBackground===mode,radio:true,section:"Viewport background",run:()=>setAppSettings(current=>({...current,viewportBackground:mode}))}))
 ]}/>
 <button type="button" aria-pressed={appSettings.quickToolsVisible} onClick={()=>setAppSettings(current=>({...current,quickToolsVisible:!current.quickToolsVisible}))}><SlidersHorizontal size={14}/>{appSettings.quickToolsVisible?"Hide":"Show"} optional quick-tools bar</button>
@@ -6220,7 +6264,7 @@ export default function App() {
 { id: "sheetFoldingOpen", title: "Sheet and flex folding", open: sheetFoldingOpen, content: <SheetFoldingPanel board={boardData} onStatus={setStatus} onClose={()=>setSheetFoldingOpen(false)} /> },
 { id: "modelLibraryOpen", title: "Models & materials", open: Boolean(modelLibraryOpen), content: modelLibraryOpen && <ModelResolverPanel boards={resolverBoards} initialBoardId={modelResolverTarget.designId} initialComponentRef={modelResolverTarget.componentRef} assignedPaths={{ ...assemblyModelAssignments, [assemblyDesigns?.active_design_id ?? activeDesignId ?? "active"]: modelAssignments }} onApplied={applyResolvedComponentModel} onClose={() => { setModelLibraryOpen(false); setModelResolverTarget({}); }} /> },
 { id: "assemblyWorkspaceOpen", title: "Assembly workspace", open: Boolean(assemblyWorkspaceOpen), content: assemblyWorkspaceOpen && <EmbeddedAssemblyTool kind="workspace" snapshot={assemblyToolSnapshot} viewportData={assemblyWorkspaceViewportData} onAction={action => assemblyToolAction("workspace", action)} onClose={() => { setAssemblyWorkspaceOpen(false); setAssemblyToolDraftOwner(current => current === "workspace" ? null : current); }}/> },
-{ id: "freecadCollaborationOpen", title: "ECAD / MCAD collaboration", open: Boolean(freecadCollaborationOpen), content: freecadCollaborationOpen && <div className="modal-shade"><section className="floating-panel" role="dialog" aria-modal="true" aria-label="ECAD–MCAD collaboration" style={{ width: "min(640px, calc(100vw - 32px))" }}><header className="floating-panel-title"><strong>ECAD–MCAD collaboration</strong><button type="button" aria-label="Close ECAD–MCAD collaboration" onClick={() => setFreecadCollaborationOpen(false)}><X size={16}/></button></header><p role="status">FreeCAD live collaboration panel is not included in SPIKE 0.5.0. Use the MCAD Export extension (STEP/BREP) instead.</p></section></div> },
+{ id: "freecadCollaborationOpen", title: "ECAD / MCAD collaboration", open: Boolean(freecadCollaborationOpen), content: freecadCollaborationOpen && <div className="modal-shade"><section className="floating-panel" role="dialog" aria-modal="true" aria-label="ECAD–MCAD collaboration" style={{ width: "min(640px, calc(100vw - 32px))" }}><header className="floating-panel-title"><strong>ECAD–MCAD collaboration</strong><button type="button" className="spike-panel-close spike-control--icon" aria-label="Close ECAD–MCAD collaboration" onClick={() => setFreecadCollaborationOpen(false)}><X size={15}/></button></header><p role="status">FreeCAD live collaboration panel is not included in SPIKE 0.5.0. Use the MCAD Export extension (STEP/BREP) instead.</p></section></div> },
 { id: "assemblyHandlingExpanded", title: "Board placement", open: Boolean(assemblyHandlingExpanded), content: assemblyHandlingExpanded && <EmbeddedAssemblyTool kind="placement" snapshot={assemblyToolSnapshot} onAction={action => assemblyToolAction("placement", action)} onClose={() => setAssemblyHandlingExpanded(false)}/> },
 { id: "assemblyManagers", aliases: ["layersOpen","netManagerOpen","assemblyLinksOpen"], title: "Board layers, nets & links", open: Boolean(assemblyIr && assemblyDesigns && assemblyIr.boards.length > 1 && (layersOpen || netManagerOpen || assemblyLinksOpen)), content: assemblyIr && assemblyDesigns && assemblyIr.boards.length > 1 && (layersOpen || netManagerOpen || assemblyLinksOpen) && <EmbeddedAssemblyTool kind="managers" snapshot={assemblyToolSnapshot} onAction={action => assemblyToolAction("managers", action)} onClose={() => { setLayersOpen(false); setNetManagerOpen(false); setAssemblyLinksOpen(false); setAssemblyToolDraftOwner(current => current === "managers" ? null : current); }}/> },
 { id: "mcadAttachmentOpen", title: "MCAD attachments", open: Boolean(mcadAttachmentOpen), content: mcadAttachmentOpen && <McadAttachmentPanel initialSource={mcadImportSource} projectPath={projectPath} projectManifestDigest={projectManifestDigest} assemblyIr={assemblyIr} assemblyDesigns={assemblyDesigns} assemblyPackageShapes={assemblyPackageShapes} onOpenAssemblyWorkspace={openAssemblyWorkspace} focusedPartId={mcadFocusedPartId} focusedTopologyReference={selectedTopologyReference} desktopShell={desktopShell} isolatedPartId={isolatedAssemblyPartId} section={assemblySection} onIsolatedPart={partId => { setIsolatedAssemblyPartId(partId); setStatus(partId ? "Assembly part isolated temporarily" : "Complete assembly restored"); }} onSection={setAssemblySection} onAttached={async () => {
@@ -6229,7 +6273,7 @@ export default function App() {
     }} onStatus={setStatus} onOpenHarnessEditor={() => { setMcadAttachmentOpen(false); setMcadFocusedPartId(null); setHarnessEditorOpen(true); }} onClose={() => { setMcadAttachmentOpen(false); setMcadFocusedPartId(null); setMcadImportSource(null); }} /> },
 { id: "harnessEditorOpen", title: "Harness connectivity", open: Boolean(harnessEditorOpen), content: harnessEditorOpen && <div className="modal-shade" role="presentation" onKeyDown={event => { if (event.key === "Escape") setHarnessEditorOpen(false); }}>
       <section className="floating-panel harness-editor-modal" role="dialog" aria-modal="true" aria-labelledby="harness-editor-title" tabIndex={-1}>
-        <div className="floating-heading"><div><b id="harness-editor-title">HARNESS PI</b><small>Portable harness connectivity and explicit DC screening</small></div><button autoFocus onClick={() => setHarnessEditorOpen(false)} aria-label="Close Harness PI editor"><X size={15} /></button></div>
+        <div className="floating-heading"><div><b id="harness-editor-title">HARNESS PI</b><small>Portable harness connectivity and explicit DC screening</small></div><button autoFocus className="spike-panel-close spike-control--icon" onClick={() => setHarnessEditorOpen(false)} aria-label="Close Harness PI editor"><X size={15} /></button></div>
         <p role="status">Standalone harness editor is not included in SPIKE 0.5.0; saved project harness data remains preserved.</p>
         <div className="extension-footer"><span>Saved with the project harness document. AssemblyIR harness links remain a separate placed-assembly view.</span><button className="secondary-btn" onClick={() => setHarnessEditorOpen(false)}>Close</button></div>
       </section>
@@ -6250,7 +6294,7 @@ export default function App() {
 { id: "emiDashboardOpen", title: "EM results", open: Boolean(emiDashboardOpen && tab === "EM" && !emiChamberOpen), content: emiDashboardOpen && tab === "EM" && !emiChamberOpen && <EmiDashboard preflight={emiPreflight} screening={emiScreening} fieldResult={emiFieldResult} onClose={() => setEmiDashboardOpen(false)} onScreen={() => void runEmiScreening()} onPrepare={() => void prepareEmiCase()} onSolverManager={() => void openExternalEngineCenter()} /> },
 { id: "acEffectsOpen", title: "AC power integrity", open: Boolean(acEffectsOpen), content: acEffectsOpen && <div className="modal-backdrop"><div className="floating-panel" role="dialog" aria-modal="true" aria-label="AC power integrity effects" style={{ width: "min(1100px, 95vw)", maxHeight: "90vh", overflow: "auto" }}><button className="secondary-btn" onClick={() => setAcEffectsOpen(false)}>Close AC effects</button><button className="secondary-btn" disabled={!acEffectsResult} onClick={async () => { if (!acEffectsResult) return; const { buildAcPowerIntegrityReport } = await import("./acPowerIntegrityReport"); setReportPreview({ fileName: "ac-power-integrity.html", html: buildAcPowerIntegrityReport(projectName, acEffectsRequest, acEffectsResult) }); }}>AC report</button><ACPowerIntegrityEffects callWorker={runLocalWorker} onStatus={setStatus} initialRequest={acEffectsRequest} initialResult={acEffectsResult} onResult={(result, request) => { markProjectDirty(); setAcEffectsRequest(request); setAcEffectsResult(result); }} /></div></div> },
 { id: "revisionComparison", title: "Revision comparison", open: Boolean(revisionComparison), content: revisionComparison && <RevisionComparisonDialog comparison={revisionComparison} onClose={() => setRevisionComparison(null)} /> },
-{ id: "projectManagerOpen", title: "Project manager", open: Boolean(projectManagerOpen), content: projectManagerOpen && <ProjectManager projectName={projectName} projectPath={projectPath} boardFile={boardFile} counts={{ layers: boardData?.layers.length ?? 0, nets: Object.keys(boardData?.nets ?? {}).length, components: boardData?.components.length ?? 0, results: resultRecords.length + (analysisResult ? 1 : 0) + (siChannelResult ? 1 : 0) + (emiFieldResult ? 1 : 0) + (emiScreening ? 1 : 0) + (thermalScenario?.result || thermalScenario?.field_result || thermalScenario?.board_thermal_result ? 1 : 0) }} recent={recentProjects} onNew={newProject} onOpen={() => { setProjectManagerOpen(false); void openProject(); }} onImport={() => { setProjectManagerOpen(false); void importNativeBoard(); }} onSave={() => { setProjectManagerOpen(false); void saveProject(); }} onSaveAs={() => { setProjectManagerOpen(false); void saveProject(projectFileName(projectName), true); }} onSaveWithoutResults={() => { setProjectManagerOpen(false); saveProjectWithoutResults(); }} onSaveResultsFile={() => { setProjectManagerOpen(false); void exportReport(); }} onStudies={() => { setProjectManagerOpen(false); setStudyNavigatorOpen(true); }} onClose={() => setProjectManagerOpen(false)} /> },
+{ id: "projectManagerOpen", title: "Project manager", open: Boolean(projectManagerOpen), content: projectManagerOpen && <ProjectManager projectName={projectName} projectPath={projectPath} boardFile={boardFile} counts={{ layers: boardData?.layers.length ?? 0, nets: Object.keys(boardData?.nets ?? {}).length, components: boardData?.components.length ?? 0, results: resultRecords.length + (analysisResult ? 1 : 0) + (siChannelResult ? 1 : 0) + (emiFieldResult ? 1 : 0) + (emiScreening ? 1 : 0) + (thermalScenario?.result || thermalScenario?.field_result || thermalScenario?.board_thermal_result ? 1 : 0) }} recent={recentProjects} onNew={newProject} onOpen={() => { setProjectManagerOpen(false); void openProject(); }} onImport={() => { setProjectManagerOpen(false); void importNativeBoard(); }} onSave={() => { setProjectManagerOpen(false); void saveProject(); }} onSaveAs={() => { setProjectManagerOpen(false); void saveProject(projectFileName(projectName), true); }} onSaveWithoutResults={() => { setProjectManagerOpen(false); saveProjectWithoutResults(); }} onSaveResultsFile={() => { setProjectManagerOpen(false); void exportReport(); }} onStudies={() => { setProjectManagerOpen(false); setStudyNavigatorOpen(true); }} onOpenExample={openBundledExample} openingExampleFile={openingExampleFile} onClose={() => setProjectManagerOpen(false)} /> },
 { id: "studyManagerOpen", title: "Study manager", open: Boolean(studyManagerOpen), content: studyManagerOpen && <StudyManager studies={studies} currentType={studyTypeForTab()} activeCaseId={activeStudyCaseId}
       onCreateStudy={() => { recordChange(); const study = createStudy(`Study ${studies.length + 1}`); setStudies(current => [...current, study]); setStatus(`${study.name} created`); return study.id; }}
       onImportStudies={items => { const imported = cloneImportedStudies(items); recordChange(); setStudies(current => [...current, ...imported]); }}
@@ -6329,7 +6373,7 @@ export default function App() {
 { id: "gerberImportOpen", title: "Gerber import", open: Boolean(gerberImportOpen), content: gerberImportOpen && <EMergeGerberImport source={gerberSource} runtime={emergeEmiRuntime} disabled={!workerAvailable || emergeEmiBusy || universalRunning} onImport={importNativeGerber} onClose={() => setGerberImportOpen(false)}/> },
 { id: "extensionsOpen", title: "Extensions", open: Boolean(extensionsOpen), content: extensionsOpen && <ExtensionManager gerberSource={gerberSource} onOpenGerber={openNativeGerber} extensions={extensionCatalog} board={boardData} preferredId={extensionSelectedId} preferredContributionId={extensionSelectedContributionId} defaultNet={selected?.net ?? ""} uiVisible={extensionUiVisible} onToggleUi={toggleExtensionUi} result={extensionResult} emergePreview={emergeScriptPreview} optycalSource={optycalSource} optycalPreview={optycalPreview} onInvalidateOptycalPreview={invalidateOptycalPreview} onInvalidatePreview={() => invalidateEMergePreview()} harness={harnessDocument} trustBusy={extensionTrusting} trustError={extensionTrustError} onTrust={extensionId => void trustExtension(extensionId)} onHarnessChange={value => { recordChange(); setHarnessDocument(value); }} onClose={() => { invalidateEMergePreview(); invalidateOptycalPreview(); setExtensionsOpen(false); }} onRefresh={() => void openExtensionManager()} onRun={(extensionId, contributionId, parameters) => invokeExtension(extensionId, contributionId, parameters)} /> },
 { id: "emergeEmiOpen", aliases: ["emergeSiOpen"], title: "EMerge setup", open: Boolean((emergeEmiOpen || emergeSiOpen)), content: (emergeEmiOpen || emergeSiOpen) && <div className="modal-shade"><div className="floating-panel extension-manager" style={{ gridTemplateRows: "48px minmax(0, 1fr) 45px" }} role="dialog" aria-label={emergeSiOpen ? "EMerge SI analysis" : "EMerge EMI analysis"}>
-      <div className="floating-heading"><div><b>{emergeSiOpen ? "EMERGE SI / S-PARAMETERS" : "EMERGE IN EM"}</b><small>{emergeSiOpen ? "Board-bound two-port frequency sweep" : "Board-bound SI and relative radiation analysis"}</small></div><button onClick={() => { invalidateEMergePreview(); setEmergeEmiOpen(false); setEmergeSiOpen(false); }} aria-label="Close EMerge analysis"><X size={15} /></button></div>
+      <div className="floating-heading"><div><b>{emergeSiOpen ? "EMERGE SI / S-PARAMETERS" : "EMERGE IN EM"}</b><small>{emergeSiOpen ? "Board-bound two-port frequency sweep" : "Board-bound SI and relative radiation analysis"}</small></div><button className="spike-panel-close spike-control--icon" onClick={() => { invalidateEMergePreview(); setEmergeEmiOpen(false); setEmergeSiOpen(false); }} aria-label="Close EMerge analysis"><X size={15} /></button></div>
       <div className="extension-detail">
         <p>Choose an imported 2–16 copper-layer board and aligned signal/return pads on adjacent layers. EMerge results remain unvalidated{emergeSiOpen ? "." : " and do not predict EMI compliance."}</p>
         {!emergeEmiExtension && <div className="stack-warning">EMerge Suite is not installed or has not loaded. Check Extension manager.</div>}
@@ -6433,6 +6477,7 @@ export default function App() {
         {label:"Export results…",icon:Download,run:()=>void exportReport()},
         {label:"Export STEP…",icon:Download,run:()=>void exportStep(),disabled:!boardData},
         {label:"Project manager",icon:FolderOpen,run:()=>{setMenu(null);setProjectManagerOpen(true);},section:"Manage"},
+        {label:"Base example packages (6)",icon:FileArchive,run:()=>{setMenu(null);setProjectManagerOpen(true);}},
       ]}
       utilities={<><HiddenToolsMenu items={[...toolRestoreItems,
         ...focusPanels.filter(panel=>panel.open&&panel.id!==activeFocusPanel(focusPanels,focusTool)?.id).map(panel=>({id:`focus:${panel.id}`,label:panel.title,restore:()=>setFocusTool(panel.id)})),

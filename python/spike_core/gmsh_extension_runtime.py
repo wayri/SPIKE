@@ -77,6 +77,35 @@ def worker():
     os.replace('result.tmp', 'result.json')
 
 
+def _resolve_source_root():
+    """Locate the directory containing ``python/spike_core/gmsh_extension_runtime.py``.
+
+    Inside a frozen PyInstaller worker, ``__file__`` points into ``_internal`` where
+    source files live in the PYZ archive, while the installed app root (``SPIKE_HOME``
+    or two parents above ``bundled/spike-worker/spike-worker.exe``) ships the on-disk
+    ``python/spike_core`` tree required by the isolated external Python 3.11 bridge.
+    """
+    candidates = []
+    for env_key in ('SPIKE_HOME', 'SPIKE_WORKSPACE', 'SPIKE_INSTALL_DIR', 'SPIKE_REPO_ROOT'):
+        val = os.environ.get(env_key)
+        if val:
+            candidates.append(Path(val).expanduser())
+    exe_parents = Path(sys.executable).resolve().parents
+    if len(exe_parents) >= 3:
+        candidates.append(exe_parents[2])
+    if len(exe_parents) >= 2:
+        candidates.append(exe_parents[1])
+    candidates.append(Path(__file__).resolve().parents[2])
+    for cand in candidates:
+        try:
+            resolved = cand.resolve()
+        except OSError:
+            continue
+        if (resolved / 'python' / 'spike_core' / 'gmsh_extension_runtime.py').is_file():
+            return resolved
+    return Path(__file__).resolve().parents[2]
+
+
 def dispatch(request):
     """No caller executable, Python/GEO source, command or shell is accepted."""
     payload = json.dumps(request, allow_nan=False, separators=(',', ':')).encode()
@@ -101,7 +130,7 @@ def dispatch(request):
         raise
     if executable is None:
         return execute(request)
-    root = Path(__file__).resolve().parents[2]
+    root = _resolve_source_root()
     packages = executable.parent/'Lib'/'site-packages'
     # Add package directories directly. Site processing and .pth execution are
     # disabled, matching the existing native OCC worker bootstrap.

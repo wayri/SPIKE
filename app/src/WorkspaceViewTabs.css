@@ -27,7 +27,7 @@
    horizontally; controls never wrap into a third navigation row. */
 .app-shell.interface-clean .workspace.focus-workspace {
   grid-template-rows:36px minmax(0,1fr)!important;
-  grid-template-areas:"commands commands commands" "viewport focus-tool tab-rail"!important;
+  grid-template-areas:"commands commands" "viewport focus-tool"!important;
 }
 .workspace-command-row { grid-area:commands;display:flex;align-items:center;gap:6px;min-width:0;height:36px;padding:0 6px;box-sizing:border-box;border-bottom:1px solid var(--spike-table-border);background:var(--spike-table-toolbar); }
 .workspace-command-row > .workspace-view-tabs { flex:1 1 160px;min-width:70px;border:0;padding:0;background:transparent;gap:3px; }

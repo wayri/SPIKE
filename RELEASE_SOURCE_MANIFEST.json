@@ -1,8 +1,8 @@
 {
   "contract": "spike/release-source-manifest/v1",
-  "version": "0.5.6",
-  "parent_commit": "69405ff76b39d2a51582d27a8bcbadf5f25872f6",
-  "selection": "SPIKE 0.5.6 zero-conflict preview: native .spike v3 packages, Public Antigravity plugin (offline inspector, 6 skills, 4 prompts), refined CLI/MCP (110 tools), WayriCAD Quick Suite capability matrix, filled-GND-plane connected-region DC IR fix, Elmer volumetric heat-source fix, polished README, and privacy/cleanup closure; external runtimes not bundled. (Includes macOS Intel Apple Clang + libomp release build fix.) (Includes v0.5.6 UI visuals, workflow GIF, Help Center refresh, /help/emerge assets, and live SelectSearchLayer mount.)",
+  "version": "0.5.7",
+  "parent_commit": "589cd74c88cea6e264f54ca15e1fafd3f4530e69",
+  "selection": "SPIKE 0.5.7 zero-conflict preview: native .spike v3 packages, Public Antigravity plugin (offline inspector, 6 skills, 4 prompts), refined CLI/MCP (110 tools), WayriCAD Quick Suite capability matrix, filled-GND-plane connected-region DC IR fix, Elmer volumetric heat-source fix, polished README, and privacy/cleanup closure; external runtimes not bundled. (Includes macOS Intel Apple Clang + libomp release build fix.) (Includes v0.5.7 UI visuals, workflow GIF, Help Center refresh, /help/emerge assets, and live SelectSearchLayer mount.) (Includes AMOLED theme, infinite horizon grid, flush resizable panel, bundled .spike examples, Getting Started guide, and Marketplace-ready OOBE plugin.)",
   "self_excluded": true,
   "review_status": {
     "numerical_human_review": "pending",
@@ -160,10 +160,10 @@
     },
     {
       "path": "CMakeLists.txt",
-      "git_blob": "cb66be8d132cd81eb7827ee3af585085dd9e5350",
+      "git_blob": "3457295bdddaa0b08616ba2ab787dc38a820a86a",
       "mode": "100644",
       "bytes": 25768,
-      "sha256": "9c0db6214e07d378023cfcbbf448f791613fc20e291c4e943a2f845796340ccc"
+      "sha256": "20937977bbe13966bd24020afaa86ba62dfe07ad99cb8dbe695a68a41283800f"
     },
     {
       "path": "CONTRIBUTING.md",
@@ -223,17 +223,17 @@
     },
     {
       "path": "README.md",
-      "git_blob": "156e1d59661dd8a59301e54748566272b1f4f49b",
+      "git_blob": "76ee438d75a154b4ebd393f287135abeee50fa1d",
       "mode": "100644",
-      "bytes": 33252,
-      "sha256": "1c47b2d9e01915ab26564563c5f936ded1a033585f98dba973e0ab3558ef42e2"
+      "bytes": 34243,
+      "sha256": "9d0e01d3ccfd5d70f8428ad74929521c7213f2b5210028bbc8b373c291a55abc"
     },
     {
       "path": "RELEASE_NOTES.md",
-      "git_blob": "b4c927145c82bb41df1c3fcfce45591231e2bd89",
+      "git_blob": "e14e4fd7cf86c621b74c1c7974041aab6ea11002",
       "mode": "100644",
-      "bytes": 49149,
-      "sha256": "2609dd3b53b5f1faa4092c81585089d6b2e40c3e428e86a4a75ebf842b32fb1a"
+      "bytes": 51104,
+      "sha256": "8244d152750d18304a3788e0fd9ad489b8bdf0d2f6c9562d116e0fed1ddadceb"
     },
     {
       "path": "TESTING.md",
@@ -265,10 +265,10 @@
     },
     {
       "path": "antigravity-plugin/spike/README.md",
-      "git_blob": "1ccf6c036f280387ad6e20df243eba838f1ff3c8",
+      "git_blob": "70095a1818e059c9ab8c06caecf8af111a3e303e",
       "mode": "100644",
-      "bytes": 2896,
-      "sha256": "6ee9bfe0b8473d72a7e9fdc792737b9830cd841cadc1aa193e2251fc5f4a0237"
+      "bytes": 2917,
+      "sha256": "0bb158b26c51c7a6c625a569bd35b2fe0bad97d52cbb2b718fb504ed0613f70e"
     },
     {
       "path": "antigravity-plugin/spike/app/index.html",
@@ -335,10 +335,10 @@
     },
     {
       "path": "antigravity-plugin/spike/plugin.json",
-      "git_blob": "c96aed877f30e46ffc128165adc7ae7e425f437b",
+      "git_blob": "c9aa30193ed7e6c245e0ba23902f2e7f515934a2",
       "mode": "100644",
-      "bytes": 1048,
-      "sha256": "52d2dc370f38537c2441b84493ab7e93d83687f0061c9d4b7b8ea7afd781ac6b"
+      "bytes": 1122,
+      "sha256": "b0c20895b17bde9bf5eb81b95dd627ca9a6d719c56728056b842811cbd2d4e89"
     },
     {
       "path": "antigravity-plugin/spike/rules/AGENTS.md",
@@ -349,10 +349,17 @@
     },
     {
       "path": "antigravity-plugin/spike/server/spike_public_mcp.py",
-      "git_blob": "2842ff4fc234c43d917bce03eea75f4e339160a4",
+      "git_blob": "f4eab9d772f24e6e801fac5582c8e7bfd406f8db",
       "mode": "100644",
-      "bytes": 19152,
-      "sha256": "069f6ad2f3d378f20be943951722714da3e2d2efd41b6f8f21e81dacf1c7dae2"
+      "bytes": 20637,
+      "sha256": "def60d7e4c4bf1a4907ae24308c58dec0cd8d7dd630cb585674cfab894356318"
+    },
+    {
+      "path": "antigravity-plugin/spike/server/spike_runtime_discovery.py",
+      "git_blob": "5557e8b96aff48cb9e27425c34fe853ed9e92220",
+      "mode": "100644",
+      "bytes": 8779,
+      "sha256": "62d1276434409204cd6e35a84bd109157dbafea04d5d656b40307fdf651b1a6f"
     },
     {
       "path": "antigravity-plugin/spike/skills/spike-cli-and-packages/SKILL.md",
@@ -405,10 +412,10 @@
     },
     {
       "path": "antigravity-plugin/spike/tests/test_public_spike_plugin.py",
-      "git_blob": "ce0ac07cb195e27032f9f4eee9ddef71be0fdecc",
+      "git_blob": "6b3a05876eb92f1a30d9172a2dacda02d87e3270",
       "mode": "100644",
-      "bytes": 10953,
-      "sha256": "5e41e67357f33a5ad183a5dce7e852349bf66f94f3175c8a4a5d9395e9c575c4"
+      "bytes": 12635,
+      "sha256": "185459573878f2ccb86af574d1a7c6aa7be983d97d7c9f29b3c9cb9adde72ffc"
     },
     {
       "path": "app/em-machine-preview.html",
@@ -447,17 +454,17 @@
     },
     {
       "path": "app/package-lock.json",
-      "git_blob": "1a26d078a977cf87c1225cc1b96ed92a794648ed",
+      "git_blob": "1674f983c206cc7373a4f122afbae3933d7facf5",
       "mode": "100644",
       "bytes": 75276,
-      "sha256": "06bf79fce673fe7c2c80988dd5a53168ba0abf51bc885b2ece6b2af3652d36ee"
+      "sha256": "e688500ac1c14816764013f42138f90c9e86f5246c8ffa1583f98550ae069bc0"
     },
     {
       "path": "app/package.json",
-      "git_blob": "b01eff7a87889eeaea78fdfab428eae036c89ce9",
+      "git_blob": "dc4e5106e1ff1d8f6bcb5e4a5a880724c6ff6c3a",
       "mode": "100644",
       "bytes": 18091,
-      "sha256": "6d3c0b67c87110cc02ce41c595de2d1e398749bec4d9bd7bd1d90d5279eb752c"
+      "sha256": "d171f860413108108810c263ae49355e520c83c612fda4a999f246bcd268f1fc"
     },
     {
       "path": "app/public/demo/ebrake1.kicad_pcb",
@@ -2078,10 +2085,10 @@
     },
     {
       "path": "app/scripts/test-focus-tool-deck.mjs",
-      "git_blob": "cc597a8df356fddf61e101f30d6cc0e2507e587b",
+      "git_blob": "4a9e99e1aade0af07c85162b23b0734d8e27b5a7",
       "mode": "100644",
-      "bytes": 4213,
-      "sha256": "898c0f443e51d1f08fe32a77404d778f994048246f2b1aa5b2f26036f3f16193"
+      "bytes": 4316,
+      "sha256": "6e2768ed73d1e873950dd83d9992936e1778cfdcc425e2695e13dfab71510048"
     },
     {
       "path": "app/scripts/test-focused-board-layers.mjs",
@@ -3058,10 +3065,10 @@
     },
     {
       "path": "app/scripts/test-table-theme.mjs",
-      "git_blob": "fced4292a4eb237065585eebd5716295dd485960",
+      "git_blob": "18aeec475bac8ab05bd4450539c414131fd28e03",
       "mode": "100644",
-      "bytes": 3673,
-      "sha256": "ab9724dcc98da42cc45bd2eb62203227d86dce32d95daece718295148c988fba"
+      "bytes": 3691,
+      "sha256": "577ecad87298678a66fc9603cb3f0d710ddac4e02c6c9be8f056ed4d44b2066c"
     },
     {
       "path": "app/scripts/test-terminal-table.mjs",
@@ -3527,17 +3534,17 @@
     },
     {
       "path": "app/src-tauri/Cargo.lock",
-      "git_blob": "0b0f7c2e29dcdb6b21fbfe07431e3f1b0f8257ef",
+      "git_blob": "0b6887d1b21fde919bc6fb1c8bb2497be927cfd5",
       "mode": "100644",
       "bytes": 132695,
-      "sha256": "d9d844829f1be425c4c1e6e8e78f1f825a0a43eab5899e86c142e91949ba9c8b"
+      "sha256": "884034733f9967910f8df8e5dfc7673e9a201f8f835cf4863e128859dc7304f9"
     },
     {
       "path": "app/src-tauri/Cargo.toml",
-      "git_blob": "afe4b531be745d51e75883eb48bc511c8c95ce7b",
+      "git_blob": "063d945c247a085a0f8c1b667bd4cdae86b4c14b",
       "mode": "100644",
       "bytes": 857,
-      "sha256": "38f7de6f965d7fb04697eebde71bfd68e6a16235d0dd021d63298d9301675f38"
+      "sha256": "b8b105a05cddcd921a53a966da397228d7129b526395715e6e2dc8134e4434b4"
     },
     {
       "path": "app/src-tauri/build.rs",
@@ -3709,10 +3716,10 @@
     },
     {
       "path": "app/src-tauri/src/lib.rs",
-      "git_blob": "678fa0cf0a77b8cf205a5d64f109258b7f42ff73",
+      "git_blob": "80525d0a2cd4c677b90df533394fa2d24c341dec",
       "mode": "100644",
-      "bytes": 110862,
-      "sha256": "cc49dd645c5e72ae52195720da5670aeecf32f69d862a4dfb5be9a0e8caacbb2"
+      "bytes": 115238,
+      "sha256": "338cd0c8fdedbddab09678d13ea951c2110820d02f3145d8ef726993db827071"
     },
     {
       "path": "app/src-tauri/src/main.rs",
@@ -3765,10 +3772,10 @@
     },
     {
       "path": "app/src-tauri/tauri.conf.json",
-      "git_blob": "177f6659cde38d7fade097732615104150ee713b",
+      "git_blob": "b0dfcae302433c1c43635f4408b7104463a9161e",
       "mode": "100644",
-      "bytes": 3344,
-      "sha256": "cf32e9df122f299a1253c83730dc9e4ddd35cc90ea5ab1baa6ea2097939d4cf2"
+      "bytes": 3399,
+      "sha256": "2788c5f2e0bc7e66e3201593e218023d9fc7e707f76d3467a3d12785232a1da4"
     },
     {
       "path": "app/src-tauri/tauri.production.conf.json",
@@ -3821,17 +3828,17 @@
     },
     {
       "path": "app/src/AnalysisGuide.tsx",
-      "git_blob": "96a37818455300ce2282aa7cfecbd1418459968a",
+      "git_blob": "5fb7fd05802bc9fd65d9f57da4695c1c64a45226",
       "mode": "100644",
-      "bytes": 21416,
-      "sha256": "303ef6da59662ec8de6deedd90470dae11d0624355065ada5aedc39cc28f19e2"
+      "bytes": 21843,
+      "sha256": "dc99e9226fb639fd3d379340d0c35ff80d92303238906984298bac9f0278578e"
     },
     {
       "path": "app/src/App.tsx",
-      "git_blob": "ada455988bee93b255654b477aba53eff7fc8ca3",
+      "git_blob": "132cea9528e8cb935cd88cfd282c5f95070cdc65",
       "mode": "100644",
-      "bytes": 841431,
-      "sha256": "9ee9697fd5deb6f0d78f0d47a812de8e80db8b5ed856d3ae2fc6721e880e63ed"
+      "bytes": 845026,
+      "sha256": "10a4235c6d367e339bd9af3f018d1d5e359a3adf5445eec8065d66b652d46e9e"
     },
     {
       "path": "app/src/AppErrorBoundary.tsx",
@@ -4122,10 +4129,10 @@
     },
     {
       "path": "app/src/BoardViewport.tsx",
-      "git_blob": "6a4a701cf9e30c5d174afe980b333d93c8c758bd",
+      "git_blob": "e0ce05797228843139af512fcdd394d62def4221",
       "mode": "100644",
-      "bytes": 346764,
-      "sha256": "740b72443efee6b500165c67ab930c95e38dc20328ca137ee0f4b8c0dbb0206a"
+      "bytes": 349813,
+      "sha256": "ee96b24b5554a51bdea8922da9b8300a52c19f3597b2f90e5df170fde8f8ab19"
     },
     {
       "path": "app/src/BondManager.tsx",
@@ -4133,6 +4140,13 @@
       "mode": "100644",
       "bytes": 11009,
       "sha256": "823d0eac4a24f4951793b51012425a6111601cbc0e3959ee54d5e048c5d5fffb"
+    },
+    {
+      "path": "app/src/BundledExamplesPanel.tsx",
+      "git_blob": "ab4c1e95aa041a4faade71bbdf30aa5aca21388a",
+      "mode": "100644",
+      "bytes": 2352,
+      "sha256": "c71877a0bb34e45e199e3f35233bc3c0c8a7a161b8c2d8c29d38f9cb5cf6cab9"
     },
     {
       "path": "app/src/CameraViewIcons.tsx",
@@ -4199,10 +4213,10 @@
     },
     {
       "path": "app/src/DataTable.tsx",
-      "git_blob": "b20683af520626415fa17e0fc4e55887a2d01642",
+      "git_blob": "1a4880f1ece761a807399531f20dc94ab5d80094",
       "mode": "100644",
-      "bytes": 7838,
-      "sha256": "7bc80bd8b22c2c4bcbd39027f499419e490e08ee5a9e5ba7d0f106e8a24f45cd"
+      "bytes": 7849,
+      "sha256": "7b0408d7447d50ca9b195f2e4b984b48f25672b201144897a9b2f6286c11fd20"
     },
     {
       "path": "app/src/DesktopCloseDraftDialog.tsx",
@@ -4423,17 +4437,17 @@
     },
     {
       "path": "app/src/FocusToolDeck.tsx",
-      "git_blob": "d6756ec51082c5638051cc53e804894b1885444e",
+      "git_blob": "31a9238180823766990990fdf59650f57ce12723",
       "mode": "100644",
-      "bytes": 8914,
-      "sha256": "59f34c379b7b7c45fbb0557b05626914d6d97e28b18191e087e7d5f5bda478db"
+      "bytes": 9934,
+      "sha256": "83889000c473f3f85114b28af32f0b2bc1981969e7a2bc6a603e95133e4d9cfa"
     },
     {
       "path": "app/src/FocusWorkspace.css",
-      "git_blob": "6cc1befc1f55fd9c26b3108863ed66bcf0477b43",
+      "git_blob": "3643eadb4cf86425e4ce0eb21e0717f192df4e6f",
       "mode": "100644",
-      "bytes": 29243,
-      "sha256": "d869bdd9699ad0bb21c454173230a8018798d30c87036fe6a4f3d019e3ab0e9e"
+      "bytes": 30662,
+      "sha256": "e9b7e4bf0fd2ddf27a8965775e4db19c0fb9c8a90b331c55f833c1cc00e7a9de"
     },
     {
       "path": "app/src/GmshPcbMeshSetup.tsx",
@@ -4444,10 +4458,10 @@
     },
     {
       "path": "app/src/HelpCenter.tsx",
-      "git_blob": "c575271f2203bfcf56fb8e217d020a8fc39a282b",
+      "git_blob": "db8c465dcfd04f0a3be4b1807f34440b4bd81289",
       "mode": "100644",
-      "bytes": 23677,
-      "sha256": "b90fbf746e9d6a15cb68f654186e315642f7934a3382c6af217a63ceb25b5822"
+      "bytes": 23888,
+      "sha256": "ee95ddafe92ec31ea44be8657b6d69dee7dd4b946961fe0c4a28bbcc6ad971d5"
     },
     {
       "path": "app/src/HelpMarkdown.tsx",
@@ -4822,10 +4836,10 @@
     },
     {
       "path": "app/src/ProjectManager.tsx",
-      "git_blob": "1fa52c2dc5c04ae5234021acda6adf1d559648ed",
+      "git_blob": "454ade8eba1d53703f119862f5959dbc0e25b5c3",
       "mode": "100644",
-      "bytes": 4936,
-      "sha256": "a6715c410cee2085e789445fe5fa7d99b2dcb369669c469946283070e3a20676"
+      "bytes": 5245,
+      "sha256": "fc9c2b144ca80f5a1ce8f615a0344675ec487c126a91a8dceb86e3926f8d3541"
     },
     {
       "path": "app/src/ProjectUpgradeDialog.tsx",
@@ -4955,10 +4969,10 @@
     },
     {
       "path": "app/src/ResultVisualizationPanel.tsx",
-      "git_blob": "e0aec5a3a006a88463119bfee0c32e884d6069ea",
+      "git_blob": "63bc3db6570e226f17cc816f2918df1f127e34f9",
       "mode": "100644",
-      "bytes": 50994,
-      "sha256": "409c6174ab4238b742dba4e638782bba1bdda18c404fa11a2f127bfa97447322"
+      "bytes": 51072,
+      "sha256": "b3ff12668a339e219f0bf39a536bfaacf6dbb0fb8da177967cc7952891ae3bb1"
     },
     {
       "path": "app/src/RetainedVolumeEngineSetup.tsx",
@@ -5004,10 +5018,10 @@
     },
     {
       "path": "app/src/SavedThermalResults.tsx",
-      "git_blob": "382c1e1fa404ea024bb895f8928f88c08923145d",
+      "git_blob": "1d5bf364d00ac6636adc77686e66d6f34e1f1c00",
       "mode": "100644",
-      "bytes": 11893,
-      "sha256": "1e59572c3bc622d03a52b815c0012f88ffd4622bc80dff14c745757c2cbe09fa"
+      "bytes": 11993,
+      "sha256": "9e6c76cc35d11991a423684b3534ac1e496ea50ec20588aac3c5b75c4de05558"
     },
     {
       "path": "app/src/SceneNavigator.tsx",
@@ -5179,10 +5193,10 @@
     },
     {
       "path": "app/src/SolverSuitePanel.tsx",
-      "git_blob": "372825cab255d3e019fde08745a6741f578dc003",
+      "git_blob": "bbec716b3b93523d21854d7312fe42a9149ed035",
       "mode": "100644",
-      "bytes": 8720,
-      "sha256": "738c1b703762e26bc9ac5fe63107d90dee95d3bd8087760dd3d3cb6288024f69"
+      "bytes": 8738,
+      "sha256": "a626e289f205f3b15f1d395be6bed0f2055514e1e5985c677eeb94644a74f0d5"
     },
     {
       "path": "app/src/SourceCapacityResults.tsx",
@@ -5228,10 +5242,10 @@
     },
     {
       "path": "app/src/StudyManager.tsx",
-      "git_blob": "d9860d08eb153c79a137bc596f51b2e40b58f9da",
+      "git_blob": "f53a92eef5903bec4b2beb238b2e6d5410729ab7",
       "mode": "100644",
-      "bytes": 28123,
-      "sha256": "1038c88f9e67a11e3350abc2b30fdefdd4b42510d93a0ab2e5d60923a484f45f"
+      "bytes": 28185,
+      "sha256": "992896120ef32efbc7dff881637c65207810e4d1cc58d2a18d73300fc07fafd6"
     },
     {
       "path": "app/src/StudyNavigator.tsx",
@@ -5417,10 +5431,10 @@
     },
     {
       "path": "app/src/UniversalSettingsModal.tsx",
-      "git_blob": "96f163840aca62e1e509cabd8593be3aa15da57b",
+      "git_blob": "718d183d936f6725c2e96231a535bfe92ee6e0d9",
       "mode": "100644",
-      "bytes": 10595,
-      "sha256": "edf3cfc7be947cd67f0a6761cb6dadd28b1b7f9c36211b63ad1f939005e777dc"
+      "bytes": 10857,
+      "sha256": "1e3bd08fec7ac4d53f43faa3ddd86cc29c776c493e882ab033e3a91f247aac25"
     },
     {
       "path": "app/src/ViewportActionMenu.css",
@@ -5557,10 +5571,10 @@
     },
     {
       "path": "app/src/WorkspaceViewTabs.css",
-      "git_blob": "4c030169581f688e50b51d6b4d9e4578b4cc57f9",
+      "git_blob": "0432e22ddf4b8b58acca57f7c43319bafbe2b9a8",
       "mode": "100644",
-      "bytes": 6941,
-      "sha256": "e36fd5fe792c7878f30106980e608794dcf283d030162c3922ab7fcaf8d94dc3"
+      "bytes": 6923,
+      "sha256": "dda132181d8fc7ea90f3f178de3d94b0e93b859e6fa3a65a75f959e32263a07c"
     },
     {
       "path": "app/src/WorkspaceViewTabs.tsx",
@@ -5613,10 +5627,10 @@
     },
     {
       "path": "app/src/appSettings.ts",
-      "git_blob": "e1b3ccda63e7a9c00614e39b8d2d4268aac813bb",
+      "git_blob": "a39294df94745cddc526ab8c63b41708bee4834f",
       "mode": "100644",
-      "bytes": 6134,
-      "sha256": "6eccc8605324a66e8d1d7e32a2c0ca81c92ddba41917dd21bd31dea1e2fbc329"
+      "bytes": 6560,
+      "sha256": "a108f5f85ac37e3639f040ad6edc6998bc22f3be1d8253c392cec1960eee8784"
     },
     {
       "path": "app/src/appUpdateModel.ts",
@@ -5627,10 +5641,10 @@
     },
     {
       "path": "app/src/appVersion.ts",
-      "git_blob": "d796e65cd733182dc5f41728b10594a5d2739802",
+      "git_blob": "a6772fbdf2a3ba049c64e42c0a5a8e4fab04779b",
       "mode": "100644",
       "bytes": 188,
-      "sha256": "4d0777da0f5d3f095795c801fc58f5322f5b7f02219bb5ec910a3c9d5b206e60"
+      "sha256": "b4b164f8fe31e7710e3f7adac17e729382896e55aa62e3b5a580e729c918c783"
     },
     {
       "path": "app/src/assemblyAdmission.ts",
@@ -6009,6 +6023,20 @@
       "mode": "100644",
       "bytes": 1766,
       "sha256": "acd457d212ce516ca560ade8645cffe427d6958bbf550de4fd374b2606723622"
+    },
+    {
+      "path": "app/src/bundledExamples.css",
+      "git_blob": "a87903e3d449c55adb5d84521562e22e0156aed1",
+      "mode": "100644",
+      "bytes": 2130,
+      "sha256": "c1726845d9f1690c6c4590ccfa6266bbe7afd4ca30b3e37bd5e0556367e05359"
+    },
+    {
+      "path": "app/src/bundledExamples.ts",
+      "git_blob": "4bca038871c906dfc860f005d80f77df080e148b",
+      "mode": "100644",
+      "bytes": 3717,
+      "sha256": "61ec2497356c740c360aa6bcf778804b968ae1da2bf17389ca6cd8546547c97d"
     },
     {
       "path": "app/src/buttonStandard.css",
@@ -6523,10 +6551,10 @@
     },
     {
       "path": "app/src/helpControls.generated.json",
-      "git_blob": "082482c13cab51d0e1895e73a3016322654433b0",
+      "git_blob": "49c82851602dbda5828fea9644c8213b581cc1bb",
       "mode": "100644",
-      "bytes": 828500,
-      "sha256": "6968bb5e24209eb01f94219f065f5bf89d93c2861bd9242dc74717ae8171df52"
+      "bytes": 829295,
+      "sha256": "e8e12989ca2ea1e8de04280373c12d0f722dfab9f1393ee57f8c0d0710fd357b"
     },
     {
       "path": "app/src/helpDemos.tsx",
@@ -6576,6 +6604,13 @@
       "mode": "100644",
       "bytes": 6464,
       "sha256": "4f3515dd9f2c784e4316dd0236be8fb601f6e43f4934bb3a75b7e7d252aefcf6"
+    },
+    {
+      "path": "app/src/infiniteHorizonGrid.ts",
+      "git_blob": "fc9488f6dfe336eba26effc95fd27958bfab9b49",
+      "mode": "100644",
+      "bytes": 6719,
+      "sha256": "adeeb16423a19c10ce308bc1b71aca2abca37837bcb6ed5e34ab7599760f0997"
     },
     {
       "path": "app/src/interfaceLayout.css",
@@ -7615,10 +7650,10 @@
     },
     {
       "path": "app/src/tableTheme.css",
-      "git_blob": "4cda53c9265e23613c385c9058fdb9152f0b474c",
+      "git_blob": "e0859441bf0f590cd5478bacdba48ad6de89fa4c",
       "mode": "100644",
-      "bytes": 14073,
-      "sha256": "89ce52cf29af24b542f4cda1330a0ef77c5ff0a23354a8d6028c4bf970a4dab8"
+      "bytes": 16780,
+      "sha256": "7e9a627874552bfb4f9f95ed7051bfa502c5360547ce1d7b90b1a9e96478eebb"
     },
     {
       "path": "app/src/thermalAssembly.ts",
@@ -8035,10 +8070,10 @@
     },
     {
       "path": "app/src/workerBridge.ts",
-      "git_blob": "c89ff135aba2f976ca61e4d12bc442014e201d6f",
+      "git_blob": "2bbfeb25c8e92103af0ee8a65574575cf0a459de",
       "mode": "100644",
-      "bytes": 24586,
-      "sha256": "9ed7e28b28b1bcd0c3a9c60d520a88bb92c00a648926fc08a9999897413d3d3d"
+      "bytes": 25392,
+      "sha256": "d9385516ec6304924a09884850ead58e090c57ba68b329aa2ad680ed4d6f7f5d"
     },
     {
       "path": "app/src/workflowSchematic.css",
@@ -9446,6 +9481,13 @@
       "mode": "100644",
       "bytes": 13267,
       "sha256": "2a003b0627b22fb645037c598857284894affbee79d81c52c0481cc5a650487b"
+    },
+    {
+      "path": "docs/GETTING_STARTED.md",
+      "git_blob": "d030e1e7e324702253afa66fef4709f7041ce5f7",
+      "mode": "100644",
+      "bytes": 6275,
+      "sha256": "7f1de6c71581715834793adc6bbb47a690bb12a0d66a0518dcf660c27c90fdcc"
     },
     {
       "path": "docs/HARNESS_ENGINEERING.md",
@@ -33249,10 +33291,10 @@
     },
     {
       "path": "python/spike_core/__init__.py",
-      "git_blob": "0b4da63e9928ab3b7a7547e2477c36af81b33488",
+      "git_blob": "9af7b50d2c4270a2386156090f796b264370f0aa",
       "mode": "100644",
       "bytes": 3174,
-      "sha256": "cf8734ee8196bab8ed8388a21979ae59a367f0d466d0c9ebd229dadcf327dc14"
+      "sha256": "c29b5c003ac17b5ec583decd7c9f7ff1da4b839026dce029c21b3bdd1c0c1403"
     },
     {
       "path": "python/spike_core/__main__.py",
@@ -34600,10 +34642,10 @@
     },
     {
       "path": "python/spike_core/gmsh_extension_runtime.py",
-      "git_blob": "46511f5a39b5ad4a1211debf01fd12fd15e5f4f7",
+      "git_blob": "ce0e1f68f4765429caa2181bbf11810917943552",
       "mode": "100644",
-      "bytes": 6882,
-      "sha256": "9ceb0cfcc81c9861a0338f3736699e961a6ea938287eb2ed3615cadc2ea8fb47"
+      "bytes": 8138,
+      "sha256": "87f4376de4a02e16930304722a3cdf75e9dd7351be0f9536fcfb42f2e0e8247e"
     },
     {
       "path": "python/spike_core/gmsh_occ_mesher.py",
@@ -35892,6 +35934,13 @@
       "mode": "100644",
       "bytes": 5591,
       "sha256": "dfcc61165261666c023f477d7efda502f5c326a02aeeaf366dbc517fba682d52"
+    },
+    {
+      "path": "python/spike_core/public_mcp_bridge.py",
+      "git_blob": "51ff2e76299954b1d5db3de885cfb5a7c2234652",
+      "mode": "100644",
+      "bytes": 2802,
+      "sha256": "1222b89d56a800bda634d6eb4c332c29f56a6c3108c9992d7f5f01458fff3037"
     },
     {
       "path": "python/spike_core/public_release_readiness.py",
@@ -40074,10 +40123,10 @@
     },
     {
       "path": "scripts/build_packaged_worker.py",
-      "git_blob": "8bf7a37d47af06cd91a58520f9de74bd50c095be",
+      "git_blob": "94a063ca97cdab1ef2eb30fbe08fa843ebbe9d60",
       "mode": "100644",
-      "bytes": 27006,
-      "sha256": "357d347c3ae61b41e4bf6962e694e43df15c5ebb11c4c45804753d874638797f"
+      "bytes": 27082,
+      "sha256": "4f7955a6b82c927436cbfdb90ca2e684eff7bc69e4ebe9f8968e89b53858dfa0"
     },
     {
       "path": "scripts/build_python_runtime_lock.py",
@@ -41530,10 +41579,10 @@
     },
     {
       "path": "scripts/spike_worker_entry.py",
-      "git_blob": "aafbb6490f42417a52b8597f99833f1c857bae9a",
+      "git_blob": "5a812f0a896b2b461889be5f8afed835bb0259ef",
       "mode": "100644",
-      "bytes": 1917,
-      "sha256": "39da86329cbd8d818f45c8a98304150529a909d06bf3cdff088086300ae4820d"
+      "bytes": 2099,
+      "sha256": "344ff8ec53b05ec24ef906e2326fe3626e92f5b12ee6b7e360bc3c7bccd8805f"
     },
     {
       "path": "scripts/stage_spikes_preview_installers.py",

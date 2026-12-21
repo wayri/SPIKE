@@ -346,7 +346,7 @@ export default function AnalysisGuide({ boardLoaded, resultAvailable, onNavigate
   };
 
   return <aside className="analysis-guide floating-panel" aria-label="Analysis guide">
-    <div className="floating-heading"><div><CircleHelp size={15} /><b>ANALYSIS GUIDE</b></div><button type="button" title="Close guide" aria-label="Close guide" onClick={onClose}><X size={15} /></button></div>
+    <div className="floating-heading"><div><CircleHelp size={15} /><b>ANALYSIS GUIDE</b></div><button type="button" className="spike-panel-close spike-control--icon" title="Close guide" aria-label="Close guide" onClick={onClose}><X size={15} /></button></div>
     <div className="analysis-guide-body">
       <label htmlFor="analysis-guide-flow">Analysis workflow</label>
       <select id="analysis-guide-flow" value={flow} onChange={event => { setFlow(event.target.value as GuideFlow); setIndex(0); }}>

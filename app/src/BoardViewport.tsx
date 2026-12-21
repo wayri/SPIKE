@@ -1,6 +1,7 @@
 import { resultVectorGlyphs, type ResultVectorGlyph } from "./resultVectorGlyphs";
 import { appendProceduralDrillHoles, proceduralPadDrillPath } from "./proceduralDrillGeometry";
 import { viewportBackgroundColor, worldGridSize, type ViewportBackground } from "./viewportEnvironment";
+import { createInfiniteHorizonGrid, type InfiniteHorizonGridHandle } from "./infiniteHorizonGrid";
 import { assemblyNetLabels } from "./assemblyNetLabels";
 import { applyNetFocusColor } from "./netFocusMaterial";
 import { viewportMouseButtons } from "./viewportMouseNavigation";
@@ -1173,6 +1174,9 @@ function BoardViewportRenderer({ qualityTarget, vizOptions, onVizStatus, onEmiSc
   const resultGroupRef = useRef<THREE.Group>();
   const tracePopupRef = useRef<HTMLElement>(null);
   const axisGroupRef = useRef<THREE.Group>();
+  const infiniteGridRef = useRef<InfiniteHorizonGridHandle | null>(null);
+  const gridStateRef = useRef({ z: -1.5, visible: true, fadeRadius: 450, minorStep: 5, majorStep: 25 });
+  const viewportLightsRef = useRef<{ hemisphere: THREE.HemisphereLight; ambient: THREE.AmbientLight } | null>(null);
   const hoverProbeGroupRef = useRef<THREE.Group>();
   const thermalGroupRef = useRef<THREE.Group>();
   const assemblyModelPickablesRef = useRef<THREE.Object3D[]>([]);
@@ -1587,7 +1591,12 @@ function BoardViewportRenderer({ qualityTarget, vizOptions, onVizStatus, onEmiSc
 
     const hemisphere = new THREE.HemisphereLight(0xdce6e8, 0x506965, 0.9);
     scene.add(hemisphere);
-    scene.add(new THREE.AmbientLight(0xb8c9cb, 0.34));
+    const ambient = new THREE.AmbientLight(0xb8c9cb, 0.34);
+    scene.add(ambient);
+    viewportLightsRef.current = { hemisphere, ambient };
+    const infiniteGrid = createInfiniteHorizonGrid(viewportBackground);
+    scene.add(infiniteGrid.mesh);
+    infiniteGridRef.current = infiniteGrid;
     const lightTarget = new THREE.Object3D();
     lightTarget.name = "camera-light-target";
     scene.add(lightTarget);
@@ -2505,6 +2514,26 @@ function BoardViewportRenderer({ qualityTarget, vizOptions, onVizStatus, onEmiSc
       else controls2d.update();
       const vectorLayoutActive = viewModeRef.current === "2D" && host.classList.contains("layout-active");
       if (!vectorLayoutActive) {
+        const gridHandle = infiniteGridRef.current;
+        if (gridHandle) {
+          const is3d = viewModeRef.current === "3D";
+          const camDist = is3d ? perspective.position.distanceTo(controls3d.target) : 200;
+          const fadeRadius = Math.max(gridStateRef.current.fadeRadius, camDist * 2.8, 320);
+          // Smooth octave step scaling so minor/major lines stay legible at any zoom.
+          const rawStep = Math.max(0.5, camDist / 28);
+          const pow10 = Math.pow(10, Math.floor(Math.log10(rawStep)));
+          const frac = rawStep / pow10;
+          const minorStep = frac <= 1 ? pow10 : frac <= 2 ? 2 * pow10 : frac <= 5 ? 5 * pow10 : 10 * pow10;
+          gridHandle.update({
+            targetX: controls3d.target.x,
+            targetY: controls3d.target.y,
+            z: gridStateRef.current.z,
+            fadeRadius,
+            minorStep,
+            majorStep: minorStep * 5,
+            visible: is3d && gridStateRef.current.visible,
+          });
+        }
         renderer.info.reset();
         renderer.clear();
         renderer.clippingPlanes = viewModeRef.current === "3D" ? sectionPlanesRef.current : [];
@@ -2596,6 +2625,12 @@ function BoardViewportRenderer({ qualityTarget, vizOptions, onVizStatus, onEmiSc
       clearGroup(siCrosstalkGroup);
       siCrosstalkPickablesRef.current = [];
       clearGroup(axisGroup);
+      if (infiniteGridRef.current) {
+        scene.remove(infiniteGridRef.current.mesh);
+        infiniteGridRef.current.dispose();
+        infiniteGridRef.current = null;
+      }
+      viewportLightsRef.current = null;
       clearGroup(hoverProbeGroup);
       // Keep shared live clones safe; late cancelled loads release on completion.
       gltfSceneCache.releaseIdle();
@@ -4238,6 +4273,32 @@ function BoardViewportRenderer({ qualityTarget, vizOptions, onVizStatus, onEmiSc
 
   useEffect(() => {
     if (sceneRef.current) sceneRef.current.background = new THREE.Color(viewportBackgroundColor(viewportBackground));
+    infiniteGridRef.current?.setTheme(viewportBackground);
+    const lights = viewportLightsRef.current;
+    if (lights) {
+      if (viewportBackground === "light") {
+        lights.hemisphere.color.setHex(0xffffff);
+        lights.hemisphere.groundColor.setHex(0xcbd5db);
+        lights.hemisphere.intensity = 1.05;
+        lights.ambient.color.setHex(0xeaf0f2);
+        lights.ambient.intensity = 0.44;
+      } else if (viewportBackground === "amoled") {
+        lights.hemisphere.color.setHex(0xd6ebee);
+        lights.hemisphere.groundColor.setHex(0x1f2e2c);
+        lights.hemisphere.intensity = 0.85;
+        lights.ambient.color.setHex(0x9fb8bc);
+        lights.ambient.intensity = 0.28;
+      } else {
+        lights.hemisphere.color.setHex(0xdce6e8);
+        lights.hemisphere.groundColor.setHex(0x506965);
+        lights.hemisphere.intensity = 0.9;
+        lights.ambient.color.setHex(0xb8c9cb);
+        lights.ambient.intensity = 0.34;
+      }
+    }
+    if (rendererRef.current && sceneRef.current && activeCameraRef.current) {
+      rendererRef.current.toneMappingExposure = viewportBackground === "light" ? 1.0 : viewportBackground === "amoled" ? 1.12 : 1.05;
+    }
   }, [viewportBackground]);
 
   useEffect(() => {
@@ -4246,25 +4307,32 @@ function BoardViewportRenderer({ qualityTarget, vizOptions, onVizStatus, onEmiSc
     clearGroup(group);
     const resultsActive = Boolean(analysisResult && resultVisualization?.visible && resultVisualization.mode !== "geometry");
     group.visible = (showAxes || showWorldGrid) && viewMode === "3D";
-    if (!group.visible) return;
     const { scale, centerX, centerY } = boardTransformRef.current;
     const worldBounds = visibleBoundsRef.current;
     const size = worldGridSize(Math.max(activeBoard ? activeBoard.width * scale : 0, worldBounds.size.x), Math.max(activeBoard ? activeBoard.height * scale : 0, worldBounds.size.y));
-    const divisions = 40;
-    const grid = new THREE.GridHelper(size, divisions, viewportBackground === "light" ? 0x607783 : 0x66808b, viewportBackground === "light" ? 0x7e929b : 0x30434b);
-    grid.rotation.x = Math.PI / 2;
-    grid.position.set(worldBounds.center.x, worldBounds.center.y, Math.min(activeBoard ? -boardThicknessMm(activeBoard) * scale / 2 : 0, worldBounds.center.z - worldBounds.size.z / 2) - 0.65);
-    grid.visible = showWorldGrid;
-    const materials = Array.isArray(grid.material) ? grid.material : [grid.material];
-    materials.forEach(material => {
-      material.transparent = true;
-      material.opacity = 0.22;
-      material.depthWrite = false;
-    });
-    grid.renderOrder = -10;
-    group.add(grid);
+    const gridZ = Math.min(activeBoard ? -boardThicknessMm(activeBoard) * scale / 2 : 0, worldBounds.center.z - worldBounds.size.z / 2) - 0.65;
+    gridStateRef.current = {
+      z: gridZ,
+      visible: showWorldGrid && viewMode === "3D",
+      fadeRadius: Math.max(size * 1.8, 360),
+      minorStep: 5,
+      majorStep: 25,
+    };
+    infiniteGridRef.current?.setTheme(viewportBackground);
+    if (infiniteGridRef.current) {
+      infiniteGridRef.current.update({
+        targetX: worldBounds.center.x,
+        targetY: worldBounds.center.y,
+        z: gridZ,
+        fadeRadius: gridStateRef.current.fadeRadius,
+        minorStep: 5,
+        majorStep: 25,
+        visible: gridStateRef.current.visible,
+      });
+    }
+    if (!group.visible) return;
     const axes = new THREE.AxesHelper(Math.max(size * 0.16, 8));
-    axes.position.set(-size / 2, -size / 2, grid.position.z + 0.04);
+    axes.position.set(0, 0, gridZ + 0.04);
     axes.visible = showAxes;
     axes.renderOrder = 140;
     group.add(axes);
@@ -4272,7 +4340,7 @@ function BoardViewportRenderer({ qualityTarget, vizOptions, onVizStatus, onEmiSc
     const xTicks = resultAxisTicks(activeBoard.bounds.minX, activeBoard.bounds.maxX);
     const yTicks = resultAxisTicks(activeBoard.bounds.minY, activeBoard.bounds.maxY);
     const tickLength = Math.max(size * 0.012, 1.2);
-    const axisZ = grid.position.z + 0.08;
+    const axisZ = gridZ + 0.08;
     const xAxisY = (centerY - activeBoard.bounds.minY) * scale;
     const yAxisX = (activeBoard.bounds.minX - centerX) * scale;
     const tickMaterial = new THREE.LineBasicMaterial({ color: 0x9bb5bf, transparent: true, opacity: 0.9, depthTest: false, depthWrite: false });

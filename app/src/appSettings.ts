@@ -8,7 +8,7 @@ export type AppSettings = {
   coordinateUnit: "mm" | "mil" | "inch";
   temperatureUnit: "C" | "F" | "K";
   significantDigits: number;
-  theme: "professional-dark" | "light" | "high-contrast" | "system";
+  theme: "professional-dark" | "light" | "amoled" | "high-contrast" | "system";
   uiScale: number;
   interfaceMode: InterfaceMode;
   viewportBackground: "dark" | "light" | "amoled";
@@ -79,7 +79,7 @@ export function loadAppSettings(): AppSettings {
       ...DEFAULT_SETTINGS,
       ...known,
       // The legacy command ribbon belongs exclusively to Classic layout.
-      theme: saved.theme === "light" || saved.theme === "high-contrast" || saved.theme === "system" ? saved.theme : "professional-dark",
+      theme: saved.theme === "light" || saved.theme === "amoled" || saved.theme === "high-contrast" || saved.theme === "system" ? saved.theme : "professional-dark",
       interfaceMode: saved.interfaceMode === "classic" ? "classic" : "clean",
       quickToolsVisible: saved.chromeVersion === 3 && saved.quickToolsVisible === true,
       chromeVersion: 3,
@@ -102,6 +102,13 @@ export function loadAppSettings(): AppSettings {
 
 export function toggleLegacyRibbon(settings: AppSettings): AppSettings {
   return { ...settings, ribbonVisible: settings.interfaceMode === "classic" && !settings.ribbonVisible };
+}
+
+export function themeToViewportBackground(theme: AppSettings["theme"]): AppSettings["viewportBackground"] {
+  if (theme === "light") return "light";
+  if (theme === "amoled" || theme === "high-contrast") return "amoled";
+  if (theme === "system" && typeof window !== "undefined" && window.matchMedia?.("(prefers-color-scheme: light)").matches) return "light";
+  return "dark";
 }
 
 export function saveAppSettings(settings: AppSettings): void {

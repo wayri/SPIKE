@@ -1,5 +1,37 @@
 # SPIKE Release Notes
 
+## SPIKE desktop 0.5.7 — AMOLED theme, horizon grid, bundled examples & Marketplace OOBE plugin
+
+**Channel:** engineering preview (unsigned source preparation; not production
+or physics-signoff qualified). Knowledgeable human numerical and firmware review
+remains pending.
+
+- **UI, viewport, AMOLED & bundled examples (`#6`):** added
+  `infiniteHorizonGrid.ts`, `bundledExamples.ts`, `BundledExamplesPanel.tsx`,
+  and `bundledExamples.css`; packaged `../../examples/packages` in
+  `app/src-tauri/tauri.conf.json` and wired backend listing/loading in
+  `app/src-tauri/src/lib.rs` and `workerBridge.ts`; updated AMOLED true-black
+  theme, `tableTheme.css`, `DataTable.tsx`, `UniversalSettingsModal.tsx`,
+  `FocusWorkspace.css`, `WorkspaceViewTabs.css`, flush resizable
+  `FocusToolDeck.tsx`, `BoardViewport.tsx`, `ProjectManager.tsx`, `App.tsx`,
+  `HelpCenter.tsx`, `AnalysisGuide.tsx`, `ResultVisualizationPanel.tsx`,
+  `SavedThermalResults.tsx`, `StudyManager.tsx`, `SolverSuitePanel.tsx`, and
+  theme/deck tests.
+- **Marketplace-ready Antigravity plugin, frozen worker & Startup Guide (`#8`):**
+  - Added `$schema` to `antigravity-plugin/spike/plugin.json` (`0.5.7`), pure-stdlib
+    `server/spike_runtime_discovery.py` + updated `server/spike_public_mcp.py`,
+    and expanded `test_public_spike_plugin.py` (`8` tests).
+  - Added `python/spike_core/public_mcp_bridge.py`, `--public-mcp` dispatch in
+    `scripts/spike_worker_entry.py`, and PyInstaller `--hidden-import` in
+    `scripts/build_packaged_worker.py`.
+  - Fixed frozen `SPIKE_HOME` source-root resolution in
+    `python/spike_core/gmsh_extension_runtime.py`.
+  - Added `docs/GETTING_STARTED.md` (with `THIRD_PARTY_NOTICES.md`-aligned
+    external-engine licenses and actual release asset names) and top Quick Links
+    in `README.md`.
+- Regenerated `helpReference.generated.json` & `helpControls.generated.json`
+  and bumped all tracked versions to `0.5.7`.
+
 ## SPIKE desktop 0.5.6 — README visuals, workflow GIF, Help Center refresh & `SelectSearchLayer`
 
 **Channel:** engineering preview (unsigned source preparation; not production

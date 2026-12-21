@@ -7,7 +7,7 @@ import { openContextScript } from "./contextScript";
 import { displayedCell, displayedRow, displayedTableContext } from "./tableContext";
 import "./DataTable.css";
 
-export type DataTableTheme = "professional-dark" | "light" | "high-contrast" | "system";
+export type DataTableTheme = "professional-dark" | "light" | "amoled" | "high-contrast" | "system";
 export type DataTableProps = TableHTMLAttributes<HTMLTableElement> & {
   label: string;
   showLabel?: boolean;

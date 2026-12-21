@@ -548,3 +548,23 @@ export async function subscribeNativeImportDrops(onDrop:(payload:unknown)=>void,
     return ()=>{drop();drag();};
   } catch(error) {drop();throw error;}
 }
+
+export type NativeBundledExample = {
+  fileName: string;
+  path: string;
+  sizeBytes: number;
+};
+
+/** Enumerate bundled `.spike` v3 packages strictly inside the verified resource directory. */
+export async function listNativeBundledExamples(): Promise<NativeBundledExample[]> {
+  if (!isDesktopShell()) return [];
+  return invoke<NativeBundledExample[]>("list_bundled_examples");
+}
+
+/** Validate and register a bundled `.spike` package filename in ApprovedFileState. */
+export async function approveNativeBundledExample(fileName: string): Promise<NativeBundledExample> {
+  if (!isDesktopShell()) {
+    throw new Error(`Opening bundled .spike package "${fileName}" requires the SPIKE desktop app.`);
+  }
+  return invoke<NativeBundledExample>("approve_bundled_example", { fileName });
+}
