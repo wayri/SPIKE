@@ -591,6 +591,8 @@ def build(*, keep_work: bool = False) -> tuple[Path, Path]:
         "--hidden-import",
         "python.spike_core.multiboard_autolink_cli",
         "--hidden-import",
+        "python.spike_core.public_mcp_bridge",
+        "--hidden-import",
         "python.spike_core.filled_cell_regions",
         "--hidden-import",
         "python.spike_core.track_junctions",

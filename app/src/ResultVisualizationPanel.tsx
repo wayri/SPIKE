@@ -228,7 +228,7 @@ export default function ResultVisualizationPanel({
     return `${number.toFixed(0)} B`;
   };
   return <section ref={panel} className={`floating-panel result-visualizer domain-${domain}`}>
-    <header className="floating-heading"><div><b>{coupledAssembly && !result ? "PROJECT RESULTS" : domain === "pi" ? "PI RESULT VIEWER" : "SI / HF RESULT VIEWER"}</b><span>{resultLabel}</span></div>{onTracePlots && <button onClick={onTracePlots}>Trace plots</button>}{onDetach && <button onClick={onDetach} title="Move result controls and analytics to a separate desktop window">Detach</button>}<button onClick={onClose} aria-label="Close"><X size={17} /></button></header>
+    <header className="floating-heading"><div><b>{coupledAssembly && !result ? "PROJECT RESULTS" : domain === "pi" ? "PI RESULT VIEWER" : "SI / HF RESULT VIEWER"}</b><span>{resultLabel}</span></div>{onTracePlots && <button onClick={onTracePlots}>Trace plots</button>}{onDetach && <button onClick={onDetach} title="Move result controls and analytics to a separate desktop window">Detach</button>}<button type="button" className="spike-panel-close spike-control--icon" onClick={onClose} aria-label="Close" title="Close"><X size={15} /></button></header>
     <div className="result-visualizer-body">
       <nav className="result-mode-list">
         {visibleModes.map(({ id, label, icon: Icon }) => {

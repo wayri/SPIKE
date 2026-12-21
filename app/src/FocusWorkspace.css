@@ -405,9 +405,16 @@
 .focus-tool-content .bottom-dock { display: flex; min-height: 400px; }
 .focus-tool-content .probe-results-overlay { position: static; height: auto; }
 .focus-tool-content .workspace-dock-actions { flex-wrap: wrap; }
-.focus-panel-resizer { position: absolute; z-index: 4; top: 50%; left: 0; width: 14px; min-width: 14px; height: 46px; min-height: 46px; display: grid; place-items: center; padding: 0; transform: translate(-50%,-50%); border: 1px solid var(--spike-table-border-strong); border-radius: 5px; color: var(--spike-table-muted); background: var(--spike-table-toolbar); box-shadow: var(--spike-popup-shadow); touch-action: none; cursor: ew-resize; }
-.focus-panel-resizer:hover { color: var(--spike-table-focus); border-color: var(--spike-table-focus); }
-.focus-panel-resizer:focus-visible { outline: 2px solid var(--spike-control-focus); outline-offset: 2px; }
+.focus-panel-resizer { position: absolute; z-index: 6; top: 0; bottom: 0; left: 0; width: 12px; min-width: 12px; height: 100%; min-height: 0; display: grid; place-items: center; padding: 0; transform: translateX(-50%); border: 0; border-radius: 0; color: var(--spike-table-muted); background: transparent; box-shadow: none; touch-action: none; cursor: col-resize; }
+.focus-panel-resizer::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; transform: translateX(-50%); background: transparent; transition: background 120ms ease; }
+.focus-panel-resizer-grip { position: relative; z-index: 1; width: 12px; height: 48px; display: grid; place-items: center; border: 1px solid var(--spike-table-border-strong); border-radius: 5px; color: var(--spike-table-muted); background: var(--spike-table-toolbar); box-shadow: var(--spike-popup-shadow); }
+.focus-panel-resizer:hover::before, .focus-panel-resizer[data-resizing="true"]::before { background: var(--spike-table-focus); }
+.focus-panel-resizer:hover .focus-panel-resizer-grip, .focus-panel-resizer[data-resizing="true"] .focus-panel-resizer-grip { color: var(--spike-table-focus); border-color: var(--spike-table-focus); }
+.focus-panel-resizer:focus-visible { outline: 2px solid var(--spike-control-focus); outline-offset: -2px; }
+/* Uniform top-right close button shared across side panels, drawers, and overlays. */
+.spike-panel-close { flex: 0 0 28px; width: 28px; min-width: 28px; height: 28px; min-height: 28px; padding: 0; margin-left: auto; display: inline-flex; align-items: center; justify-content: center; border: 1px solid transparent; border-radius: 4px; color: var(--spike-table-muted); background: transparent; cursor: pointer; }
+.spike-panel-close:hover:not(:disabled) { color: var(--spike-table-text-strong); background: var(--spike-table-hover); border-color: var(--spike-table-border-strong); }
+.spike-panel-close:focus-visible { outline: 2px solid var(--spike-control-focus); outline-offset: 1px; }
 .focus-shell .canvas-area { grid-template-rows: 32px minmax(0, 1fr) auto !important; }
 .focus-shell .top-actions > :not(.universal-search-trigger, .workspace-switcher, .interface-mode-control) { display: none; }
 .focus-shell .statusline, .focus-shell .workspace-statusline { min-width: 0; width: 100%; }
@@ -506,11 +513,12 @@
 .focus-tool-heading .focus-tool-window-actions { display:flex;align-items:center;gap:4px;flex:none; }
 @container tool-panel (max-width:600px) {
  .focus-tool-deck > .focus-tool-heading { display:grid;grid-template-columns:minmax(0,1fr) 28px;grid-template-areas:"location close" "actions actions";gap:5px;padding:6px 8px; }
- .focus-tool-deck > .focus-tool-heading > .panel-navigation { grid-area:location;min-width:0; }
+ .focus-tool-deck > .focus-tool-heading > :is(.panel-navigation, h2) { grid-area:location;min-width:0; }
  .focus-tool-heading > .focus-tool-window-actions { grid-area:actions;justify-content:flex-end; }
- .focus-tool-deck > .focus-tool-heading > button:last-child { grid-area:close; }
- .focus-tool-heading .focus-tool-window-actions button { width:28px;padding:4px; }
+ .focus-tool-deck > .focus-tool-heading > button:last-child { grid-area:close;justify-self:end; }
+ .focus-tool-heading .focus-tool-window-actions button { width:28px;min-width:28px;padding:4px; }
  .focus-tool-heading .focus-tool-window-actions button span { display:none; }
+ .focus-tool-heading .focus-tool-window-actions .focus-panel-scale { margin-right:auto; }
 }
 
 .focus-command-header { gap:4px; }
@@ -519,26 +527,26 @@
 .focus-command-header > .spike-control--compact { flex:none;width:28px;min-width:28px;padding:4px; }
 .focus-command-header > .spike-control--compact > span { display:none; }
 
-/* Phase B: Clean mode is strictly viewport-first with right-only expandable panel + slim tab rail. */
+/* Clean mode is strictly viewport-first with a flush right-docked expandable panel (zero dead right gap). */
 .app-shell.focus-shell.interface-clean .workspace-taskbar { display: none; }
 .app-shell.focus-shell.interface-clean.board-first {
   grid-template-rows: var(--ui-title-height, 48px) minmax(0, 1fr) 28px;
 }
 .app-shell.focus-shell.interface-clean .workspace.focus-workspace {
-  grid-template-columns: minmax(0, 1fr) 0px 44px;
-  grid-template-areas: "viewport focus-tool tab-rail";
+  grid-template-columns: minmax(0, 1fr) 0px;
+  grid-template-areas: "viewport focus-tool";
 }
 .app-shell.focus-shell.interface-clean #simulation-workspace.guided-run-open {
   grid-template-rows: 36px minmax(0, 1fr) !important;
-  grid-template-columns: minmax(0, 1fr) clamp(260px, var(--focus-panel-width, 360px), min(720px, 44vw)) 44px !important;
-  grid-template-areas: "commands commands commands" "viewport focus-tool tab-rail" !important;
+  grid-template-columns: minmax(0, 1fr) clamp(280px, var(--focus-panel-width, 360px), min(720px, 60vw)) !important;
+  grid-template-areas: "commands commands" "viewport focus-tool" !important;
 }
 .app-shell.focus-shell.interface-clean .workspace.focus-workspace.focus-panel-open,
 .app-shell.focus-shell.interface-clean .workspace.focus-workspace.guided-run-open {
-  grid-template-columns: minmax(0, 1fr) clamp(260px, var(--focus-panel-width, 360px), min(720px, 44vw)) 44px;
+  grid-template-columns: minmax(0, 1fr) clamp(280px, var(--focus-panel-width, 360px), min(720px, 60vw));
 }
 .app-shell.focus-shell.interface-clean .workspace.focus-workspace.focus-panel-expanded {
-  grid-template-columns: 0px minmax(0, 1fr) 44px;
+  grid-template-columns: 0px minmax(0, 1fr);
 }
 .app-shell.focus-shell.interface-clean .viewport-colorbar {
   bottom: 52px;
@@ -568,8 +576,8 @@
   .app-shell.focus-shell.interface-clean .workspace.focus-workspace.focus-panel-open,
   .app-shell.focus-shell.interface-clean .workspace.focus-workspace.guided-run-open,
   .app-shell.focus-shell.interface-clean #simulation-workspace.guided-run-open {
-    grid-template-columns: minmax(320px, 1fr) clamp(240px, 38vw, 340px) 44px !important;
+    grid-template-columns: minmax(280px, 1fr) clamp(260px, 42vw, 360px) !important;
     grid-template-rows: 36px minmax(0, 1fr) !important;
-    grid-template-areas: "commands commands commands" "viewport focus-tool tab-rail" !important;
+    grid-template-areas: "commands commands" "viewport focus-tool" !important;
   }
 }

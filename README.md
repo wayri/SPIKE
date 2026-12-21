@@ -7,7 +7,7 @@
 <p align="center"><strong>Local-first PCB multiphysics from single board to coupled multi-board assembly: PI, SI, thermal, EM/RF, antennas, meshing, CLI, and MCP.</strong></p>
 
 <p align="center">
-  <a href="https://github.com/wayri/SPIKE/releases/tag/v0.5.6"><img height="32" alt="Release 0.5.6" src="https://img.shields.io/badge/release-0.5.6-16a6a1?style=for-the-badge"></a>
+  <a href="https://github.com/wayri/SPIKE/releases/tag/v0.5.7"><img height="32" alt="Release 0.5.7" src="https://img.shields.io/badge/release-0.5.7-16a6a1?style=for-the-badge"></a>
   <a href="https://github.com/wayri/SPIKE/actions"><img height="32" alt="Cross-platform CI" src="https://img.shields.io/badge/CI-Windows_Linux_macOS-238636?style=for-the-badge"></a>
   <a href="https://github.com/wayri/SPIKE/releases"><img height="32" alt="GitHub release asset downloads" src="https://img.shields.io/github/downloads/wayri/SPIKE/total?style=for-the-badge&amp;label=release%20downloads&amp;color=16a6a1"></a>
   <a href="https://discord.gg/UCmeR9ypzQ"><img height="32" alt="Discord community" src="https://img.shields.io/badge/community-Discord-5865F2?style=for-the-badge&amp;logo=discord&amp;logoColor=white"></a>
@@ -21,6 +21,8 @@
   <img alt="Optional external engines" src="https://img.shields.io/badge/engines-Gmsh_5_%7C_Elmer_%7C_EMerge_3_%7C_Optycal-64748b?style=flat-square">
 </p>
 
+**Quick Links:** [Getting Started](docs/GETTING_STARTED.md) · [Antigravity Plugin](antigravity-plugin/spike/README.md) · [Headless CLI](docs/HEADLESS_AUTOMATION.md) · [Solver Status](docs/SOLVER_STATUS.md) · [Releases](https://github.com/wayri/SPIKE/releases)
+
 SPIKE is an open-source, local-first PCB multiphysics simulation workbench built for
 **KiCad** and **ODB++** designs — covering **power integrity (PI / DC IR drop / PDN)**,
 **signal integrity (SI / S-parameters / crosstalk / TDR)**, **thermal and airflow cooling**,
@@ -30,7 +32,7 @@ connector/harness analysis, native **`.spike` v3** packages, a **headless CLI**,
 **Model Context Protocol (MCP)** server.
 
 > [!WARNING]
-> **0.5.6 is an experimental engineering preview. Knowledgeable human numerical
+> **0.5.7 is an experimental engineering preview. Knowledgeable human numerical
 > and firmware review remains pending.** It is not a qualified, safety-assured,
 > or production engineering release. Publication does not qualify any method,
 > model, package, or result. Read the [release notes](RELEASE_NOTES.md),
@@ -48,31 +50,33 @@ Granular per-patch release history lives in [RELEASE_NOTES.md](RELEASE_NOTES.md)
 - **Native `.spike` v3 packages & curated public benchmarks:** `spike_package_io` round-trip verification and `6` directly desktop-openable `.spike` v3 archives under [examples/packages/](examples/packages/) covering mezzanine/harness PI+SI, Balanis patch, patch-on-mast interference, USB-PD buck thermal/PI, and ESP32 airflow/thermal.
 - **Public SPIKE Antigravity Plugin, refined CLI/MCP & Quick Suite matrix:** bundled Apache-2.0 [antigravity-plugin/spike/](antigravity-plugin/spike/README.md) with an offline `458 kB` inspector (`ui://spike/inspector.html`), `6` skills, `4` guided MCP prompts, `110` allowlisted MCP stdio tools (`89` core + `21` refined), refined CLI subcommands (`package`, `engine`, `antenna`, `thermal-elmer`, `batch`, `quick-*`), and the [WayriCAD Quick Suite capability matrix](docs/WAYRICAD_QUICK_SUITE_CAPABILITY_MATRIX.md).
 - **Filled-GND-plane DC IR & SI scaling improvements:** exact connected-region cell aggregation (`filled_cell_regions.py`), spatial-indexed active-edge clipping (`query_indexed_edges`), and coalesced track-endpoint splits (`track_junctions.py`) verified on real ZSWatch Dock/Watch and ESP32-ETH-IND boards to `~1e-17` residual *(dense 10–12L `67k`-pt planes remain an active optimization target)*.
+- **AMOLED true-black theme, infinite horizon grid & bundled examples launcher:** true-black AMOLED workspace/table polish, infinite horizon viewport grid (`infiniteHorizonGrid.ts`), flush resizable `FocusToolDeck` panel, and bundled `.spike` v3 showcase launcher (`BundledExamplesPanel.tsx` + `examples/packages` packaged in desktop builds).
+- **Getting Started & Marketplace-ready Antigravity plugin:** added [docs/GETTING_STARTED.md](docs/GETTING_STARTED.md), `$schema`-validated `antigravity-plugin/spike/plugin.json`, pure-stdlib auto-discovery launcher (`spike_runtime_discovery.py`) delegating to frozen `spike-worker --public-mcp` (`public_mcp_bridge.py`), and frozen `SPIKE_HOME` source-root resolution for Gmsh.
 - **Focused repo & extension cleanup:** pruned `7` unfinished experimental suites, `30` incomplete UI panels, unlinked dated docs, and pre-existing optics/particle stubs while keeping third-party engines (`Gmsh`, `Elmer FEM`, `EMerge`, `Optycal`) as user-installed external subprocesses — zero AGPL-3.0 or proprietary MKL binaries redistributed.
 
 ## Contents
 
 | Start here | Explore | Reference | Participate |
 | --- | --- | --- | --- |
-| [Download v0.5.6](#download-v056) | [Interface](#current-ui-and-navigation) | [Capabilities](#pcb-analysis-capabilities) | [Report an issue](https://github.com/wayri/SPIKE/issues) |
+| [Download v0.5.7](#download-v057) | [Interface](#current-ui-and-navigation) | [Capabilities](#pcb-analysis-capabilities) | [Report an issue](https://github.com/wayri/SPIKE/issues) |
 | [First workflow](#start-a-study) | [Analysis gallery](#analysis-gallery) | [Solver modules](#solver-modules-and-the-solver-suite) | [Contribute](CONTRIBUTING.md) |
 | [ESP32 walkthrough](docs/ESP32_QUICKSTART.md) | [`.spike` examples & benchmarks](#runnable-spike-v3-examples-and-public-benchmarks) | [CLI and MCP](#cli-mcp-and-documentation) | [Discord](https://discord.gg/UCmeR9ypzQ) |
 | [Release notes](RELEASE_NOTES.md) | [Headroom and limits](#part-limits-and-operating-headroom) | [Extensions](#extensions) | [License](#license) |
 
-## Download v0.5.6
+## Download v0.5.7
 
 Download the experimental preview package for your platform from
-[SPIKE releases](https://github.com/wayri/SPIKE/releases/tag/v0.5.6) and verify
+[SPIKE releases](https://github.com/wayri/SPIKE/releases/tag/v0.5.7) and verify
 its adjacent `.sha256` checksum. *(Verify the latest workflow run in [Actions](https://github.com/wayri/SPIKE/actions/workflows/release.yml) for publication status.)* Asset availability and CI
 success are packaging evidence, not numerical qualification or supported-platform
 acceptance.
 
 | Platform | Experimental package | SHA-256 |
 | --- | --- | --- |
-| Windows x64 | [**Download EXE**](https://github.com/wayri/SPIKE/releases/download/v0.5.6/SPIKE_0.5.6_x64-setup.exe) | [checksum](https://github.com/wayri/SPIKE/releases/download/v0.5.6/SPIKE_0.5.6_x64-setup.exe.sha256) |
-| Linux x86_64 | [**Download Flatpak**](https://github.com/wayri/SPIKE/releases/download/v0.5.6/SPIKE_0.5.6_linux-x86_64_EXPERIMENTAL.flatpak) | [checksum](https://github.com/wayri/SPIKE/releases/download/v0.5.6/SPIKE_0.5.6_linux-x86_64_EXPERIMENTAL.flatpak.sha256) |
-| macOS Apple silicon | [**Download DMG**](https://github.com/wayri/SPIKE/releases/download/v0.5.6/SPIKE_0.5.6_macos-arm64_EXPERIMENTAL.dmg) | [checksum](https://github.com/wayri/SPIKE/releases/download/v0.5.6/SPIKE_0.5.6_macos-arm64_EXPERIMENTAL.dmg.sha256) |
-| macOS Intel | [**Download DMG**](https://github.com/wayri/SPIKE/releases/download/v0.5.6/SPIKE_0.5.6_macos-x86_64_EXPERIMENTAL.dmg) | [checksum](https://github.com/wayri/SPIKE/releases/download/v0.5.6/SPIKE_0.5.6_macos-x86_64_EXPERIMENTAL.dmg.sha256) |
+| Windows x64 | [**Download EXE**](https://github.com/wayri/SPIKE/releases/download/v0.5.7/SPIKE_0.5.7_x64-setup.exe) | [checksum](https://github.com/wayri/SPIKE/releases/download/v0.5.7/SPIKE_0.5.7_x64-setup.exe.sha256) |
+| Linux x86_64 | [**Download Flatpak**](https://github.com/wayri/SPIKE/releases/download/v0.5.7/SPIKE_0.5.7_linux-x86_64_EXPERIMENTAL.flatpak) | [checksum](https://github.com/wayri/SPIKE/releases/download/v0.5.7/SPIKE_0.5.7_linux-x86_64_EXPERIMENTAL.flatpak.sha256) |
+| macOS Apple silicon | [**Download DMG**](https://github.com/wayri/SPIKE/releases/download/v0.5.7/SPIKE_0.5.7_macos-arm64_EXPERIMENTAL.dmg) | [checksum](https://github.com/wayri/SPIKE/releases/download/v0.5.7/SPIKE_0.5.7_macos-arm64_EXPERIMENTAL.dmg.sha256) |
+| macOS Intel | [**Download DMG**](https://github.com/wayri/SPIKE/releases/download/v0.5.7/SPIKE_0.5.7_macos-x86_64_EXPERIMENTAL.dmg) | [checksum](https://github.com/wayri/SPIKE/releases/download/v0.5.7/SPIKE_0.5.7_macos-x86_64_EXPERIMENTAL.dmg.sha256) |
 
 See [platform installation and CLI commands](docs/PLATFORM_PACKAGES.md).
 

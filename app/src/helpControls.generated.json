@@ -216,7 +216,7 @@
     "inputType": "button"
   },
   {
-    "id": "AnalysisGuide.tsx:352:18850",
+    "id": "AnalysisGuide.tsx:352:18900",
     "file": "AnalysisGuide.tsx",
     "line": 352,
     "kind": "select",
@@ -232,7 +232,7 @@
     "inputType": ""
   },
   {
-    "id": "AnalysisGuide.tsx:357:19333",
+    "id": "AnalysisGuide.tsx:357:19383",
     "file": "AnalysisGuide.tsx",
     "line": 357,
     "kind": "button",
@@ -248,7 +248,7 @@
     "inputType": "button"
   },
   {
-    "id": "AnalysisGuide.tsx:365:20342",
+    "id": "AnalysisGuide.tsx:365:20392",
     "file": "AnalysisGuide.tsx",
     "line": 365,
     "kind": "button",
@@ -264,7 +264,7 @@
     "inputType": "button"
   },
   {
-    "id": "AnalysisGuide.tsx:369:20753",
+    "id": "AnalysisGuide.tsx:369:20803",
     "file": "AnalysisGuide.tsx",
     "line": 369,
     "kind": "button",
@@ -280,7 +280,7 @@
     "inputType": "button"
   },
   {
-    "id": "AnalysisGuide.tsx:373:20956",
+    "id": "AnalysisGuide.tsx:373:21006",
     "file": "AnalysisGuide.tsx",
     "line": 373,
     "kind": "button",
@@ -296,7 +296,7 @@
     "inputType": "button"
   },
   {
-    "id": "AnalysisGuide.tsx:374:21109",
+    "id": "AnalysisGuide.tsx:374:21159",
     "file": "AnalysisGuide.tsx",
     "line": 374,
     "kind": "button",
@@ -312,7 +312,7 @@
     "inputType": "button"
   },
   {
-    "id": "App.tsx:906:57352",
+    "id": "App.tsx:906:57416",
     "file": "App.tsx",
     "line": 906,
     "kind": "button",
@@ -328,7 +328,7 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:936:59735",
+    "id": "App.tsx:936:59799",
     "file": "App.tsx",
     "line": 936,
     "kind": "button",
@@ -344,7 +344,7 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:956:61374",
+    "id": "App.tsx:956:61438",
     "file": "App.tsx",
     "line": 956,
     "kind": "button",
@@ -360,7 +360,7 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:956:61445",
+    "id": "App.tsx:956:61509",
     "file": "App.tsx",
     "line": 956,
     "kind": "button",
@@ -376,7 +376,7 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:966:62353",
+    "id": "App.tsx:966:62417",
     "file": "App.tsx",
     "line": 966,
     "kind": "button",
@@ -392,9 +392,9 @@
     "inputType": "button"
   },
   {
-    "id": "App.tsx:5057:350012",
+    "id": "App.tsx:5077:350939",
     "file": "App.tsx",
-    "line": 5057,
+    "line": 5077,
     "kind": "Tool",
     "section": "PROJECT",
     "label": "Multi-board",
@@ -408,9 +408,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5057:350146",
+    "id": "App.tsx:5077:351073",
     "file": "App.tsx",
-    "line": 5057,
+    "line": 5077,
     "kind": "Tool",
     "section": "PROJECT",
     "label": "Import",
@@ -424,9 +424,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5057:350251",
+    "id": "App.tsx:5077:351178",
     "file": "App.tsx",
-    "line": 5057,
+    "line": 5077,
     "kind": "Tool",
     "section": "PROJECT",
     "label": "Open",
@@ -440,9 +440,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5057:350325",
+    "id": "App.tsx:5077:351252",
     "file": "App.tsx",
-    "line": 5057,
+    "line": 5077,
     "kind": "Tool",
     "section": "PROJECT",
     "label": "Manager",
@@ -456,9 +456,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5057:350412",
+    "id": "App.tsx:5077:351339",
     "file": "App.tsx",
-    "line": 5057,
+    "line": 5077,
     "kind": "Tool",
     "section": "PROJECT",
     "label": "Save",
@@ -472,9 +472,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5057:350549",
+    "id": "App.tsx:5077:351476",
     "file": "App.tsx",
-    "line": 5057,
+    "line": 5077,
     "kind": "Tool",
     "section": "DESIGN READINESS",
     "label": "Validate",
@@ -488,9 +488,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5057:350625",
+    "id": "App.tsx:5077:351552",
     "file": "App.tsx",
-    "line": 5057,
+    "line": 5077,
     "kind": "Tool",
     "section": "DESIGN READINESS",
     "label": "Stackup",
@@ -504,9 +504,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5057:350701",
+    "id": "App.tsx:5077:351628",
     "file": "App.tsx",
-    "line": 5057,
+    "line": 5077,
     "kind": "Tool",
     "section": "DESIGN READINESS",
     "label": "Issues",
@@ -520,9 +520,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5057:350835",
+    "id": "App.tsx:5077:351762",
     "file": "App.tsx",
-    "line": 5057,
+    "line": 5077,
     "kind": "Tool",
     "section": "WORKSPACE",
     "label": "Layers",
@@ -536,9 +536,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5057:351029",
+    "id": "App.tsx:5077:351956",
     "file": "App.tsx",
-    "line": 5057,
+    "line": 5077,
     "kind": "Tool",
     "section": "WORKSPACE",
     "label": "3D models",
@@ -552,9 +552,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5057:351129",
+    "id": "App.tsx:5077:352056",
     "file": "App.tsx",
-    "line": 5057,
+    "line": 5077,
     "kind": "Tool",
     "section": "WORKSPACE",
     "label": "Model resolver",
@@ -568,9 +568,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5057:351245",
+    "id": "App.tsx:5077:352172",
     "file": "App.tsx",
-    "line": 5057,
+    "line": 5077,
     "kind": "Tool",
     "section": "WORKSPACE",
     "label": "Bonds",
@@ -584,9 +584,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5057:351346",
+    "id": "App.tsx:5077:352273",
     "file": "App.tsx",
-    "line": 5057,
+    "line": 5077,
     "kind": "Tool",
     "section": "WORKSPACE",
     "label": "Power tree",
@@ -600,9 +600,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5059:351647",
+    "id": "App.tsx:5079:352574",
     "file": "App.tsx",
-    "line": 5059,
+    "line": 5079,
     "kind": "input",
     "section": "PROJECT",
     "label": "Context-dependent control",
@@ -616,9 +616,9 @@
     "inputType": "file"
   },
   {
-    "id": "App.tsx:5059:351738",
+    "id": "App.tsx:5079:352665",
     "file": "App.tsx",
-    "line": 5059,
+    "line": 5079,
     "kind": "Tool",
     "section": "PROJECT",
     "label": "Open",
@@ -632,9 +632,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5059:351812",
+    "id": "App.tsx:5079:352739",
     "file": "App.tsx",
-    "line": 5059,
+    "line": 5079,
     "kind": "Tool",
     "section": "PROJECT",
     "label": "Manager",
@@ -648,9 +648,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5059:351899",
+    "id": "App.tsx:5079:352826",
     "file": "App.tsx",
-    "line": 5059,
+    "line": 5079,
     "kind": "Tool",
     "section": "PROJECT",
     "label": "Save",
@@ -664,9 +664,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5059:352036",
+    "id": "App.tsx:5079:352963",
     "file": "App.tsx",
-    "line": 5059,
+    "line": 5079,
     "kind": "Tool",
     "section": "DESIGN READINESS",
     "label": "Validate",
@@ -680,9 +680,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5059:352112",
+    "id": "App.tsx:5079:353039",
     "file": "App.tsx",
-    "line": 5059,
+    "line": 5079,
     "kind": "Tool",
     "section": "DESIGN READINESS",
     "label": "Stackup",
@@ -696,9 +696,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5059:352188",
+    "id": "App.tsx:5079:353115",
     "file": "App.tsx",
-    "line": 5059,
+    "line": 5079,
     "kind": "Tool",
     "section": "DESIGN READINESS",
     "label": "Issues",
@@ -712,9 +712,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5059:352322",
+    "id": "App.tsx:5079:353249",
     "file": "App.tsx",
-    "line": 5059,
+    "line": 5079,
     "kind": "Tool",
     "section": "WORKSPACE",
     "label": "Layers",
@@ -728,9 +728,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5059:352516",
+    "id": "App.tsx:5079:353443",
     "file": "App.tsx",
-    "line": 5059,
+    "line": 5079,
     "kind": "Tool",
     "section": "WORKSPACE",
     "label": "3D models",
@@ -744,9 +744,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5059:352616",
+    "id": "App.tsx:5079:353543",
     "file": "App.tsx",
-    "line": 5059,
+    "line": 5079,
     "kind": "Tool",
     "section": "WORKSPACE",
     "label": "Bonds",
@@ -760,9 +760,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5059:352717",
+    "id": "App.tsx:5079:353644",
     "file": "App.tsx",
-    "line": 5059,
+    "line": 5079,
     "kind": "Tool",
     "section": "WORKSPACE",
     "label": "Power tree",
@@ -776,9 +776,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5061:352931",
+    "id": "App.tsx:5081:353858",
     "file": "App.tsx",
-    "line": 5061,
+    "line": 5081,
     "kind": "Tool",
     "section": "POWER ANALYSES",
     "label": "DC drop",
@@ -792,9 +792,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5061:353093",
+    "id": "App.tsx:5081:354020",
     "file": "App.tsx",
-    "line": 5061,
+    "line": 5081,
     "kind": "Tool",
     "section": "POWER ANALYSES",
     "label": "Series path",
@@ -808,9 +808,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5061:353265",
+    "id": "App.tsx:5081:354192",
     "file": "App.tsx",
-    "line": 5061,
+    "line": 5081,
     "kind": "Tool",
     "section": "POWER ANALYSES",
     "label": "Bulk nets",
@@ -824,9 +824,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5061:353444",
+    "id": "App.tsx:5081:354371",
     "file": "App.tsx",
-    "line": 5061,
+    "line": 5081,
     "kind": "Tool",
     "section": "POWER ANALYSES",
     "label": "AC sweep",
@@ -840,9 +840,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5061:353585",
+    "id": "App.tsx:5081:354512",
     "file": "App.tsx",
-    "line": 5061,
+    "line": 5081,
     "kind": "Tool",
     "section": "POWER ANALYSES",
     "label": "AC effects",
@@ -856,9 +856,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5061:353687",
+    "id": "App.tsx:5081:354614",
     "file": "App.tsx",
-    "line": 5061,
+    "line": 5081,
     "kind": "Tool",
     "section": "POWER ANALYSES",
     "label": "Transient",
@@ -872,9 +872,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5061:353820",
+    "id": "App.tsx:5081:354747",
     "file": "App.tsx",
-    "line": 5061,
+    "line": 5081,
     "kind": "Tool",
     "section": "POWER ANALYSES",
     "label": "Batch nets",
@@ -888,9 +888,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5061:354038",
+    "id": "App.tsx:5081:354965",
     "file": "App.tsx",
-    "line": 5061,
+    "line": 5081,
     "kind": "Tool",
     "section": "SOURCES AND LOADS",
     "label": "Net manager",
@@ -904,9 +904,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5061:354147",
+    "id": "App.tsx:5081:355074",
     "file": "App.tsx",
-    "line": 5061,
+    "line": 5081,
     "kind": "Tool",
     "section": "SOURCES AND LOADS",
     "label": "Terminals",
@@ -920,9 +920,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5061:354234",
+    "id": "App.tsx:5081:355161",
     "file": "App.tsx",
-    "line": 5061,
+    "line": 5081,
     "kind": "Tool",
     "section": "SOURCES AND LOADS",
     "label": "Power paths",
@@ -936,9 +936,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5061:354378",
+    "id": "App.tsx:5081:355305",
     "file": "App.tsx",
-    "line": 5061,
+    "line": 5081,
     "kind": "Tool",
     "section": "SOURCES AND LOADS",
     "label": "SPICE models",
@@ -952,9 +952,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5061:354478",
+    "id": "App.tsx:5081:355405",
     "file": "App.tsx",
-    "line": 5061,
+    "line": 5081,
     "kind": "Tool",
     "section": "SOURCES AND LOADS",
     "label": "Probes",
@@ -968,9 +968,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5061:354609",
+    "id": "App.tsx:5081:355536",
     "file": "App.tsx",
-    "line": 5061,
+    "line": 5081,
     "kind": "Tool",
     "section": "CHECK AND RUN",
     "label": "Validate",
@@ -984,9 +984,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5061:354678",
+    "id": "App.tsx:5081:355605",
     "file": "App.tsx",
-    "line": 5061,
+    "line": 5081,
     "kind": "Tool",
     "section": "CHECK AND RUN",
     "label": "Running... / Run PI",
@@ -1000,9 +1000,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5061:354770",
+    "id": "App.tsx:5081:355697",
     "file": "App.tsx",
-    "line": 5061,
+    "line": 5081,
     "kind": "Tool",
     "section": "CHECK AND RUN",
     "label": "PI results",
@@ -1016,9 +1016,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5061:354958",
+    "id": "App.tsx:5081:355885",
     "file": "App.tsx",
-    "line": 5061,
+    "line": 5081,
     "kind": "Tool",
     "section": "OUTPUT",
     "label": "PI report",
@@ -1032,9 +1032,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5061:355027",
+    "id": "App.tsx:5081:355954",
     "file": "App.tsx",
-    "line": 5061,
+    "line": 5081,
     "kind": "Tool",
     "section": "OUTPUT",
     "label": "Save results",
@@ -1048,9 +1048,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5061:355091",
+    "id": "App.tsx:5081:356018",
     "file": "App.tsx",
-    "line": 5061,
+    "line": 5081,
     "kind": "Tool",
     "section": "OUTPUT",
     "label": "Load results",
@@ -1064,9 +1064,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5064:355285",
+    "id": "App.tsx:5084:356212",
     "file": "App.tsx",
-    "line": 5064,
+    "line": 5084,
     "kind": "Tool",
     "section": "PROTOCOL WORKSPACES",
     "label": "Protocol suites",
@@ -1080,9 +1080,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5064:355406",
+    "id": "App.tsx:5084:356333",
     "file": "App.tsx",
-    "line": 5064,
+    "line": 5084,
     "kind": "Tool",
     "section": "PROTOCOL WORKSPACES",
     "label": "Channel tree",
@@ -1096,9 +1096,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5064:355523",
+    "id": "App.tsx:5084:356450",
     "file": "App.tsx",
-    "line": 5064,
+    "line": 5084,
     "kind": "Tool",
     "section": "PROTOCOL WORKSPACES",
     "label": "Impedance",
@@ -1112,9 +1112,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5064:355619",
+    "id": "App.tsx:5084:356546",
     "file": "App.tsx",
-    "line": 5064,
+    "line": 5084,
     "kind": "Tool",
     "section": "PROTOCOL WORKSPACES",
     "label": "Coupling risk",
@@ -1128,9 +1128,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5065:355801",
+    "id": "App.tsx:5085:356728",
     "file": "App.tsx",
-    "line": 5065,
+    "line": 5085,
     "kind": "Tool",
     "section": "SIGNAL ANALYSES",
     "label": "S-parameters",
@@ -1144,9 +1144,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5065:355906",
+    "id": "App.tsx:5085:356833",
     "file": "App.tsx",
-    "line": 5065,
+    "line": 5085,
     "kind": "Tool",
     "section": "SIGNAL ANALYSES",
     "label": "NEXT / FEXT",
@@ -1160,9 +1160,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5065:356004",
+    "id": "App.tsx:5085:356931",
     "file": "App.tsx",
-    "line": 5065,
+    "line": 5085,
     "kind": "Tool",
     "section": "SIGNAL ANALYSES",
     "label": "Eye diagram",
@@ -1176,9 +1176,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5065:356100",
+    "id": "App.tsx:5085:357027",
     "file": "App.tsx",
-    "line": 5065,
+    "line": 5085,
     "kind": "Tool",
     "section": "SIGNAL ANALYSES",
     "label": "PAM4",
@@ -1192,9 +1192,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5066:356350",
+    "id": "App.tsx:5086:357277",
     "file": "App.tsx",
-    "line": 5066,
+    "line": 5086,
     "kind": "select",
     "section": "S-PARAMETER SOLVER",
     "label": "S-parameter solver",
@@ -1211,9 +1211,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5066:356741",
+    "id": "App.tsx:5086:357668",
     "file": "App.tsx",
-    "line": 5066,
+    "line": 5086,
     "kind": "Tool",
     "section": "S-PARAMETER SOLVER",
     "label": "Check EMerge",
@@ -1227,9 +1227,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5067:357032",
+    "id": "App.tsx:5087:357959",
     "file": "App.tsx",
-    "line": 5067,
+    "line": 5087,
     "kind": "Tool",
     "section": "CHANNEL MODEL",
     "label": "Stackup",
@@ -1243,9 +1243,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5067:357108",
+    "id": "App.tsx:5087:358035",
     "file": "App.tsx",
-    "line": 5067,
+    "line": 5087,
     "kind": "Tool",
     "section": "CHANNEL MODEL",
     "label": "Layer view",
@@ -1259,9 +1259,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5067:357193",
+    "id": "App.tsx:5087:358120",
     "file": "App.tsx",
-    "line": 5067,
+    "line": 5087,
     "kind": "Tool",
     "section": "CHANNEL MODEL",
     "label": "Ports",
@@ -1275,9 +1275,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5068:357457",
+    "id": "App.tsx:5088:358384",
     "file": "App.tsx",
-    "line": 5068,
+    "line": 5088,
     "kind": "Tool",
     "section": "INTERCHANGE",
     "label": "Touchstone",
@@ -1291,9 +1291,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5068:357553",
+    "id": "App.tsx:5088:358480",
     "file": "App.tsx",
-    "line": 5068,
+    "line": 5088,
     "kind": "Tool",
     "section": "INTERCHANGE",
     "label": "Suite builder",
@@ -1307,9 +1307,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5068:357643",
+    "id": "App.tsx:5088:358570",
     "file": "App.tsx",
-    "line": 5068,
+    "line": 5088,
     "kind": "Tool",
     "section": "INTERCHANGE",
     "label": "External engines",
@@ -1323,9 +1323,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5071:357858",
+    "id": "App.tsx:5091:358785",
     "file": "App.tsx",
-    "line": 5071,
+    "line": 5091,
     "kind": "Tool",
     "section": "SHARED DOMAIN",
     "label": "PI mesh",
@@ -1339,9 +1339,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5071:357982",
+    "id": "App.tsx:5091:358909",
     "file": "App.tsx",
-    "line": 5071,
+    "line": 5091,
     "kind": "Tool",
     "section": "SHARED DOMAIN",
     "label": "SI mesh",
@@ -1355,9 +1355,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5071:358168",
+    "id": "App.tsx:5091:359095",
     "file": "App.tsx",
-    "line": 5071,
+    "line": 5091,
     "kind": "Tool",
     "section": "MESH INPUTS",
     "label": "Mesh settings",
@@ -1371,9 +1371,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5071:358318",
+    "id": "App.tsx:5091:359245",
     "file": "App.tsx",
-    "line": 5071,
+    "line": 5091,
     "kind": "Tool",
     "section": "MESH INPUTS",
     "label": "Stackup",
@@ -1387,9 +1387,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5071:358394",
+    "id": "App.tsx:5091:359321",
     "file": "App.tsx",
-    "line": 5071,
+    "line": 5091,
     "kind": "Tool",
     "section": "MESH INPUTS",
     "label": "Nets",
@@ -1403,9 +1403,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5071:358597",
+    "id": "App.tsx:5091:359524",
     "file": "App.tsx",
-    "line": 5071,
+    "line": 5091,
     "kind": "Tool",
     "section": "NEXT",
     "label": "Solve workspace",
@@ -1419,9 +1419,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5073:358810",
+    "id": "App.tsx:5093:359737",
     "file": "App.tsx",
-    "line": 5073,
+    "line": 5093,
     "kind": "Tool",
     "section": "SHARED DOMAIN",
     "label": "PI solve",
@@ -1435,9 +1435,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5073:358935",
+    "id": "App.tsx:5093:359862",
     "file": "App.tsx",
-    "line": 5073,
+    "line": 5093,
     "kind": "Tool",
     "section": "SHARED DOMAIN",
     "label": "SI solve",
@@ -1451,9 +1451,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5073:359120",
+    "id": "App.tsx:5093:360047",
     "file": "App.tsx",
-    "line": 5073,
+    "line": 5093,
     "kind": "Tool",
     "section": "EXECUTION",
     "label": "Review setup",
@@ -1467,9 +1467,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5073:359279",
+    "id": "App.tsx:5093:360206",
     "file": "App.tsx",
-    "line": 5073,
+    "line": 5093,
     "kind": "Tool",
     "section": "EXECUTION",
     "label": "Run SI channel / Running... / Run controls",
@@ -1483,9 +1483,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5073:359502",
+    "id": "App.tsx:5093:360429",
     "file": "App.tsx",
-    "line": 5073,
+    "line": 5093,
     "kind": "Tool",
     "section": "EXECUTION",
     "label": "Stopping... / Stop",
@@ -1499,9 +1499,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5073:359754",
+    "id": "App.tsx:5093:360681",
     "file": "App.tsx",
-    "line": 5073,
+    "line": 5093,
     "kind": "Tool",
     "section": "REVIEW",
     "label": "Results",
@@ -1515,9 +1515,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5073:360034",
+    "id": "App.tsx:5093:360961",
     "file": "App.tsx",
-    "line": 5073,
+    "line": 5093,
     "kind": "Tool",
     "section": "REVIEW",
     "label": "Console",
@@ -1531,9 +1531,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5075:360208",
+    "id": "App.tsx:5095:361135",
     "file": "App.tsx",
-    "line": 5075,
+    "line": 5095,
     "kind": "Tool",
     "section": "SCREENING",
     "label": "Net domain",
@@ -1547,9 +1547,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5075:360456",
+    "id": "App.tsx:5095:361383",
     "file": "App.tsx",
-    "line": 5075,
+    "line": 5095,
     "kind": "Tool",
     "section": "SCREENING",
     "label": "Preflight",
@@ -1563,9 +1563,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5075:360649",
+    "id": "App.tsx:5095:361576",
     "file": "App.tsx",
-    "line": 5075,
+    "line": 5095,
     "kind": "Tool",
     "section": "SCREENING",
     "label": "Screening / Risk screen",
@@ -1579,9 +1579,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5075:360930",
+    "id": "App.tsx:5095:361857",
     "file": "App.tsx",
-    "line": 5075,
+    "line": 5095,
     "kind": "Tool",
     "section": "EXCITATION",
     "label": "Machines",
@@ -1595,9 +1595,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5075:361083",
+    "id": "App.tsx:5095:362010",
     "file": "App.tsx",
-    "line": 5075,
+    "line": 5095,
     "kind": "Tool",
     "section": "EXCITATION",
     "label": "Ports",
@@ -1611,9 +1611,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5075:361325",
+    "id": "App.tsx:5095:362252",
     "file": "App.tsx",
-    "line": 5075,
+    "line": 5095,
     "kind": "Tool",
     "section": "EXCITATION",
     "label": "Bonds",
@@ -1627,9 +1627,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5075:361426",
+    "id": "App.tsx:5095:362353",
     "file": "App.tsx",
-    "line": 5075,
+    "line": 5095,
     "kind": "Tool",
     "section": "EXCITATION",
     "label": "PI transient",
@@ -1643,9 +1643,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5075:361521",
+    "id": "App.tsx:5095:362448",
     "file": "App.tsx",
-    "line": 5075,
+    "line": 5095,
     "kind": "Tool",
     "section": "EXCITATION",
     "label": "SPICE",
@@ -1659,9 +1659,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5075:361659",
+    "id": "App.tsx:5095:362586",
     "file": "App.tsx",
-    "line": 5075,
+    "line": 5095,
     "kind": "Tool",
     "section": "FULL-WAVE",
     "label": "Domain mesh",
@@ -1675,9 +1675,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5075:361897",
+    "id": "App.tsx:5095:362824",
     "file": "App.tsx",
-    "line": 5075,
+    "line": 5095,
     "kind": "Tool",
     "section": "FULL-WAVE",
     "label": "Prepare case",
@@ -1691,9 +1691,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5075:362107",
+    "id": "App.tsx:5095:363034",
     "file": "App.tsx",
-    "line": 5075,
+    "line": 5095,
     "kind": "Tool",
     "section": "FULL-WAVE",
     "label": "Run solver",
@@ -1707,9 +1707,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5075:362282",
+    "id": "App.tsx:5095:363209",
     "file": "App.tsx",
-    "line": 5075,
+    "line": 5095,
     "kind": "Tool",
     "section": "FULL-WAVE",
     "label": "EMerge",
@@ -1723,9 +1723,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5075:362373",
+    "id": "App.tsx:5095:363300",
     "file": "App.tsx",
-    "line": 5075,
+    "line": 5095,
     "kind": "Tool",
     "section": "FULL-WAVE",
     "label": "Solver manager",
@@ -1739,9 +1739,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5075:362537",
+    "id": "App.tsx:5095:363464",
     "file": "App.tsx",
-    "line": 5075,
+    "line": 5095,
     "kind": "Tool",
     "section": "REVIEW",
     "label": "Dashboard",
@@ -1755,9 +1755,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5075:362740",
+    "id": "App.tsx:5095:363667",
     "file": "App.tsx",
-    "line": 5075,
+    "line": 5095,
     "kind": "Tool",
     "section": "REVIEW",
     "label": "Near field",
@@ -1771,9 +1771,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5075:362888",
+    "id": "App.tsx:5095:363815",
     "file": "App.tsx",
-    "line": 5075,
+    "line": 5095,
     "kind": "Tool",
     "section": "REVIEW",
     "label": "Far field",
@@ -1787,9 +1787,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5075:363272",
+    "id": "App.tsx:5095:364199",
     "file": "App.tsx",
-    "line": 5075,
+    "line": 5095,
     "kind": "Tool",
     "section": "REVIEW",
     "label": "EMI report",
@@ -1803,9 +1803,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5077:363454",
+    "id": "App.tsx:5097:364381",
     "file": "App.tsx",
-    "line": 5077,
+    "line": 5097,
     "kind": "Tool",
     "section": "SIMULATION DOMAIN",
     "label": "Bounding volume",
@@ -1819,9 +1819,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5077:363542",
+    "id": "App.tsx:5097:364469",
     "file": "App.tsx",
-    "line": 5077,
+    "line": 5097,
     "kind": "Tool",
     "section": "SIMULATION DOMAIN",
     "label": "Board stack",
@@ -1835,9 +1835,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5077:363622",
+    "id": "App.tsx:5097:364549",
     "file": "App.tsx",
-    "line": 5077,
+    "line": 5097,
     "kind": "Tool",
     "section": "SIMULATION DOMAIN",
     "label": "Heat sources",
@@ -1851,9 +1851,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5077:363704",
+    "id": "App.tsx:5097:364631",
     "file": "App.tsx",
-    "line": 5077,
+    "line": 5097,
     "kind": "Tool",
     "section": "SIMULATION DOMAIN",
     "label": "Bonds",
@@ -1867,9 +1867,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5077:363865",
+    "id": "App.tsx:5097:364792",
     "file": "App.tsx",
-    "line": 5077,
+    "line": 5097,
     "kind": "Tool",
     "section": "AIRFLOW",
     "label": "Flow channels",
@@ -1883,9 +1883,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5077:363944",
+    "id": "App.tsx:5097:364871",
     "file": "App.tsx",
-    "line": 5077,
+    "line": 5097,
     "kind": "Tool",
     "section": "AIRFLOW",
     "label": "Fan placement",
@@ -1899,9 +1899,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5077:364022",
+    "id": "App.tsx:5097:364949",
     "file": "App.tsx",
-    "line": 5077,
+    "line": 5097,
     "kind": "Tool",
     "section": "AIRFLOW",
     "label": "Ambient",
@@ -1915,9 +1915,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5077:364160",
+    "id": "App.tsx:5097:365087",
     "file": "App.tsx",
-    "line": 5077,
+    "line": 5097,
     "kind": "Tool",
     "section": "OPTIONAL CFD",
     "label": "Scenario",
@@ -1931,9 +1931,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5077:364247",
+    "id": "App.tsx:5097:365174",
     "file": "App.tsx",
-    "line": 5077,
+    "line": 5097,
     "kind": "Tool",
     "section": "OPTIONAL CFD",
     "label": "Prepare case",
@@ -1947,9 +1947,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5077:364325",
+    "id": "App.tsx:5097:365252",
     "file": "App.tsx",
-    "line": 5077,
+    "line": 5097,
     "kind": "Tool",
     "section": "OPTIONAL CFD",
     "label": "Solver console",
@@ -1963,9 +1963,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5077:364476",
+    "id": "App.tsx:5097:365403",
     "file": "App.tsx",
-    "line": 5077,
+    "line": 5097,
     "kind": "Tool",
     "section": "THERMAL RESULTS",
     "label": "Temperature",
@@ -1979,9 +1979,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5077:364579",
+    "id": "App.tsx:5097:365506",
     "file": "App.tsx",
-    "line": 5077,
+    "line": 5097,
     "kind": "Tool",
     "section": "THERMAL RESULTS",
     "label": "Report",
@@ -1995,9 +1995,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5079:364750",
+    "id": "App.tsx:5099:365677",
     "file": "App.tsx",
-    "line": 5079,
+    "line": 5099,
     "kind": "Tool",
     "section": "PROBE TOOLS",
     "label": "Hover probe",
@@ -2011,9 +2011,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5079:365059",
+    "id": "App.tsx:5099:365986",
     "file": "App.tsx",
-    "line": 5079,
+    "line": 5099,
     "kind": "Tool",
     "section": "PROBE TOOLS",
     "label": "Place probe",
@@ -2027,9 +2027,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5079:365140",
+    "id": "App.tsx:5099:366067",
     "file": "App.tsx",
-    "line": 5079,
+    "line": 5099,
     "kind": "Tool",
     "section": "PROBE TOOLS",
     "label": "Probe table",
@@ -2043,9 +2043,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5079:365239",
+    "id": "App.tsx:5099:366166",
     "file": "App.tsx",
-    "line": 5079,
+    "line": 5099,
     "kind": "Tool",
     "section": "PROBE TOOLS",
     "label": "Duplicate",
@@ -2059,9 +2059,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5079:365511",
+    "id": "App.tsx:5099:366438",
     "file": "App.tsx",
-    "line": 5079,
+    "line": 5099,
     "kind": "Tool",
     "section": "MEASUREMENTS",
     "label": "Voltage",
@@ -2075,9 +2075,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5079:365642",
+    "id": "App.tsx:5099:366569",
     "file": "App.tsx",
-    "line": 5079,
+    "line": 5099,
     "kind": "Tool",
     "section": "MEASUREMENTS",
     "label": "Current",
@@ -2091,9 +2091,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5079:365784",
+    "id": "App.tsx:5099:366711",
     "file": "App.tsx",
-    "line": 5079,
+    "line": 5099,
     "kind": "Tool",
     "section": "MEASUREMENTS",
     "label": "Impedance",
@@ -2107,9 +2107,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5079:366005",
+    "id": "App.tsx:5099:366932",
     "file": "App.tsx",
-    "line": 5079,
+    "line": 5099,
     "kind": "Tool",
     "section": "COMPARE AND EXPORT",
     "label": "Compare",
@@ -2123,9 +2123,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5079:366071",
+    "id": "App.tsx:5099:366998",
     "file": "App.tsx",
-    "line": 5079,
+    "line": 5099,
     "kind": "Tool",
     "section": "COMPARE AND EXPORT",
     "label": "Cross-layer",
@@ -2139,9 +2139,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5079:366157",
+    "id": "App.tsx:5099:367084",
     "file": "App.tsx",
-    "line": 5079,
+    "line": 5099,
     "kind": "Tool",
     "section": "COMPARE AND EXPORT",
     "label": "Export CSV",
@@ -2155,9 +2155,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5081:366334",
+    "id": "App.tsx:5101:367261",
     "file": "App.tsx",
-    "line": 5081,
+    "line": 5101,
     "kind": "Tool",
     "section": "RESULT VIEWS",
     "label": "Issues",
@@ -2171,9 +2171,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5081:366437",
+    "id": "App.tsx:5101:367364",
     "file": "App.tsx",
-    "line": 5081,
+    "line": 5101,
     "kind": "Tool",
     "section": "RESULT VIEWS",
     "label": "Probe table",
@@ -2187,9 +2187,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5081:366536",
+    "id": "App.tsx:5101:367463",
     "file": "App.tsx",
-    "line": 5081,
+    "line": 5101,
     "kind": "Tool",
     "section": "RESULT VIEWS",
     "label": "Power tree",
@@ -2203,9 +2203,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5081:366647",
+    "id": "App.tsx:5101:367574",
     "file": "App.tsx",
-    "line": 5081,
+    "line": 5101,
     "kind": "Tool",
     "section": "RESULT VIEWS",
     "label": "Console",
@@ -2219,9 +2219,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5081:366816",
+    "id": "App.tsx:5101:367743",
     "file": "App.tsx",
-    "line": 5081,
+    "line": 5101,
     "kind": "Tool",
     "section": "VISUALIZATION",
     "label": "Saved thermal",
@@ -2235,9 +2235,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5081:366908",
+    "id": "App.tsx:5101:367835",
     "file": "App.tsx",
-    "line": 5081,
+    "line": 5101,
     "kind": "Tool",
     "section": "VISUALIZATION",
     "label": "Fields",
@@ -2251,9 +2251,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5081:367018",
+    "id": "App.tsx:5101:367945",
     "file": "App.tsx",
-    "line": 5081,
+    "line": 5101,
     "kind": "Tool",
     "section": "VISUALIZATION",
     "label": "Voltage / current",
@@ -2267,9 +2267,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5081:367115",
+    "id": "App.tsx:5101:368042",
     "file": "App.tsx",
-    "line": 5081,
+    "line": 5101,
     "kind": "Tool",
     "section": "VISUALIZATION",
     "label": "Mesh",
@@ -2283,9 +2283,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5081:367197",
+    "id": "App.tsx:5101:368124",
     "file": "App.tsx",
-    "line": 5081,
+    "line": 5101,
     "kind": "Tool",
     "section": "VISUALIZATION",
     "label": "Probe overlay",
@@ -2299,9 +2299,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5081:367337",
+    "id": "App.tsx:5101:368264",
     "file": "App.tsx",
-    "line": 5081,
+    "line": 5101,
     "kind": "Tool",
     "section": "REVISION REVIEW",
     "label": "Compare",
@@ -2315,9 +2315,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5081:367425",
+    "id": "App.tsx:5101:368352",
     "file": "App.tsx",
-    "line": 5081,
+    "line": 5101,
     "kind": "Tool",
     "section": "REVISION REVIEW",
     "label": "Limits",
@@ -2331,9 +2331,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5081:367502",
+    "id": "App.tsx:5101:368429",
     "file": "App.tsx",
-    "line": 5081,
+    "line": 5101,
     "kind": "Tool",
     "section": "REVISION REVIEW",
     "label": "Report",
@@ -2347,9 +2347,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5083:367669",
+    "id": "App.tsx:5103:368596",
     "file": "App.tsx",
-    "line": 5083,
+    "line": 5103,
     "kind": "Tool",
     "section": "REPORT",
     "label": "Preview",
@@ -2363,9 +2363,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5083:367734",
+    "id": "App.tsx:5103:368661",
     "file": "App.tsx",
-    "line": 5083,
+    "line": 5103,
     "kind": "Tool",
     "section": "REPORT",
     "label": "Print / PDF",
@@ -2379,9 +2379,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5083:367893",
+    "id": "App.tsx:5103:368820",
     "file": "App.tsx",
-    "line": 5083,
+    "line": 5103,
     "kind": "Tool",
     "section": "REPORT",
     "label": "Analytics",
@@ -2395,9 +2395,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5083:368025",
+    "id": "App.tsx:5103:368952",
     "file": "App.tsx",
-    "line": 5083,
+    "line": 5103,
     "kind": "Tool",
     "section": "DATA EXPORT",
     "label": "Probe CSV",
@@ -2411,9 +2411,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5083:368090",
+    "id": "App.tsx:5103:369017",
     "file": "App.tsx",
-    "line": 5083,
+    "line": 5103,
     "kind": "Tool",
     "section": "DATA EXPORT",
     "label": "Touchstone",
@@ -2427,9 +2427,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5083:368185",
+    "id": "App.tsx:5103:369112",
     "file": "App.tsx",
-    "line": 5083,
+    "line": 5103,
     "kind": "Tool",
     "section": "DATA EXPORT",
     "label": "SPICE",
@@ -2443,9 +2443,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5083:368329",
+    "id": "App.tsx:5103:369256",
     "file": "App.tsx",
-    "line": 5083,
+    "line": 5103,
     "kind": "Tool",
     "section": "CAD AND PACKAGE",
     "label": "STEP",
@@ -2459,9 +2459,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5083:368404",
+    "id": "App.tsx:5103:369331",
     "file": "App.tsx",
-    "line": 5083,
+    "line": 5103,
     "kind": "Tool",
     "section": "CAD AND PACKAGE",
     "label": "Save results",
@@ -2475,9 +2475,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5083:368468",
+    "id": "App.tsx:5103:369395",
     "file": "App.tsx",
-    "line": 5083,
+    "line": 5103,
     "kind": "Tool",
     "section": "CAD AND PACKAGE",
     "label": "Load results",
@@ -2491,9 +2491,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5083:368537",
+    "id": "App.tsx:5103:369464",
     "file": "App.tsx",
-    "line": 5083,
+    "line": 5103,
     "kind": "Tool",
     "section": "CAD AND PACKAGE",
     "label": "Save instance",
@@ -2507,9 +2507,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5085:368706",
+    "id": "App.tsx:5105:369633",
     "file": "App.tsx",
-    "line": 5085,
+    "line": 5105,
     "kind": "Tool",
     "section": "BROWSE",
     "label": "Extension manager",
@@ -2523,9 +2523,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5085:368798",
+    "id": "App.tsx:5105:369725",
     "file": "App.tsx",
-    "line": 5085,
+    "line": 5105,
     "kind": "Tool",
     "section": "BROWSE",
     "label": "Refresh",
@@ -2539,9 +2539,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5086:369014",
+    "id": "App.tsx:5106:369941",
     "file": "App.tsx",
-    "line": 5086,
+    "line": 5106,
     "kind": "select",
     "section": "SELECT EXTENSION",
     "label": "Select extension toolbar",
@@ -2555,9 +2555,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5086:369405",
+    "id": "App.tsx:5106:370332",
     "file": "App.tsx",
-    "line": 5086,
+    "line": 5106,
     "kind": "Tool",
     "section": "SELECT EXTENSION",
     "label": "Manage",
@@ -2571,9 +2571,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5087:369672",
+    "id": "App.tsx:5107:370599",
     "file": "App.tsx",
-    "line": 5087,
+    "line": 5107,
     "kind": "Tool",
     "section": "AVAILABLE CAPABILITIES",
     "label": "Context-dependent control",
@@ -2587,9 +2587,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5088:370128",
+    "id": "App.tsx:5108:371055",
     "file": "App.tsx",
-    "line": 5088,
+    "line": 5108,
     "kind": "Tool",
     "section": "MORE",
     "label": "Context-dependent control",
@@ -2603,9 +2603,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5091:370402",
+    "id": "App.tsx:5111:371329",
     "file": "App.tsx",
-    "line": 5091,
+    "line": 5111,
     "kind": "Tool",
     "section": "APPLICATION",
     "label": "Settings",
@@ -2619,9 +2619,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5091:370485",
+    "id": "App.tsx:5111:371412",
     "file": "App.tsx",
-    "line": 5091,
+    "line": 5111,
     "kind": "Tool",
     "section": "APPLICATION",
     "label": "Python",
@@ -2635,9 +2635,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5091:370586",
+    "id": "App.tsx:5111:371513",
     "file": "App.tsx",
-    "line": 5091,
+    "line": 5111,
     "kind": "Tool",
     "section": "APPLICATION",
     "label": "Extensions",
@@ -2651,9 +2651,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5091:370672",
+    "id": "App.tsx:5111:371599",
     "file": "App.tsx",
-    "line": 5091,
+    "line": 5111,
     "kind": "Tool",
     "section": "APPLICATION",
     "label": "External engines",
@@ -2667,9 +2667,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5091:370773",
+    "id": "App.tsx:5111:371700",
     "file": "App.tsx",
-    "line": 5091,
+    "line": 5111,
     "kind": "Tool",
     "section": "APPLICATION",
     "label": "Dependencies",
@@ -2683,9 +2683,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5091:370868",
+    "id": "App.tsx:5111:371795",
     "file": "App.tsx",
-    "line": 5091,
+    "line": 5111,
     "kind": "Tool",
     "section": "APPLICATION",
     "label": "Verification",
@@ -2699,9 +2699,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5091:371018",
+    "id": "App.tsx:5111:371945",
     "file": "App.tsx",
-    "line": 5091,
+    "line": 5111,
     "kind": "Tool",
     "section": "LOCAL AUTOMATION",
     "label": "Assistant",
@@ -2715,9 +2715,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5091:371160",
+    "id": "App.tsx:5111:372087",
     "file": "App.tsx",
-    "line": 5091,
+    "line": 5111,
     "kind": "Tool",
     "section": "LOCAL AUTOMATION",
     "label": "LLM / MCP",
@@ -2731,9 +2731,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5091:371369",
+    "id": "App.tsx:5111:372296",
     "file": "App.tsx",
-    "line": 5091,
+    "line": 5111,
     "kind": "Tool",
     "section": "DESIGN LIBRARIES",
     "label": "Stackup",
@@ -2747,9 +2747,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5091:371445",
+    "id": "App.tsx:5111:372372",
     "file": "App.tsx",
-    "line": 5091,
+    "line": 5111,
     "kind": "Tool",
     "section": "DESIGN LIBRARIES",
     "label": "3D library",
@@ -2763,9 +2763,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5091:371530",
+    "id": "App.tsx:5111:372457",
     "file": "App.tsx",
-    "line": 5091,
+    "line": 5111,
     "kind": "Tool",
     "section": "DESIGN LIBRARIES",
     "label": "Models",
@@ -2779,9 +2779,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5091:371688",
+    "id": "App.tsx:5111:372615",
     "file": "App.tsx",
-    "line": 5091,
+    "line": 5111,
     "kind": "Tool",
     "section": "INTERFACE",
     "label": "Shortcuts",
@@ -2795,9 +2795,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5091:371769",
+    "id": "App.tsx:5111:372696",
     "file": "App.tsx",
-    "line": 5091,
+    "line": 5111,
     "kind": "Tool",
     "section": "INTERFACE",
     "label": "Icon gallery",
@@ -2811,9 +2811,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5091:371862",
+    "id": "App.tsx:5111:372789",
     "file": "App.tsx",
-    "line": 5091,
+    "line": 5111,
     "kind": "Tool",
     "section": "INTERFACE",
     "label": "Resources",
@@ -2827,9 +2827,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5091:371942",
+    "id": "App.tsx:5111:372869",
     "file": "App.tsx",
-    "line": 5091,
+    "line": 5111,
     "kind": "Tool",
     "section": "INTERFACE",
     "label": "User guide",
@@ -2843,9 +2843,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5548:430954",
+    "id": "App.tsx:5584:433382",
     "file": "App.tsx",
-    "line": 5548,
+    "line": 5584,
     "kind": "button",
     "section": "",
     "label": "Configure SI channel geometry and run settings",
@@ -2859,9 +2859,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5549:431203",
+    "id": "App.tsx:5585:433631",
     "file": "App.tsx",
-    "line": 5549,
+    "line": 5585,
     "kind": "button",
     "section": "",
     "label": "Configure EM excitation and solver",
@@ -2875,9 +2875,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5550:431455",
+    "id": "App.tsx:5586:433883",
     "file": "App.tsx",
-    "line": 5550,
+    "line": 5586,
     "kind": "button",
     "section": "",
     "label": "Configure thermal analysis",
@@ -2891,9 +2891,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5551:431652",
+    "id": "App.tsx:5587:434080",
     "file": "App.tsx",
-    "line": 5551,
+    "line": 5587,
     "kind": "button",
     "section": "",
     "label": "Resolve net, terminals, return path, solver selection, and mesh defaults",
@@ -2907,9 +2907,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5591:435311",
+    "id": "App.tsx:5627:437739",
     "file": "App.tsx",
-    "line": 5591,
+    "line": 5627,
     "kind": "button",
     "section": "",
     "label": "Board + pattern / Board / assembly",
@@ -2923,9 +2923,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5592:435704",
+    "id": "App.tsx:5628:438132",
     "file": "App.tsx",
-    "line": 5592,
+    "line": 5628,
     "kind": "select",
     "section": "",
     "label": "Board radiation frequency",
@@ -2939,9 +2939,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5593:436067",
+    "id": "App.tsx:5629:438495",
     "file": "App.tsx",
-    "line": 5593,
+    "line": 5629,
     "kind": "button",
     "section": "",
     "label": "Chamber",
@@ -2955,9 +2955,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5594:436191",
+    "id": "App.tsx:5630:438619",
     "file": "App.tsx",
-    "line": 5594,
+    "line": 5630,
     "kind": "button",
     "section": "",
     "label": "EMerge",
@@ -2971,9 +2971,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5595:436332",
+    "id": "App.tsx:5631:438760",
     "file": "App.tsx",
-    "line": 5595,
+    "line": 5631,
     "kind": "button",
     "section": "",
     "label": "Translucent",
@@ -2987,9 +2987,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5596:436696",
+    "id": "App.tsx:5632:439124",
     "file": "App.tsx",
-    "line": 5596,
+    "line": 5632,
     "kind": "button",
     "section": "",
     "label": "Nets only",
@@ -3003,9 +3003,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5597:437025",
+    "id": "App.tsx:5633:439453",
     "file": "App.tsx",
-    "line": 5597,
+    "line": 5633,
     "kind": "button",
     "section": "",
     "label": "Preflight",
@@ -3019,9 +3019,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5598:437149",
+    "id": "App.tsx:5634:439577",
     "file": "App.tsx",
-    "line": 5598,
+    "line": 5634,
     "kind": "button",
     "section": "",
     "label": "Screen",
@@ -3035,9 +3035,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5599:437265",
+    "id": "App.tsx:5635:439693",
     "file": "App.tsx",
-    "line": 5599,
+    "line": 5635,
     "kind": "button",
     "section": "",
     "label": "Hide EM tools",
@@ -3051,9 +3051,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5652:442206",
+    "id": "App.tsx:5688:444634",
     "file": "App.tsx",
-    "line": 5652,
+    "line": 5688,
     "kind": "select",
     "section": "",
     "label": "Probe measurement type",
@@ -3073,9 +3073,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5659:442729",
+    "id": "App.tsx:5695:445157",
     "file": "App.tsx",
-    "line": 5659,
+    "line": 5695,
     "kind": "button",
     "section": "",
     "label": "Hover probe",
@@ -3089,9 +3089,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5660:443010",
+    "id": "App.tsx:5696:445438",
     "file": "App.tsx",
-    "line": 5660,
+    "line": 5696,
     "kind": "button",
     "section": "",
     "label": "Click measure",
@@ -3105,9 +3105,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5661:443288",
+    "id": "App.tsx:5697:445716",
     "file": "App.tsx",
-    "line": 5661,
+    "line": 5697,
     "kind": "button",
     "section": "",
     "label": "Place many",
@@ -3121,9 +3121,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5662:443543",
+    "id": "App.tsx:5698:445971",
     "file": "App.tsx",
-    "line": 5662,
+    "line": 5698,
     "kind": "button",
     "section": "",
     "label": "Hide probe markers / Show probe markers",
@@ -3137,9 +3137,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5663:443787",
+    "id": "App.tsx:5699:446215",
     "file": "App.tsx",
-    "line": 5663,
+    "line": 5699,
     "kind": "button",
     "section": "",
     "label": "Clear all probes",
@@ -3153,9 +3153,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5666:444061",
+    "id": "App.tsx:5702:446489",
     "file": "App.tsx",
-    "line": 5666,
+    "line": 5702,
     "kind": "button",
     "section": "",
     "label": "Field",
@@ -3169,9 +3169,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5667:444381",
+    "id": "App.tsx:5703:446809",
     "file": "App.tsx",
-    "line": 5667,
+    "line": 5703,
     "kind": "button",
     "section": "",
     "label": "Plots",
@@ -3185,9 +3185,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5668:444564",
+    "id": "App.tsx:5704:446992",
     "file": "App.tsx",
-    "line": 5668,
+    "line": 5704,
     "kind": "button",
     "section": "",
     "label": "Open saved",
@@ -3201,9 +3201,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5669:444730",
+    "id": "App.tsx:5705:447158",
     "file": "App.tsx",
-    "line": 5669,
+    "line": 5705,
     "kind": "button",
     "section": "",
     "label": "Domain",
@@ -3217,9 +3217,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5670:444969",
+    "id": "App.tsx:5706:447397",
     "file": "App.tsx",
-    "line": 5670,
+    "line": 5706,
     "kind": "button",
     "section": "",
     "label": "Sources",
@@ -3233,9 +3233,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5671:445222",
+    "id": "App.tsx:5707:447650",
     "file": "App.tsx",
-    "line": 5671,
+    "line": 5707,
     "kind": "button",
     "section": "",
     "label": "Airflow",
@@ -3249,9 +3249,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5672:445456",
+    "id": "App.tsx:5708:447884",
     "file": "App.tsx",
-    "line": 5672,
+    "line": 5708,
     "kind": "button",
     "section": "",
     "label": "Hardware",
@@ -3265,9 +3265,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5673:445717",
+    "id": "App.tsx:5709:448145",
     "file": "App.tsx",
-    "line": 5673,
+    "line": 5709,
     "kind": "button",
     "section": "",
     "label": "Show or hide the complete thermal scene",
@@ -3281,9 +3281,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5678:446337",
+    "id": "App.tsx:5714:448765",
     "file": "App.tsx",
-    "line": 5678,
+    "line": 5714,
     "kind": "button",
     "section": "",
     "label": "Open saved thermal",
@@ -3297,9 +3297,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5679:446516",
+    "id": "App.tsx:5715:448944",
     "file": "App.tsx",
-    "line": 5679,
+    "line": 5715,
     "kind": "input",
     "section": "",
     "label": "Context-dependent control",
@@ -3313,9 +3313,9 @@
     "inputType": "file"
   },
   {
-    "id": "App.tsx:5887:477571",
+    "id": "App.tsx:5925:480104",
     "file": "App.tsx",
-    "line": 5887,
+    "line": 5925,
     "kind": "MenuItem",
     "section": "",
     "label": "New project",
@@ -3329,9 +3329,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5888:477695",
+    "id": "App.tsx:5926:480228",
     "file": "App.tsx",
-    "line": 5888,
+    "line": 5926,
     "kind": "MenuItem",
     "section": "",
     "label": "Open file or project",
@@ -3345,9 +3345,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5889:477836",
+    "id": "App.tsx:5927:480369",
     "file": "App.tsx",
-    "line": 5889,
+    "line": 5927,
     "kind": "MenuItem",
     "section": "",
     "label": "Save project",
@@ -3361,9 +3361,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5891:478014",
+    "id": "App.tsx:5929:480547",
     "file": "App.tsx",
-    "line": 5891,
+    "line": 5929,
     "kind": "MenuItem",
     "section": "",
     "label": "Project manager",
@@ -3377,9 +3377,25 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5892:478144",
+    "id": "App.tsx:5931:480766",
     "file": "App.tsx",
-    "line": 5892,
+    "line": 5931,
+    "kind": "MenuItem",
+    "section": "",
+    "label": "Context-dependent control",
+    "dynamic": true,
+    "description": "",
+    "options": [],
+    "disabled": "",
+    "min": "",
+    "max": "",
+    "step": "",
+    "inputType": ""
+  },
+  {
+    "id": "App.tsx:5933:480947",
+    "file": "App.tsx",
+    "line": 5933,
     "kind": "MenuItem",
     "section": "",
     "label": "Simulation studies",
@@ -3393,9 +3409,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5895:478340",
+    "id": "App.tsx:5936:481143",
     "file": "App.tsx",
-    "line": 5895,
+    "line": 5936,
     "kind": "MenuItem",
     "section": "",
     "label": "Save as",
@@ -3409,9 +3425,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5896:478504",
+    "id": "App.tsx:5937:481307",
     "file": "App.tsx",
-    "line": 5896,
+    "line": 5937,
     "kind": "MenuItem",
     "section": "",
     "label": "Save project copy without results",
@@ -3425,9 +3441,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5897:478645",
+    "id": "App.tsx:5938:481448",
     "file": "App.tsx",
-    "line": 5897,
+    "line": 5938,
     "kind": "MenuItem",
     "section": "",
     "label": "Save instance",
@@ -3441,9 +3457,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5900:478813",
+    "id": "App.tsx:5941:481616",
     "file": "App.tsx",
-    "line": 5900,
+    "line": 5941,
     "kind": "MenuItem",
     "section": "",
     "label": "Import project / CAD",
@@ -3457,9 +3473,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5901:478940",
+    "id": "App.tsx:5942:481743",
     "file": "App.tsx",
-    "line": 5901,
+    "line": 5942,
     "kind": "MenuItem",
     "section": "",
     "label": "Import ODB++ archive",
@@ -3473,9 +3489,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5902:479064",
+    "id": "App.tsx:5943:481867",
     "file": "App.tsx",
-    "line": 5902,
+    "line": 5943,
     "kind": "MenuItem",
     "section": "",
     "label": "Import ODB++ folder",
@@ -3489,9 +3505,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5905:479262",
+    "id": "App.tsx:5946:482065",
     "file": "App.tsx",
-    "line": 5905,
+    "line": 5946,
     "kind": "MenuItem",
     "section": "",
     "label": "Save results file",
@@ -3505,9 +3521,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5906:479379",
+    "id": "App.tsx:5947:482182",
     "file": "App.tsx",
-    "line": 5906,
+    "line": 5947,
     "kind": "MenuItem",
     "section": "",
     "label": "Open results file",
@@ -3521,9 +3537,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5909:479556",
+    "id": "App.tsx:5950:482359",
     "file": "App.tsx",
-    "line": 5909,
+    "line": 5950,
     "kind": "MenuItem",
     "section": "",
     "label": "Preview report",
@@ -3537,9 +3553,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5910:479673",
+    "id": "App.tsx:5951:482476",
     "file": "App.tsx",
-    "line": 5910,
+    "line": 5951,
     "kind": "MenuItem",
     "section": "",
     "label": "Export STEP",
@@ -3553,9 +3569,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5916:479997",
+    "id": "App.tsx:5957:482800",
     "file": "App.tsx",
-    "line": 5916,
+    "line": 5957,
     "kind": "MenuItem",
     "section": "",
     "label": "Undo",
@@ -3569,9 +3585,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5917:480107",
+    "id": "App.tsx:5958:482910",
     "file": "App.tsx",
-    "line": 5917,
+    "line": 5958,
     "kind": "MenuItem",
     "section": "",
     "label": "Redo",
@@ -3585,9 +3601,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5920:480280",
+    "id": "App.tsx:5961:483083",
     "file": "App.tsx",
-    "line": 5920,
+    "line": 5961,
     "kind": "MenuItem",
     "section": "",
     "label": "Copy context",
@@ -3601,9 +3617,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5921:480411",
+    "id": "App.tsx:5962:483214",
     "file": "App.tsx",
-    "line": 5921,
+    "line": 5962,
     "kind": "MenuItem",
     "section": "",
     "label": "Paste context",
@@ -3617,9 +3633,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5927:480762",
+    "id": "App.tsx:5968:483565",
     "file": "App.tsx",
-    "line": 5927,
+    "line": 5968,
     "kind": "MenuItem",
     "section": "",
     "label": "3D board view",
@@ -3633,9 +3649,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5928:480872",
+    "id": "App.tsx:5969:483675",
     "file": "App.tsx",
-    "line": 5928,
+    "line": 5969,
     "kind": "MenuItem",
     "section": "",
     "label": "Hide net names / Show net names",
@@ -3649,9 +3665,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5929:481050",
+    "id": "App.tsx:5970:483853",
     "file": "App.tsx",
-    "line": 5929,
+    "line": 5970,
     "kind": "MenuItem",
     "section": "",
     "label": "2D layout view",
@@ -3665,9 +3681,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5932:481232",
+    "id": "App.tsx:5973:484035",
     "file": "App.tsx",
-    "line": 5932,
+    "line": 5973,
     "kind": "MenuItem",
     "section": "",
     "label": "Layer manager",
@@ -3681,9 +3697,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5933:481355",
+    "id": "App.tsx:5974:484158",
     "file": "App.tsx",
-    "line": 5933,
+    "line": 5974,
     "kind": "MenuItem",
     "section": "",
     "label": "Flex PCB manager",
@@ -3697,9 +3713,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5934:481476",
+    "id": "App.tsx:5975:484279",
     "file": "App.tsx",
-    "line": 5934,
+    "line": 5975,
     "kind": "MenuItem",
     "section": "",
     "label": "Sheet and flex folding",
@@ -3713,9 +3729,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5937:481683",
+    "id": "App.tsx:5978:484486",
     "file": "App.tsx",
-    "line": 5937,
+    "line": 5978,
     "kind": "MenuItem",
     "section": "",
     "label": "Hide simulation studies / Show simulation studies",
@@ -3729,9 +3745,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5938:481880",
+    "id": "App.tsx:5979:484683",
     "file": "App.tsx",
-    "line": 5938,
+    "line": 5979,
     "kind": "MenuItem",
     "section": "",
     "label": "Hide trace values and mini graphs / Show trace values and mini graphs",
@@ -3745,9 +3761,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5939:482130",
+    "id": "App.tsx:5980:484933",
     "file": "App.tsx",
-    "line": 5939,
+    "line": 5980,
     "kind": "MenuItem",
     "section": "",
     "label": "Hide net browser and labels / Show net browser and labels",
@@ -3761,9 +3777,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5940:482338",
+    "id": "App.tsx:5981:485141",
     "file": "App.tsx",
-    "line": 5940,
+    "line": 5981,
     "kind": "MenuItem",
     "section": "",
     "label": "Hide design navigator / Show design navigator",
@@ -3777,9 +3793,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5941:482511",
+    "id": "App.tsx:5982:485314",
     "file": "App.tsx",
-    "line": 5941,
+    "line": 5982,
     "kind": "MenuItem",
     "section": "",
     "label": "Hide analysis setup / Show analysis setup",
@@ -3793,9 +3809,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5942:482691",
+    "id": "App.tsx:5983:485494",
     "file": "App.tsx",
-    "line": 5942,
+    "line": 5983,
     "kind": "MenuItem",
     "section": "",
     "label": "Hide results dock / Show results dock",
@@ -3809,9 +3825,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5943:482863",
+    "id": "App.tsx:5984:485666",
     "file": "App.tsx",
-    "line": 5943,
+    "line": 5984,
     "kind": "MenuItem",
     "section": "",
     "label": "Unpin docks for auto-hide / Pin all docks",
@@ -3825,9 +3841,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5944:483283",
+    "id": "App.tsx:5985:486086",
     "file": "App.tsx",
-    "line": 5944,
+    "line": 5985,
     "kind": "MenuItem",
     "section": "",
     "label": "Minimize command ribbon / Expand command ribbon",
@@ -3841,9 +3857,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5949:483655",
+    "id": "App.tsx:5990:486458",
     "file": "App.tsx",
-    "line": 5949,
+    "line": 5990,
     "kind": "MenuItem",
     "section": "",
     "label": "Result visualization",
@@ -3857,9 +3873,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5951:483836",
+    "id": "App.tsx:5992:486639",
     "file": "App.tsx",
-    "line": 5951,
+    "line": 5992,
     "kind": "MenuItem",
     "section": "",
     "label": "DC PI setup",
@@ -3873,9 +3889,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5952:483960",
+    "id": "App.tsx:5993:486763",
     "file": "App.tsx",
-    "line": 5952,
+    "line": 5993,
     "kind": "MenuItem",
     "section": "",
     "label": "AC impedance setup",
@@ -3889,9 +3905,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5953:484099",
+    "id": "App.tsx:5994:486902",
     "file": "App.tsx",
-    "line": 5953,
+    "line": 5994,
     "kind": "MenuItem",
     "section": "",
     "label": "Transient PI setup",
@@ -3905,9 +3921,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5956:484310",
+    "id": "App.tsx:5997:487113",
     "file": "App.tsx",
-    "line": 5956,
+    "line": 5997,
     "kind": "MenuItem",
     "section": "",
     "label": "EM workspace",
@@ -3921,9 +3937,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5957:484441",
+    "id": "App.tsx:5998:487244",
     "file": "App.tsx",
-    "line": 5957,
+    "line": 5998,
     "kind": "MenuItem",
     "section": "",
     "label": "SPICE workbench",
@@ -3937,9 +3953,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5962:484742",
+    "id": "App.tsx:6003:487545",
     "file": "App.tsx",
-    "line": 5962,
+    "line": 6003,
     "kind": "MenuItem",
     "section": "",
     "label": "Export probe table",
@@ -3953,9 +3969,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5964:484951",
+    "id": "App.tsx:6005:487754",
     "file": "App.tsx",
-    "line": 5964,
+    "line": 6005,
     "kind": "MenuItem",
     "section": "",
     "label": "Context-dependent control",
@@ -3969,9 +3985,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5968:485236",
+    "id": "App.tsx:6009:488039",
     "file": "App.tsx",
-    "line": 5968,
+    "line": 6009,
     "kind": "MenuItem",
     "section": "",
     "label": "Engineering report preview",
@@ -3985,9 +4001,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5969:485363",
+    "id": "App.tsx:6010:488166",
     "file": "App.tsx",
-    "line": 5969,
+    "line": 6010,
     "kind": "MenuItem",
     "section": "",
     "label": "Print or export report",
@@ -4001,9 +4017,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5974:485731",
+    "id": "App.tsx:6015:488534",
     "file": "App.tsx",
-    "line": 5974,
+    "line": 6015,
     "kind": "MenuItem",
     "section": "",
     "label": "Validate design",
@@ -4017,9 +4033,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5975:485848",
+    "id": "App.tsx:6016:488651",
     "file": "App.tsx",
-    "line": 5975,
+    "line": 6016,
     "kind": "MenuItem",
     "section": "",
     "label": "Project and application settings",
@@ -4033,9 +4049,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5977:486046",
+    "id": "App.tsx:6018:488849",
     "file": "App.tsx",
-    "line": 5977,
+    "line": 6018,
     "kind": "MenuItem",
     "section": "",
     "label": "Multi-board workspace",
@@ -4049,9 +4065,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5978:486172",
+    "id": "App.tsx:6019:488975",
     "file": "App.tsx",
-    "line": 5978,
+    "line": 6019,
     "kind": "MenuItem",
     "section": "",
     "label": "Power tree",
@@ -4065,9 +4081,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5983:486454",
+    "id": "App.tsx:6024:489257",
     "file": "App.tsx",
-    "line": 5983,
+    "line": 6024,
     "kind": "MenuItem",
     "section": "",
     "label": "Retained assembly EM · OpenEMS",
@@ -4081,9 +4097,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5984:486626",
+    "id": "App.tsx:6025:489429",
     "file": "App.tsx",
-    "line": 5984,
+    "line": 6025,
     "kind": "MenuItem",
     "section": "",
     "label": "Engineering review · BoM, part limits & checks",
@@ -4097,9 +4113,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5985:486790",
+    "id": "App.tsx:6026:489593",
     "file": "App.tsx",
-    "line": 5985,
+    "line": 6026,
     "kind": "MenuItem",
     "section": "",
     "label": "Shortcut manager",
@@ -4113,9 +4129,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5987:486971",
+    "id": "App.tsx:6028:489774",
     "file": "App.tsx",
-    "line": 5987,
+    "line": 6028,
     "kind": "MenuItem",
     "section": "",
     "label": "SPIKE Assistant",
@@ -4129,9 +4145,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5988:487103",
+    "id": "App.tsx:6029:489906",
     "file": "App.tsx",
-    "line": 5988,
+    "line": 6029,
     "kind": "MenuItem",
     "section": "",
     "label": "Python workspace",
@@ -4145,9 +4161,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5991:487294",
+    "id": "App.tsx:6032:490097",
     "file": "App.tsx",
-    "line": 5991,
+    "line": 6032,
     "kind": "MenuItem",
     "section": "",
     "label": "Solver verification",
@@ -4161,9 +4177,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5992:487417",
+    "id": "App.tsx:6033:490220",
     "file": "App.tsx",
-    "line": 5992,
+    "line": 6033,
     "kind": "MenuItem",
     "section": "",
     "label": "Dependency status",
@@ -4177,9 +4193,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5997:487731",
+    "id": "App.tsx:6038:490534",
     "file": "App.tsx",
-    "line": 5997,
+    "line": 6038,
     "kind": "MenuItem",
     "section": "",
     "label": "Browse and manage extensions",
@@ -4193,9 +4209,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:5999:488051",
+    "id": "App.tsx:6040:490854",
     "file": "App.tsx",
-    "line": 5999,
+    "line": 6040,
     "kind": "MenuItem",
     "section": "",
     "label": "Context-dependent control",
@@ -4209,9 +4225,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6004:488427",
+    "id": "App.tsx:6045:491230",
     "file": "App.tsx",
-    "line": 6004,
+    "line": 6045,
     "kind": "MenuItem",
     "section": "",
     "label": "SPIKE updates",
@@ -4225,9 +4241,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6005:488550",
+    "id": "App.tsx:6046:491353",
     "file": "App.tsx",
-    "line": 6005,
+    "line": 6046,
     "kind": "MenuItem",
     "section": "",
     "label": "Accuracy and validation",
@@ -4241,9 +4257,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6007:488714",
+    "id": "App.tsx:6048:491517",
     "file": "App.tsx",
-    "line": 6007,
+    "line": 6048,
     "kind": "MenuItem",
     "section": "",
     "label": "Help and user guide",
@@ -4257,9 +4273,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6008:488835",
+    "id": "App.tsx:6049:491638",
     "file": "App.tsx",
-    "line": 6008,
+    "line": 6049,
     "kind": "MenuItem",
     "section": "",
     "label": "Interactive analysis guide",
@@ -4273,9 +4289,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6011:489022",
+    "id": "App.tsx:6052:491825",
     "file": "App.tsx",
-    "line": 6011,
+    "line": 6052,
     "kind": "MenuItem",
     "section": "",
     "label": "Report bug",
@@ -4289,9 +4305,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6012:489145",
+    "id": "App.tsx:6053:491948",
     "file": "App.tsx",
-    "line": 6012,
+    "line": 6053,
     "kind": "MenuItem",
     "section": "",
     "label": "About SPIKE",
@@ -4305,9 +4321,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6024:490383",
+    "id": "App.tsx:6068:493590",
     "file": "App.tsx",
-    "line": 6024,
+    "line": 6068,
     "kind": "button",
     "section": "",
     "label": "Hide / Show optional quick-tools bar",
@@ -4321,9 +4337,9 @@
     "inputType": "button"
   },
   {
-    "id": "App.tsx:6025:490688",
+    "id": "App.tsx:6069:493895",
     "file": "App.tsx",
-    "line": 6025,
+    "line": 6069,
     "kind": "button",
     "section": "",
     "label": "2D",
@@ -4337,9 +4353,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6025:490892",
+    "id": "App.tsx:6069:494099",
     "file": "App.tsx",
-    "line": 6025,
+    "line": 6069,
     "kind": "button",
     "section": "",
     "label": "3D",
@@ -4353,9 +4369,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6029:491094",
+    "id": "App.tsx:6073:494301",
     "file": "App.tsx",
-    "line": 6029,
+    "line": 6073,
     "kind": "select",
     "section": "",
     "label": "Selection filter",
@@ -4373,9 +4389,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6035:491490",
+    "id": "App.tsx:6079:494697",
     "file": "App.tsx",
-    "line": 6035,
+    "line": 6079,
     "kind": "button",
     "section": "",
     "label": "Layers",
@@ -4389,9 +4405,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6037:491659",
+    "id": "App.tsx:6081:494866",
     "file": "App.tsx",
-    "line": 6037,
+    "line": 6081,
     "kind": "button",
     "section": "",
     "label": "Fit",
@@ -4405,9 +4421,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6039:491799",
+    "id": "App.tsx:6083:495006",
     "file": "App.tsx",
-    "line": 6039,
+    "line": 6083,
     "kind": "button",
     "section": "",
     "label": "Focus selected",
@@ -4421,9 +4437,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6041:492108",
+    "id": "App.tsx:6085:495315",
     "file": "App.tsx",
-    "line": 6041,
+    "line": 6085,
     "kind": "button",
     "section": "",
     "label": "Exit isolate / Isolate net",
@@ -4437,9 +4453,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6045:492489",
+    "id": "App.tsx:6089:495696",
     "file": "App.tsx",
-    "line": 6045,
+    "line": 6089,
     "kind": "select",
     "section": "",
     "label": "Camera view",
@@ -4462,9 +4478,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6059:495176",
+    "id": "App.tsx:6103:498383",
     "file": "App.tsx",
-    "line": 6059,
+    "line": 6103,
     "kind": "button",
     "section": "",
     "label": "Context-dependent control",
@@ -4478,9 +4494,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6061:495320",
+    "id": "App.tsx:6105:498527",
     "file": "App.tsx",
-    "line": 6061,
+    "line": 6105,
     "kind": "button",
     "section": "",
     "label": "Context-dependent control",
@@ -4494,9 +4510,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6063:495501",
+    "id": "App.tsx:6107:498708",
     "file": "App.tsx",
-    "line": 6063,
+    "line": 6107,
     "kind": "button",
     "section": "",
     "label": "EM results manager: PCB/assembly overlays and linked graphs",
@@ -4510,9 +4526,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6065:495784",
+    "id": "App.tsx:6109:498991",
     "file": "App.tsx",
-    "line": 6065,
+    "line": 6109,
     "kind": "button",
     "section": "",
     "label": "Analysis visualization",
@@ -4526,9 +4542,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6067:496132",
+    "id": "App.tsx:6111:499339",
     "file": "App.tsx",
-    "line": 6067,
+    "line": 6111,
     "kind": "button",
     "section": "",
     "label": "Pause result animation / Animate transient result",
@@ -4542,9 +4558,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6071:496559",
+    "id": "App.tsx:6115:499766",
     "file": "App.tsx",
-    "line": 6071,
+    "line": 6115,
     "kind": "button",
     "section": "",
     "label": "Schematic",
@@ -4558,9 +4574,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6073:496746",
+    "id": "App.tsx:6117:499953",
     "file": "App.tsx",
-    "line": 6073,
+    "line": 6117,
     "kind": "button",
     "section": "",
     "label": "Assembly",
@@ -4574,9 +4590,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6075:496974",
+    "id": "App.tsx:6119:500181",
     "file": "App.tsx",
-    "line": 6075,
+    "line": 6119,
     "kind": "button",
     "section": "",
     "label": "Tools",
@@ -4590,9 +4606,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6077:497272",
+    "id": "App.tsx:6121:500479",
     "file": "App.tsx",
-    "line": 6077,
+    "line": 6121,
     "kind": "button",
     "section": "",
     "label": "RIGID-FLEX / FLEX",
@@ -4606,9 +4622,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6086:497862",
+    "id": "App.tsx:6130:501069",
     "file": "App.tsx",
-    "line": 6086,
+    "line": 6130,
     "kind": "button",
     "section": "",
     "label": "Connector links",
@@ -4622,9 +4638,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6088:498043",
+    "id": "App.tsx:6132:501250",
     "file": "App.tsx",
-    "line": 6088,
+    "line": 6132,
     "kind": "select",
     "section": "",
     "label": "Displayed analysis result",
@@ -4640,9 +4656,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6095:499029",
+    "id": "App.tsx:6139:502236",
     "file": "App.tsx",
-    "line": 6095,
+    "line": 6139,
     "kind": "button",
     "section": "",
     "label": "Configure",
@@ -4656,9 +4672,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6096:499265",
+    "id": "App.tsx:6140:502472",
     "file": "App.tsx",
-    "line": 6096,
+    "line": 6140,
     "kind": "input",
     "section": "",
     "label": "Part branches",
@@ -4672,9 +4688,9 @@
     "inputType": "checkbox"
   },
   {
-    "id": "App.tsx:6097:499422",
+    "id": "App.tsx:6141:502629",
     "file": "App.tsx",
-    "line": 6097,
+    "line": 6141,
     "kind": "button",
     "section": "",
     "label": "Nets",
@@ -4688,9 +4704,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6098:499621",
+    "id": "App.tsx:6142:502828",
     "file": "App.tsx",
-    "line": 6098,
+    "line": 6142,
     "kind": "button",
     "section": "",
     "label": "Extract RLC",
@@ -4704,9 +4720,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6099:499840",
+    "id": "App.tsx:6143:503047",
     "file": "App.tsx",
-    "line": 6099,
+    "line": 6143,
     "kind": "button",
     "section": "",
     "label": "Running / Run",
@@ -4720,9 +4736,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6103:500224",
+    "id": "App.tsx:6147:503431",
     "file": "App.tsx",
-    "line": 6103,
+    "line": 6147,
     "kind": "button",
     "section": "",
     "label": "Extract RLC",
@@ -4736,9 +4752,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6104:500443",
+    "id": "App.tsx:6148:503650",
     "file": "App.tsx",
-    "line": 6104,
+    "line": 6148,
     "kind": "button",
     "section": "",
     "label": "S-parameters",
@@ -4752,9 +4768,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6105:500584",
+    "id": "App.tsx:6149:503791",
     "file": "App.tsx",
-    "line": 6105,
+    "line": 6149,
     "kind": "button",
     "section": "",
     "label": "Stackup",
@@ -4768,9 +4784,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6109:500892",
+    "id": "App.tsx:6153:504099",
     "file": "App.tsx",
-    "line": 6109,
+    "line": 6153,
     "kind": "button",
     "section": "",
     "label": "Thermal setup",
@@ -4784,9 +4800,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6110:501080",
+    "id": "App.tsx:6154:504287",
     "file": "App.tsx",
-    "line": 6110,
+    "line": 6154,
     "kind": "button",
     "section": "",
     "label": "Bonds",
@@ -4800,9 +4816,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6114:501379",
+    "id": "App.tsx:6158:504586",
     "file": "App.tsx",
-    "line": 6114,
+    "line": 6158,
     "kind": "button",
     "section": "",
     "label": "Domain",
@@ -4816,9 +4832,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6115:501575",
+    "id": "App.tsx:6159:504782",
     "file": "App.tsx",
-    "line": 6115,
+    "line": 6159,
     "kind": "button",
     "section": "",
     "label": "Ports",
@@ -4832,9 +4848,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6116:501756",
+    "id": "App.tsx:6160:504963",
     "file": "App.tsx",
-    "line": 6116,
+    "line": 6160,
     "kind": "button",
     "section": "",
     "label": "Preflight",
@@ -4848,9 +4864,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6120:502068",
+    "id": "App.tsx:6164:505275",
     "file": "App.tsx",
-    "line": 6120,
+    "line": 6164,
     "kind": "button",
     "section": "",
     "label": "Probe",
@@ -4864,9 +4880,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6121:502235",
+    "id": "App.tsx:6165:505442",
     "file": "App.tsx",
-    "line": 6121,
+    "line": 6165,
     "kind": "button",
     "section": "",
     "label": "Isolate",
@@ -4880,9 +4896,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6125:502671",
+    "id": "App.tsx:6169:505878",
     "file": "App.tsx",
-    "line": 6125,
+    "line": 6169,
     "kind": "select",
     "section": "",
     "label": "Result field",
@@ -4898,9 +4914,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6129:503449",
+    "id": "App.tsx:6173:506656",
     "file": "App.tsx",
-    "line": 6129,
+    "line": 6173,
     "kind": "button",
     "section": "",
     "label": "RLC",
@@ -4914,9 +4930,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6135:503899",
+    "id": "App.tsx:6179:507106",
     "file": "App.tsx",
-    "line": 6135,
+    "line": 6179,
     "kind": "button",
     "section": "",
     "label": "Overlay",
@@ -4930,9 +4946,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6136:504268",
+    "id": "App.tsx:6180:507475",
     "file": "App.tsx",
-    "line": 6136,
+    "line": 6180,
     "kind": "button",
     "section": "",
     "label": "Translucent",
@@ -4946,9 +4962,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6137:504712",
+    "id": "App.tsx:6181:507919",
     "file": "App.tsx",
-    "line": 6137,
+    "line": 6181,
     "kind": "button",
     "section": "",
     "label": "Nets only",
@@ -4962,9 +4978,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6138:505141",
+    "id": "App.tsx:6182:508348",
     "file": "App.tsx",
-    "line": 6138,
+    "line": 6182,
     "kind": "button",
     "section": "",
     "label": "Analysis only",
@@ -4978,9 +4994,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6139:505551",
+    "id": "App.tsx:6183:508758",
     "file": "App.tsx",
-    "line": 6139,
+    "line": 6183,
     "kind": "button",
     "section": "",
     "label": "Models",
@@ -4994,9 +5010,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6140:505901",
+    "id": "App.tsx:6184:509108",
     "file": "App.tsx",
-    "line": 6140,
+    "line": 6184,
     "kind": "button",
     "section": "",
     "label": "Raw height",
@@ -5010,9 +5026,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6141:506292",
+    "id": "App.tsx:6185:509499",
     "file": "App.tsx",
-    "line": 6141,
+    "line": 6185,
     "kind": "button",
     "section": "",
     "label": "Contour",
@@ -5026,9 +5042,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6142:506705",
+    "id": "App.tsx:6186:509912",
     "file": "App.tsx",
-    "line": 6142,
+    "line": 6186,
     "kind": "button",
     "section": "",
     "label": "Smooth field",
@@ -5042,9 +5058,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6143:507228",
+    "id": "App.tsx:6187:510435",
     "file": "App.tsx",
-    "line": 6143,
+    "line": 6187,
     "kind": "button",
     "section": "",
     "label": "Arrows",
@@ -5058,9 +5074,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6147:507824",
+    "id": "App.tsx:6191:511031",
     "file": "App.tsx",
-    "line": 6147,
+    "line": 6191,
     "kind": "button",
     "section": "",
     "label": "SCENE NAVIGATOR",
@@ -5074,9 +5090,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6147:508034",
+    "id": "App.tsx:6191:511241",
     "file": "App.tsx",
-    "line": 6147,
+    "line": 6191,
     "kind": "button",
     "section": "",
     "label": "Collapse scene navigator / Expand scene navigator",
@@ -5090,9 +5106,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6172:509605",
+    "id": "App.tsx:6216:512812",
     "file": "App.tsx",
-    "line": 6172,
+    "line": 6216,
     "kind": "button",
     "section": "",
     "label": "EM SETUP / SI SETUP / SELECTION INSPECTOR / ANALYSIS SETUP",
@@ -5106,9 +5122,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6173:509964",
+    "id": "App.tsx:6217:513171",
     "file": "App.tsx",
-    "line": 6173,
+    "line": 6217,
     "kind": "button",
     "section": "",
     "label": "Collapse analysis setup / Expand analysis setup",
@@ -5122,9 +5138,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6179:514833",
+    "id": "App.tsx:6223:518040",
     "file": "App.tsx",
-    "line": 6179,
+    "line": 6223,
     "kind": "textarea",
     "section": "",
     "label": "Prepared openEMS adapter source",
@@ -5138,9 +5154,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6180:515284",
+    "id": "App.tsx:6224:518491",
     "file": "App.tsx",
-    "line": 6180,
+    "line": 6224,
     "kind": "button",
     "section": "",
     "label": "Configure solve with this engine",
@@ -5154,9 +5170,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6180:515936",
+    "id": "App.tsx:6224:519143",
     "file": "App.tsx",
-    "line": 6180,
+    "line": 6224,
     "kind": "button",
     "section": "",
     "label": "Hide mesh",
@@ -5170,9 +5186,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6186:517191",
+    "id": "App.tsx:6230:520398",
     "file": "App.tsx",
-    "line": 6186,
+    "line": 6230,
     "kind": "button",
     "section": "",
     "label": "S-parameters and eye",
@@ -5186,9 +5202,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6186:517309",
+    "id": "App.tsx:6230:520516",
     "file": "App.tsx",
-    "line": 6186,
+    "line": 6230,
     "kind": "button",
     "section": "",
     "label": "NEXT / FEXT setup",
@@ -5202,9 +5218,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6186:517426",
+    "id": "App.tsx:6230:520633",
     "file": "App.tsx",
-    "line": 6186,
+    "line": 6230,
     "kind": "button",
     "section": "",
     "label": "Source / receiver ports",
@@ -5218,9 +5234,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6186:517545",
+    "id": "App.tsx:6230:520752",
     "file": "App.tsx",
-    "line": 6186,
+    "line": 6230,
     "kind": "button",
     "section": "",
     "label": "Loaded channel workflow",
@@ -5234,9 +5250,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6188:518165",
+    "id": "App.tsx:6232:521372",
     "file": "App.tsx",
-    "line": 6188,
+    "line": 6232,
     "kind": "button",
     "section": "",
     "label": "Open mesh controls",
@@ -5250,9 +5266,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6205:521286",
+    "id": "App.tsx:6249:524493",
     "file": "App.tsx",
-    "line": 6205,
+    "line": 6249,
     "kind": "button",
     "section": "",
     "label": "Show probe window",
@@ -5266,9 +5282,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6205:521779",
+    "id": "App.tsx:6249:524986",
     "file": "App.tsx",
-    "line": 6205,
+    "line": 6249,
     "kind": "button",
     "section": "",
     "label": "Edit terminals",
@@ -5282,9 +5298,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6206:522152",
+    "id": "App.tsx:6250:525359",
     "file": "App.tsx",
-    "line": 6206,
+    "line": 6250,
     "kind": "button",
     "section": "",
     "label": "Detach to window",
@@ -5298,9 +5314,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6223:530619",
+    "id": "App.tsx:6267:533826",
     "file": "App.tsx",
-    "line": 6223,
+    "line": 6267,
     "kind": "button",
     "section": "",
     "label": "Close ECAD–MCAD collaboration",
@@ -5314,9 +5330,9 @@
     "inputType": "button"
   },
   {
-    "id": "App.tsx:6232:533722",
+    "id": "App.tsx:6276:536979",
     "file": "App.tsx",
-    "line": 6232,
+    "line": 6276,
     "kind": "button",
     "section": "",
     "label": "Close Harness PI editor",
@@ -5330,9 +5346,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6234:534145",
+    "id": "App.tsx:6278:537452",
     "file": "App.tsx",
-    "line": 6234,
+    "line": 6278,
     "kind": "button",
     "section": "",
     "label": "Close",
@@ -5346,9 +5362,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6251:540156",
+    "id": "App.tsx:6295:543463",
     "file": "App.tsx",
-    "line": 6251,
+    "line": 6295,
     "kind": "button",
     "section": "",
     "label": "Close AC effects",
@@ -5362,9 +5378,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6251:540255",
+    "id": "App.tsx:6295:543562",
     "file": "App.tsx",
-    "line": 6251,
+    "line": 6295,
     "kind": "button",
     "section": "",
     "label": "AC report",
@@ -5378,9 +5394,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6332:556141",
+    "id": "App.tsx:6376:559523",
     "file": "App.tsx",
-    "line": 6332,
+    "line": 6376,
     "kind": "button",
     "section": "",
     "label": "Close EMerge analysis",
@@ -5394,9 +5410,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6340:558009",
+    "id": "App.tsx:6384:561441",
     "file": "App.tsx",
-    "line": 6340,
+    "line": 6384,
     "kind": "button",
     "section": "",
     "label": "Checking or running… / Check EMerge runtime",
@@ -5410,9 +5426,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6341:558339",
+    "id": "App.tsx:6385:561771",
     "file": "App.tsx",
-    "line": 6341,
+    "line": 6385,
     "kind": "button",
     "section": "",
     "label": "Open saved radiation result",
@@ -5426,9 +5442,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6341:558496",
+    "id": "App.tsx:6385:561928",
     "file": "App.tsx",
-    "line": 6341,
+    "line": 6385,
     "kind": "input",
     "section": "",
     "label": "Context-dependent control",
@@ -5442,9 +5458,9 @@
     "inputType": "file"
   },
   {
-    "id": "App.tsx:6342:558822",
+    "id": "App.tsx:6386:562254",
     "file": "App.tsx",
-    "line": 6342,
+    "line": 6386,
     "kind": "button",
     "section": "",
     "label": "Extension manager",
@@ -5458,9 +5474,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6344:559072",
+    "id": "App.tsx:6388:562504",
     "file": "App.tsx",
-    "line": 6344,
+    "line": 6388,
     "kind": "button",
     "section": "",
     "label": "Preview SI Python / Preview radiation Python",
@@ -5474,9 +5490,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6345:559718",
+    "id": "App.tsx:6389:563150",
     "file": "App.tsx",
-    "line": 6345,
+    "line": 6389,
     "kind": "button",
     "section": "",
     "label": "Prepare native Gerber mesh",
@@ -5490,9 +5506,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6351:560789",
+    "id": "App.tsx:6395:564221",
     "file": "App.tsx",
-    "line": 6351,
+    "line": 6395,
     "kind": "button",
     "section": "",
     "label": "Run",
@@ -5506,9 +5522,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6352:561262",
+    "id": "App.tsx:6396:564694",
     "file": "App.tsx",
-    "line": 6352,
+    "line": 6396,
     "kind": "button",
     "section": "",
     "label": "Run",
@@ -5522,9 +5538,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6356:562485",
+    "id": "App.tsx:6400:565917",
     "file": "App.tsx",
-    "line": 6356,
+    "line": 6400,
     "kind": "button",
     "section": "",
     "label": "View radiation on bench",
@@ -5538,9 +5554,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6358:562794",
+    "id": "App.tsx:6402:566226",
     "file": "App.tsx",
-    "line": 6358,
+    "line": 6402,
     "kind": "button",
     "section": "",
     "label": "Close",
@@ -5554,9 +5570,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6368:564462",
+    "id": "App.tsx:6412:567894",
     "file": "App.tsx",
-    "line": 6368,
+    "line": 6412,
     "kind": "button",
     "section": "",
     "label": "· ·",
@@ -5570,9 +5586,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6415:574585",
+    "id": "App.tsx:6459:578017",
     "file": "App.tsx",
-    "line": 6415,
+    "line": 6459,
     "kind": "button",
     "section": "",
     "label": "Viewport tools",
@@ -5586,9 +5602,9 @@
     "inputType": "button"
   },
   {
-    "id": "App.tsx:6440:578465",
+    "id": "App.tsx:6485:582012",
     "file": "App.tsx",
-    "line": 6440,
+    "line": 6485,
     "kind": "button",
     "section": "",
     "label": "Help and user guide",
@@ -5602,9 +5618,9 @@
     "inputType": "button"
   },
   {
-    "id": "App.tsx:6440:578617",
+    "id": "App.tsx:6485:582164",
     "file": "App.tsx",
-    "line": 6440,
+    "line": 6485,
     "kind": "button",
     "section": "",
     "label": "Context-dependent control",
@@ -5618,9 +5634,9 @@
     "inputType": "button"
   },
   {
-    "id": "App.tsx:6443:579012",
+    "id": "App.tsx:6488:582559",
     "file": "App.tsx",
-    "line": 6443,
+    "line": 6488,
     "kind": "button",
     "section": "",
     "label": "Context-dependent control",
@@ -5634,9 +5650,9 @@
     "inputType": "button"
   },
   {
-    "id": "App.tsx:6496:583150",
+    "id": "App.tsx:6541:586697",
     "file": "App.tsx",
-    "line": 6496,
+    "line": 6541,
     "kind": "button",
     "section": "",
     "label": "Dismiss request summary",
@@ -5650,9 +5666,9 @@
     "inputType": "button"
   },
   {
-    "id": "App.tsx:6675:597154",
+    "id": "App.tsx:6720:600701",
     "file": "App.tsx",
-    "line": 6675,
+    "line": 6720,
     "kind": "button",
     "section": "",
     "label": "Mesh controls",
@@ -5666,9 +5682,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6680:598008",
+    "id": "App.tsx:6725:601555",
     "file": "App.tsx",
-    "line": 6680,
+    "line": 6725,
     "kind": "button",
     "section": "",
     "label": "SI results",
@@ -5682,9 +5698,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6681:598300",
+    "id": "App.tsx:6726:601847",
     "file": "App.tsx",
-    "line": 6681,
+    "line": 6726,
     "kind": "button",
     "section": "",
     "label": "Configure EMerge SI / Configure SI run",
@@ -5698,9 +5714,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6686:599082",
+    "id": "App.tsx:6731:602629",
     "file": "App.tsx",
-    "line": 6686,
+    "line": 6731,
     "kind": "button",
     "section": "",
     "label": "Running EM / Run openEMS / Set up EM run",
@@ -5714,9 +5730,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6695:600305",
+    "id": "App.tsx:6740:603852",
     "file": "App.tsx",
-    "line": 6695,
+    "line": 6740,
     "kind": "button",
     "section": "",
     "label": "Set up thermal run",
@@ -5730,9 +5746,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6701:601163",
+    "id": "App.tsx:6746:604710",
     "file": "App.tsx",
-    "line": 6701,
+    "line": 6746,
     "kind": "button",
     "section": "",
     "label": "Results manager",
@@ -5746,9 +5762,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6702:601490",
+    "id": "App.tsx:6747:605037",
     "file": "App.tsx",
-    "line": 6702,
+    "line": 6747,
     "kind": "button",
     "section": "",
     "label": "Stop / Run series path / Run batch nets / Configure AC / Run transient / Run bulk nets / Run DC",
@@ -5762,9 +5778,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6741:604868",
+    "id": "App.tsx:6786:608415",
     "file": "App.tsx",
-    "line": 6741,
+    "line": 6786,
     "kind": "button",
     "section": "",
     "label": "Open activity console",
@@ -5778,9 +5794,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6742:605459",
+    "id": "App.tsx:6787:609006",
     "file": "App.tsx",
-    "line": 6742,
+    "line": 6787,
     "kind": "button",
     "section": "",
     "label": "Stopping… / Stop",
@@ -5794,9 +5810,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6744:605862",
+    "id": "App.tsx:6789:609409",
     "file": "App.tsx",
-    "line": 6744,
+    "line": 6789,
     "kind": "button",
     "section": "",
     "label": "Generate engineering report",
@@ -5810,73 +5826,73 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6775:607188",
-    "file": "App.tsx",
-    "line": 6775,
-    "kind": "input",
-    "section": "",
-    "label": "Context-dependent control",
-    "dynamic": true,
-    "description": "",
-    "options": [],
-    "disabled": "",
-    "min": "",
-    "max": "",
-    "step": "",
-    "inputType": "file"
-  },
-  {
-    "id": "App.tsx:6776:607338",
-    "file": "App.tsx",
-    "line": 6776,
-    "kind": "input",
-    "section": "",
-    "label": "Context-dependent control",
-    "dynamic": true,
-    "description": "",
-    "options": [],
-    "disabled": "",
-    "min": "",
-    "max": "",
-    "step": "",
-    "inputType": "file"
-  },
-  {
-    "id": "App.tsx:6777:607478",
-    "file": "App.tsx",
-    "line": 6777,
-    "kind": "input",
-    "section": "",
-    "label": "Context-dependent control",
-    "dynamic": true,
-    "description": "",
-    "options": [],
-    "disabled": "",
-    "min": "",
-    "max": "",
-    "step": "",
-    "inputType": "file"
-  },
-  {
-    "id": "App.tsx:6778:607612",
-    "file": "App.tsx",
-    "line": 6778,
-    "kind": "input",
-    "section": "",
-    "label": "Context-dependent control",
-    "dynamic": true,
-    "description": "",
-    "options": [],
-    "disabled": "",
-    "min": "",
-    "max": "",
-    "step": "",
-    "inputType": "file"
-  },
-  {
-    "id": "App.tsx:6820:609543",
+    "id": "App.tsx:6820:610735",
     "file": "App.tsx",
     "line": 6820,
+    "kind": "input",
+    "section": "",
+    "label": "Context-dependent control",
+    "dynamic": true,
+    "description": "",
+    "options": [],
+    "disabled": "",
+    "min": "",
+    "max": "",
+    "step": "",
+    "inputType": "file"
+  },
+  {
+    "id": "App.tsx:6821:610885",
+    "file": "App.tsx",
+    "line": 6821,
+    "kind": "input",
+    "section": "",
+    "label": "Context-dependent control",
+    "dynamic": true,
+    "description": "",
+    "options": [],
+    "disabled": "",
+    "min": "",
+    "max": "",
+    "step": "",
+    "inputType": "file"
+  },
+  {
+    "id": "App.tsx:6822:611025",
+    "file": "App.tsx",
+    "line": 6822,
+    "kind": "input",
+    "section": "",
+    "label": "Context-dependent control",
+    "dynamic": true,
+    "description": "",
+    "options": [],
+    "disabled": "",
+    "min": "",
+    "max": "",
+    "step": "",
+    "inputType": "file"
+  },
+  {
+    "id": "App.tsx:6823:611159",
+    "file": "App.tsx",
+    "line": 6823,
+    "kind": "input",
+    "section": "",
+    "label": "Context-dependent control",
+    "dynamic": true,
+    "description": "",
+    "options": [],
+    "disabled": "",
+    "min": "",
+    "max": "",
+    "step": "",
+    "inputType": "file"
+  },
+  {
+    "id": "App.tsx:6865:613090",
+    "file": "App.tsx",
+    "line": 6865,
     "kind": "button",
     "section": "",
     "label": "Cancel",
@@ -5890,9 +5906,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6820:609658",
+    "id": "App.tsx:6865:613205",
     "file": "App.tsx",
-    "line": 6820,
+    "line": 6865,
     "kind": "button",
     "section": "",
     "label": "Discard changes",
@@ -5906,9 +5922,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6820:609755",
+    "id": "App.tsx:6865:613302",
     "file": "App.tsx",
-    "line": 6820,
+    "line": 6865,
     "kind": "button",
     "section": "",
     "label": "Save and continue",
@@ -5922,9 +5938,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6827:610253",
+    "id": "App.tsx:6872:613800",
     "file": "App.tsx",
-    "line": 6827,
+    "line": 6872,
     "kind": "button",
     "section": "",
     "label": "Close comparison",
@@ -5938,9 +5954,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6830:611245",
+    "id": "App.tsx:6875:614792",
     "file": "App.tsx",
-    "line": 6830,
+    "line": 6875,
     "kind": "button",
     "section": "",
     "label": "Close",
@@ -5954,9 +5970,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6840:612041",
+    "id": "App.tsx:6885:615588",
     "file": "App.tsx",
-    "line": 6840,
+    "line": 6885,
     "kind": "button",
     "section": "",
     "label": "Resource monitor",
@@ -5970,9 +5986,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6900:617605",
+    "id": "App.tsx:6945:621152",
     "file": "App.tsx",
-    "line": 6900,
+    "line": 6945,
     "kind": "select",
     "section": "",
     "label": "Context-dependent control",
@@ -5991,9 +6007,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6901:617969",
+    "id": "App.tsx:6946:621516",
     "file": "App.tsx",
-    "line": 6901,
+    "line": 6946,
     "kind": "select",
     "section": "",
     "label": "Context-dependent control",
@@ -6009,9 +6025,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6901:618420",
+    "id": "App.tsx:6946:621967",
     "file": "App.tsx",
-    "line": 6901,
+    "line": 6946,
     "kind": "select",
     "section": "",
     "label": "Context-dependent control",
@@ -6027,9 +6043,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6902:619623",
+    "id": "App.tsx:6947:623170",
     "file": "App.tsx",
-    "line": 6902,
+    "line": 6947,
     "kind": "button",
     "section": "",
     "label": "Open Net Manager",
@@ -6043,9 +6059,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6903:619938",
+    "id": "App.tsx:6948:623485",
     "file": "App.tsx",
-    "line": 6903,
+    "line": 6948,
     "kind": "button",
     "section": "",
     "label": "Context-dependent control",
@@ -6059,9 +6075,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6904:620306",
+    "id": "App.tsx:6949:623853",
     "file": "App.tsx",
-    "line": 6904,
+    "line": 6949,
     "kind": "button",
     "section": "",
     "label": "Context-dependent control",
@@ -6075,9 +6091,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6904:620801",
+    "id": "App.tsx:6949:624348",
     "file": "App.tsx",
-    "line": 6904,
+    "line": 6949,
     "kind": "button",
     "section": "",
     "label": "Context-dependent control",
@@ -6091,9 +6107,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6905:621209",
+    "id": "App.tsx:6950:624756",
     "file": "App.tsx",
-    "line": 6905,
+    "line": 6950,
     "kind": "input",
     "section": "",
     "label": "Context-dependent control",
@@ -6107,9 +6123,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6905:621391",
+    "id": "App.tsx:6950:624938",
     "file": "App.tsx",
-    "line": 6905,
+    "line": 6950,
     "kind": "input",
     "section": "",
     "label": "Context-dependent control",
@@ -6123,9 +6139,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6906:622413",
+    "id": "App.tsx:6951:625960",
     "file": "App.tsx",
-    "line": 6906,
+    "line": 6951,
     "kind": "button",
     "section": "",
     "label": "Edit stackup",
@@ -6139,9 +6155,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6911:622834",
+    "id": "App.tsx:6956:626381",
     "file": "App.tsx",
-    "line": 6911,
+    "line": 6956,
     "kind": "button",
     "section": "",
     "label": "DC IR Drop",
@@ -6155,9 +6171,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6911:623199",
+    "id": "App.tsx:6956:626746",
     "file": "App.tsx",
-    "line": 6911,
+    "line": 6956,
     "kind": "button",
     "section": "",
     "label": "Add net",
@@ -6171,9 +6187,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6911:623355",
+    "id": "App.tsx:6956:626902",
     "file": "App.tsx",
-    "line": 6911,
+    "line": 6956,
     "kind": "input",
     "section": "",
     "label": "Context-dependent control",
@@ -6187,9 +6203,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6911:623403",
+    "id": "App.tsx:6956:626950",
     "file": "App.tsx",
-    "line": 6911,
+    "line": 6956,
     "kind": "select",
     "section": "",
     "label": "Context-dependent control",
@@ -6207,9 +6223,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6911:623753",
+    "id": "App.tsx:6956:627300",
     "file": "App.tsx",
-    "line": 6911,
+    "line": 6956,
     "kind": "input",
     "section": "",
     "label": "Context-dependent control",
@@ -6223,9 +6239,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6911:623864",
+    "id": "App.tsx:6956:627411",
     "file": "App.tsx",
-    "line": 6911,
+    "line": 6956,
     "kind": "input",
     "section": "",
     "label": "Context-dependent control",
@@ -6239,9 +6255,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6911:624072",
+    "id": "App.tsx:6956:627619",
     "file": "App.tsx",
-    "line": 6911,
+    "line": 6956,
     "kind": "button",
     "section": "",
     "label": "Edit stackup",
@@ -6255,9 +6271,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6973:630275",
+    "id": "App.tsx:7018:633822",
     "file": "App.tsx",
-    "line": 6973,
+    "line": 7018,
     "kind": "button",
     "section": "",
     "label": "Clear selection",
@@ -6271,9 +6287,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6973:630550",
+    "id": "App.tsx:7018:634097",
     "file": "App.tsx",
-    "line": 6973,
+    "line": 7018,
     "kind": "button",
     "section": "",
     "label": "Add probe",
@@ -6287,9 +6303,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6973:630653",
+    "id": "App.tsx:7018:634200",
     "file": "App.tsx",
-    "line": 6973,
+    "line": 7018,
     "kind": "button",
     "section": "",
     "label": "Exit net isolation / Isolate complete net",
@@ -6303,9 +6319,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6973:630859",
+    "id": "App.tsx:7018:634406",
     "file": "App.tsx",
-    "line": 6973,
+    "line": 7018,
     "kind": "button",
     "section": "",
     "label": "Browse global model library",
@@ -6319,9 +6335,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:6992:632242",
+    "id": "App.tsx:7037:635789",
     "file": "App.tsx",
-    "line": 6992,
+    "line": 7037,
     "kind": "button",
     "section": "",
     "label": "Clear harness selection",
@@ -6335,9 +6351,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:7003:633043",
+    "id": "App.tsx:7048:636590",
     "file": "App.tsx",
-    "line": 7003,
+    "line": 7048,
     "kind": "button",
     "section": "",
     "label": "Clear board selection",
@@ -6351,9 +6367,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:7009:633930",
+    "id": "App.tsx:7054:637477",
     "file": "App.tsx",
-    "line": 7009,
+    "line": 7054,
     "kind": "button",
     "section": "",
     "label": "Context-dependent control",
@@ -6367,9 +6383,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:7009:634964",
+    "id": "App.tsx:7054:638511",
     "file": "App.tsx",
-    "line": 7009,
+    "line": 7054,
     "kind": "button",
     "section": "",
     "label": "Close",
@@ -6383,9 +6399,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:7043:637635",
+    "id": "App.tsx:7088:641182",
     "file": "App.tsx",
-    "line": 7043,
+    "line": 7088,
     "kind": "button",
     "section": "",
     "label": "Close stackup",
@@ -6399,9 +6415,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:7043:638740",
+    "id": "App.tsx:7088:642287",
     "file": "App.tsx",
-    "line": 7043,
+    "line": 7088,
     "kind": "input",
     "section": "",
     "label": "Context-dependent control",
@@ -6415,9 +6431,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:7043:638880",
+    "id": "App.tsx:7088:642427",
     "file": "App.tsx",
-    "line": 7043,
+    "line": 7088,
     "kind": "select",
     "section": "",
     "label": "Context-dependent control",
@@ -6439,9 +6455,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:7043:639305",
+    "id": "App.tsx:7088:642852",
     "file": "App.tsx",
-    "line": 7043,
+    "line": 7088,
     "kind": "input",
     "section": "",
     "label": "Context-dependent control",
@@ -6455,9 +6471,9 @@
     "inputType": "number"
   },
   {
-    "id": "App.tsx:7043:639593",
+    "id": "App.tsx:7088:643140",
     "file": "App.tsx",
-    "line": 7043,
+    "line": 7088,
     "kind": "input",
     "section": "",
     "label": "Context-dependent control",
@@ -6471,9 +6487,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:7043:639751",
+    "id": "App.tsx:7088:643298",
     "file": "App.tsx",
-    "line": 7043,
+    "line": 7088,
     "kind": "input",
     "section": "",
     "label": "Context-dependent control",
@@ -6487,9 +6503,9 @@
     "inputType": "number"
   },
   {
-    "id": "App.tsx:7043:640034",
+    "id": "App.tsx:7088:643581",
     "file": "App.tsx",
-    "line": 7043,
+    "line": 7088,
     "kind": "input",
     "section": "",
     "label": "Context-dependent control",
@@ -6503,9 +6519,9 @@
     "inputType": "number"
   },
   {
-    "id": "App.tsx:7043:640315",
+    "id": "App.tsx:7088:643862",
     "file": "App.tsx",
-    "line": 7043,
+    "line": 7088,
     "kind": "button",
     "section": "",
     "label": "Context-dependent control",
@@ -6519,9 +6535,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:7043:640546",
+    "id": "App.tsx:7088:644093",
     "file": "App.tsx",
-    "line": 7043,
+    "line": 7088,
     "kind": "button",
     "section": "",
     "label": "Add layer",
@@ -6535,9 +6551,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:7043:641230",
+    "id": "App.tsx:7088:644777",
     "file": "App.tsx",
-    "line": 7043,
+    "line": 7088,
     "kind": "button",
     "section": "",
     "label": "Cancel",
@@ -6551,9 +6567,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:7043:641297",
+    "id": "App.tsx:7088:644844",
     "file": "App.tsx",
-    "line": 7043,
+    "line": 7088,
     "kind": "button",
     "section": "",
     "label": "Apply to project",
@@ -6567,9 +6583,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:7048:641867",
+    "id": "App.tsx:7093:645414",
     "file": "App.tsx",
-    "line": 7048,
+    "line": 7093,
     "kind": "button",
     "section": "",
     "label": "Context-dependent control",
@@ -6583,9 +6599,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:7048:642288",
+    "id": "App.tsx:7093:645835",
     "file": "App.tsx",
-    "line": 7048,
+    "line": 7093,
     "kind": "button",
     "section": "",
     "label": "Save stackup",
@@ -6599,9 +6615,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:7267:663399",
+    "id": "App.tsx:7312:666946",
     "file": "App.tsx",
-    "line": 7267,
+    "line": 7312,
     "kind": "button",
     "section": "",
     "label": "Context-dependent control",
@@ -6615,9 +6631,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:7270:664221",
+    "id": "App.tsx:7315:667768",
     "file": "App.tsx",
-    "line": 7270,
+    "line": 7315,
     "kind": "button",
     "section": "",
     "label": "View saved thermal results and original inputs",
@@ -6631,9 +6647,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:7272:664526",
+    "id": "App.tsx:7317:668073",
     "file": "App.tsx",
-    "line": 7272,
+    "line": 7317,
     "kind": "button",
     "section": "",
     "label": "Fit transformed board envelopes",
@@ -6647,9 +6663,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:7272:665125",
+    "id": "App.tsx:7317:668672",
     "file": "App.tsx",
-    "line": 7272,
+    "line": 7317,
     "kind": "input",
     "section": "",
     "label": "Context-dependent control",
@@ -6663,9 +6679,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:7272:665257",
+    "id": "App.tsx:7317:668804",
     "file": "App.tsx",
-    "line": 7272,
+    "line": 7317,
     "kind": "input",
     "section": "",
     "label": "Context-dependent control",
@@ -6679,9 +6695,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:7272:665390",
+    "id": "App.tsx:7317:668937",
     "file": "App.tsx",
-    "line": 7272,
+    "line": 7317,
     "kind": "input",
     "section": "",
     "label": "Context-dependent control",
@@ -6695,9 +6711,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:7273:665634",
+    "id": "App.tsx:7318:669181",
     "file": "App.tsx",
-    "line": 7273,
+    "line": 7318,
     "kind": "select",
     "section": "",
     "label": "Context-dependent control",
@@ -6717,9 +6733,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:7273:665956",
+    "id": "App.tsx:7318:669503",
     "file": "App.tsx",
-    "line": 7273,
+    "line": 7318,
     "kind": "select",
     "section": "",
     "label": "Context-dependent control",
@@ -6737,9 +6753,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:7273:666268",
+    "id": "App.tsx:7318:669815",
     "file": "App.tsx",
-    "line": 7273,
+    "line": 7318,
     "kind": "select",
     "section": "",
     "label": "Context-dependent control",
@@ -6757,9 +6773,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:7273:666548",
+    "id": "App.tsx:7318:670095",
     "file": "App.tsx",
-    "line": 7273,
+    "line": 7318,
     "kind": "select",
     "section": "",
     "label": "Context-dependent control",
@@ -6776,9 +6792,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:7280:668296",
+    "id": "App.tsx:7325:671843",
     "file": "App.tsx",
-    "line": 7280,
+    "line": 7325,
     "kind": "input",
     "section": "",
     "label": "Context-dependent control",
@@ -6792,9 +6808,9 @@
     "inputType": "number"
   },
   {
-    "id": "App.tsx:7280:668464",
+    "id": "App.tsx:7325:672011",
     "file": "App.tsx",
-    "line": 7280,
+    "line": 7325,
     "kind": "input",
     "section": "",
     "label": "Context-dependent control",
@@ -6808,9 +6824,9 @@
     "inputType": "number"
   },
   {
-    "id": "App.tsx:7280:668643",
+    "id": "App.tsx:7325:672190",
     "file": "App.tsx",
-    "line": 7280,
+    "line": 7325,
     "kind": "input",
     "section": "",
     "label": "Context-dependent control",
@@ -6824,9 +6840,9 @@
     "inputType": "number"
   },
   {
-    "id": "App.tsx:7280:668828",
+    "id": "App.tsx:7325:672375",
     "file": "App.tsx",
-    "line": 7280,
+    "line": 7325,
     "kind": "input",
     "section": "",
     "label": "Context-dependent control",
@@ -6840,9 +6856,9 @@
     "inputType": "number"
   },
   {
-    "id": "App.tsx:7280:669028",
+    "id": "App.tsx:7325:672575",
     "file": "App.tsx",
-    "line": 7280,
+    "line": 7325,
     "kind": "input",
     "section": "",
     "label": "Context-dependent control",
@@ -6856,9 +6872,9 @@
     "inputType": "number"
   },
   {
-    "id": "App.tsx:7282:669432",
+    "id": "App.tsx:7327:672979",
     "file": "App.tsx",
-    "line": 7282,
+    "line": 7327,
     "kind": "input",
     "section": "",
     "label": "Component transient duration",
@@ -6872,9 +6888,9 @@
     "inputType": "number"
   },
   {
-    "id": "App.tsx:7282:669644",
+    "id": "App.tsx:7327:673191",
     "file": "App.tsx",
-    "line": 7282,
+    "line": 7327,
     "kind": "input",
     "section": "",
     "label": "Component transient time step",
@@ -6888,9 +6904,9 @@
     "inputType": "number"
   },
   {
-    "id": "App.tsx:7286:671149",
+    "id": "App.tsx:7331:674696",
     "file": "App.tsx",
-    "line": 7286,
+    "line": 7331,
     "kind": "button",
     "section": "",
     "label": "Running SPIKE thermal",
@@ -6904,9 +6920,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:7286:671423",
+    "id": "App.tsx:7331:674970",
     "file": "App.tsx",
-    "line": 7286,
+    "line": 7331,
     "kind": "button",
     "section": "",
     "label": "Save setup",
@@ -6920,9 +6936,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:7307:678086",
+    "id": "App.tsx:7352:681633",
     "file": "App.tsx",
-    "line": 7307,
+    "line": 7352,
     "kind": "select",
     "section": "",
     "label": "Context-dependent control",
@@ -6940,9 +6956,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:7307:678402",
+    "id": "App.tsx:7352:681949",
     "file": "App.tsx",
-    "line": 7307,
+    "line": 7352,
     "kind": "button",
     "section": "",
     "label": "Enabled / Disabled",
@@ -6956,9 +6972,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:7310:679139",
+    "id": "App.tsx:7355:682686",
     "file": "App.tsx",
-    "line": 7310,
+    "line": 7355,
     "kind": "input",
     "section": "",
     "label": "Context-dependent control",
@@ -6972,9 +6988,9 @@
     "inputType": "number"
   },
   {
-    "id": "App.tsx:7310:679301",
+    "id": "App.tsx:7355:682848",
     "file": "App.tsx",
-    "line": 7310,
+    "line": 7355,
     "kind": "input",
     "section": "",
     "label": "Context-dependent control",
@@ -6988,9 +7004,9 @@
     "inputType": "number"
   },
   {
-    "id": "App.tsx:7310:679450",
+    "id": "App.tsx:7355:682997",
     "file": "App.tsx",
-    "line": 7310,
+    "line": 7355,
     "kind": "input",
     "section": "",
     "label": "Context-dependent control",
@@ -7004,9 +7020,9 @@
     "inputType": "number"
   },
   {
-    "id": "App.tsx:7310:679586",
+    "id": "App.tsx:7355:683133",
     "file": "App.tsx",
-    "line": 7310,
+    "line": 7355,
     "kind": "input",
     "section": "",
     "label": "Context-dependent control",
@@ -7020,9 +7036,9 @@
     "inputType": "number"
   },
   {
-    "id": "App.tsx:7310:679775",
+    "id": "App.tsx:7355:683322",
     "file": "App.tsx",
-    "line": 7310,
+    "line": 7355,
     "kind": "input",
     "section": "",
     "label": "Context-dependent control",
@@ -7036,9 +7052,9 @@
     "inputType": "number"
   },
   {
-    "id": "App.tsx:7310:679981",
+    "id": "App.tsx:7355:683528",
     "file": "App.tsx",
-    "line": 7310,
+    "line": 7355,
     "kind": "input",
     "section": "",
     "label": "Context-dependent control",
@@ -7052,9 +7068,9 @@
     "inputType": "number"
   },
   {
-    "id": "App.tsx:7310:680133",
+    "id": "App.tsx:7355:683680",
     "file": "App.tsx",
-    "line": 7310,
+    "line": 7355,
     "kind": "input",
     "section": "",
     "label": "Context-dependent control",
@@ -7068,9 +7084,9 @@
     "inputType": "number"
   },
   {
-    "id": "App.tsx:7316:682726",
+    "id": "App.tsx:7361:686273",
     "file": "App.tsx",
-    "line": 7316,
+    "line": 7361,
     "kind": "button",
     "section": "",
     "label": "Close",
@@ -7084,9 +7100,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:7316:682792",
+    "id": "App.tsx:7361:686339",
     "file": "App.tsx",
-    "line": 7316,
+    "line": 7361,
     "kind": "button",
     "section": "",
     "label": "Save setup",
@@ -7100,9 +7116,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:7316:682907",
+    "id": "App.tsx:7361:686454",
     "file": "App.tsx",
-    "line": 7316,
+    "line": 7361,
     "kind": "button",
     "section": "",
     "label": "Screening / Screen",
@@ -7116,9 +7132,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:7316:683122",
+    "id": "App.tsx:7361:686669",
     "file": "App.tsx",
-    "line": 7316,
+    "line": 7361,
     "kind": "button",
     "section": "",
     "label": "Checking / Preflight",
@@ -7132,9 +7148,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:7316:683338",
+    "id": "App.tsx:7361:686885",
     "file": "App.tsx",
-    "line": 7316,
+    "line": 7361,
     "kind": "button",
     "section": "",
     "label": "Preparing / Prepare case",
@@ -7148,9 +7164,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:7316:683573",
+    "id": "App.tsx:7361:687120",
     "file": "App.tsx",
-    "line": 7316,
+    "line": 7361,
     "kind": "button",
     "section": "",
     "label": "Cancel",
@@ -7164,9 +7180,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:7316:683672",
+    "id": "App.tsx:7361:687219",
     "file": "App.tsx",
-    "line": 7316,
+    "line": 7361,
     "kind": "button",
     "section": "",
     "label": "Running / Run OpenFOAM",
@@ -7180,9 +7196,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:8632:762127",
+    "id": "App.tsx:8677:765674",
     "file": "App.tsx",
-    "line": 8632,
+    "line": 8677,
     "kind": "input",
     "section": "",
     "label": "Filter reference, pad, layer, or coordinate",
@@ -7196,9 +7212,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:8635:762576",
+    "id": "App.tsx:8680:766123",
     "file": "App.tsx",
-    "line": 8635,
+    "line": 8680,
     "kind": "button",
     "section": "",
     "label": "Context-dependent control",
@@ -7212,9 +7228,9 @@
     "inputType": "button"
   },
   {
-    "id": "App.tsx:8642:763736",
+    "id": "App.tsx:8687:767283",
     "file": "App.tsx",
-    "line": 8642,
+    "line": 8687,
     "kind": "button",
     "section": "",
     "label": "Context-dependent control",
@@ -7228,9 +7244,9 @@
     "inputType": "button"
   },
   {
-    "id": "App.tsx:8748:773491",
+    "id": "App.tsx:8793:777038",
     "file": "App.tsx",
-    "line": 8748,
+    "line": 8793,
     "kind": "button",
     "section": "",
     "label": "Fast event",
@@ -7244,9 +7260,9 @@
     "inputType": "button"
   },
   {
-    "id": "App.tsx:8748:773603",
+    "id": "App.tsx:8793:777150",
     "file": "App.tsx",
-    "line": 8748,
+    "line": 8793,
     "kind": "button",
     "section": "",
     "label": "Load transient",
@@ -7260,9 +7276,9 @@
     "inputType": "button"
   },
   {
-    "id": "App.tsx:8748:773716",
+    "id": "App.tsx:8793:777263",
     "file": "App.tsx",
-    "line": 8748,
+    "line": 8793,
     "kind": "button",
     "section": "",
     "label": "Startup",
@@ -7276,9 +7292,9 @@
     "inputType": "button"
   },
   {
-    "id": "App.tsx:8750:773911",
+    "id": "App.tsx:8795:777458",
     "file": "App.tsx",
-    "line": 8750,
+    "line": 8795,
     "kind": "input",
     "section": "",
     "label": "Simulation stop",
@@ -7292,9 +7308,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:8751:774099",
+    "id": "App.tsx:8796:777646",
     "file": "App.tsx",
-    "line": 8751,
+    "line": 8796,
     "kind": "select",
     "section": "",
     "label": "Time-step policy",
@@ -7311,9 +7327,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:8752:774417",
+    "id": "App.tsx:8797:777964",
     "file": "App.tsx",
-    "line": 8752,
+    "line": 8797,
     "kind": "input",
     "section": "",
     "label": "Integration step",
@@ -7327,9 +7343,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:8753:774759",
+    "id": "App.tsx:8798:778306",
     "file": "App.tsx",
-    "line": 8753,
+    "line": 8798,
     "kind": "select",
     "section": "",
     "label": "Saved-frame policy",
@@ -7346,9 +7362,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:8754:775098",
+    "id": "App.tsx:8799:778645",
     "file": "App.tsx",
-    "line": 8754,
+    "line": 8799,
     "kind": "input",
     "section": "",
     "label": "Save every N steps",
@@ -7362,9 +7378,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:8755:775351",
+    "id": "App.tsx:8800:778898",
     "file": "App.tsx",
-    "line": 8755,
+    "line": 8800,
     "kind": "input",
     "section": "",
     "label": "Playback rate (FPS)",
@@ -7378,9 +7394,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:8756:775536",
+    "id": "App.tsx:8801:779083",
     "file": "App.tsx",
-    "line": 8756,
+    "line": 8801,
     "kind": "input",
     "section": "",
     "label": "Maximum solver time",
@@ -7394,9 +7410,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:8757:775745",
+    "id": "App.tsx:8802:779292",
     "file": "App.tsx",
-    "line": 8757,
+    "line": 8802,
     "kind": "input",
     "section": "",
     "label": "Memory budget (MB)",
@@ -7410,9 +7426,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:8758:775936",
+    "id": "App.tsx:8803:779483",
     "file": "App.tsx",
-    "line": 8758,
+    "line": 8803,
     "kind": "input",
     "section": "",
     "label": "Visual sample limit",
@@ -7426,9 +7442,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:8759:776137",
+    "id": "App.tsx:8804:779684",
     "file": "App.tsx",
-    "line": 8759,
+    "line": 8804,
     "kind": "select",
     "section": "",
     "label": "Distributed capacitance",
@@ -7446,9 +7462,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:8760:776525",
+    "id": "App.tsx:8805:780072",
     "file": "App.tsx",
-    "line": 8760,
+    "line": 8805,
     "kind": "select",
     "section": "",
     "label": "Initial state",
@@ -7465,9 +7481,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:8805:780912",
+    "id": "App.tsx:8850:784459",
     "file": "App.tsx",
-    "line": 8805,
+    "line": 8850,
     "kind": "button",
     "section": "",
     "label": "Dock setup left",
@@ -7481,9 +7497,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:8805:781062",
+    "id": "App.tsx:8850:784609",
     "file": "App.tsx",
-    "line": 8805,
+    "line": 8850,
     "kind": "button",
     "section": "",
     "label": "Dock setup bottom",
@@ -7497,9 +7513,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:8805:781220",
+    "id": "App.tsx:8850:784767",
     "file": "App.tsx",
-    "line": 8805,
+    "line": 8850,
     "kind": "button",
     "section": "",
     "label": "Dock setup right",
@@ -7513,9 +7529,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:8805:781374",
+    "id": "App.tsx:8850:784921",
     "file": "App.tsx",
-    "line": 8805,
+    "line": 8850,
     "kind": "button",
     "section": "",
     "label": "Float setup panel",
@@ -7529,9 +7545,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:8805:781525",
+    "id": "App.tsx:8850:785072",
     "file": "App.tsx",
-    "line": 8805,
+    "line": 8850,
     "kind": "button",
     "section": "",
     "label": "Minimize setup to the bottom tool shelf",
@@ -7545,9 +7561,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:8805:781639",
+    "id": "App.tsx:8850:785186",
     "file": "App.tsx",
-    "line": 8805,
+    "line": 8850,
     "kind": "button",
     "section": "",
     "label": "Wait for the active operation to finish / Close setup",
@@ -7561,9 +7577,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:8811:782385",
+    "id": "App.tsx:8856:785932",
     "file": "App.tsx",
-    "line": 8811,
+    "line": 8856,
     "kind": "button",
     "section": "",
     "label": "Mesh",
@@ -7577,9 +7593,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:8811:782569",
+    "id": "App.tsx:8856:786116",
     "file": "App.tsx",
-    "line": 8811,
+    "line": 8856,
     "kind": "button",
     "section": "",
     "label": "Solve",
@@ -7593,9 +7609,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:8813:782864",
+    "id": "App.tsx:8858:786411",
     "file": "App.tsx",
-    "line": 8813,
+    "line": 8858,
     "kind": "button",
     "section": "",
     "label": "Direct net",
@@ -7609,9 +7625,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:8814:783043",
+    "id": "App.tsx:8859:786590",
     "file": "App.tsx",
-    "line": 8814,
+    "line": 8859,
     "kind": "button",
     "section": "",
     "label": "Series path",
@@ -7625,9 +7641,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:8815:783338",
+    "id": "App.tsx:8860:786885",
     "file": "App.tsx",
-    "line": 8815,
+    "line": 8860,
     "kind": "button",
     "section": "",
     "label": "Independent batch",
@@ -7641,9 +7657,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:8824:784335",
+    "id": "App.tsx:8869:787882",
     "file": "App.tsx",
-    "line": 8824,
+    "line": 8869,
     "kind": "select",
     "section": "",
     "label": "Series power path",
@@ -7659,9 +7675,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:8835:785807",
+    "id": "App.tsx:8880:789354",
     "file": "App.tsx",
-    "line": 8835,
+    "line": 8880,
     "kind": "button",
     "section": "",
     "label": "Edit power paths / Create power path",
@@ -7675,9 +7691,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:8835:785966",
+    "id": "App.tsx:8880:789513",
     "file": "App.tsx",
-    "line": 8835,
+    "line": 8880,
     "kind": "button",
     "section": "",
     "label": "Review component models",
@@ -7691,9 +7707,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:8855:788094",
+    "id": "App.tsx:8900:791641",
     "file": "App.tsx",
-    "line": 8855,
+    "line": 8900,
     "kind": "select",
     "section": "",
     "label": "Loop model",
@@ -7711,9 +7727,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:8856:788919",
+    "id": "App.tsx:8901:792466",
     "file": "App.tsx",
-    "line": 8856,
+    "line": 8901,
     "kind": "input",
     "section": "",
     "label": "Power domain",
@@ -7727,9 +7743,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:8867:790852",
+    "id": "App.tsx:8912:794399",
     "file": "App.tsx",
-    "line": 8867,
+    "line": 8912,
     "kind": "select",
     "section": "",
     "label": "Representation",
@@ -7746,9 +7762,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:8867:791165",
+    "id": "App.tsx:8912:794712",
     "file": "App.tsx",
-    "line": 8867,
+    "line": 8912,
     "kind": "input",
     "section": "",
     "label": "Target size (mm)",
@@ -7762,9 +7778,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:8867:791322",
+    "id": "App.tsx:8912:794869",
     "file": "App.tsx",
-    "line": 8867,
+    "line": 8912,
     "kind": "input",
     "section": "",
     "label": "Zone cell (mm)",
@@ -7778,9 +7794,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:8867:791479",
+    "id": "App.tsx:8912:795026",
     "file": "App.tsx",
-    "line": 8867,
+    "line": 8912,
     "kind": "input",
     "section": "",
     "label": "Preview cell limit",
@@ -7794,9 +7810,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:8868:792630",
+    "id": "App.tsx:8913:796177",
     "file": "App.tsx",
-    "line": 8868,
+    "line": 8913,
     "kind": "select",
     "section": "",
     "label": "Representation",
@@ -7813,9 +7829,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:8868:792947",
+    "id": "App.tsx:8913:796494",
     "file": "App.tsx",
-    "line": 8868,
+    "line": 8913,
     "kind": "input",
     "section": "",
     "label": "Plating thickness (mm)",
@@ -7829,9 +7845,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:8869:793229",
+    "id": "App.tsx:8914:796776",
     "file": "App.tsx",
-    "line": 8869,
+    "line": 8914,
     "kind": "input",
     "section": "",
     "label": "Start (Hz)",
@@ -7845,9 +7861,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:8869:793385",
+    "id": "App.tsx:8914:796932",
     "file": "App.tsx",
-    "line": 8869,
+    "line": 8914,
     "kind": "input",
     "section": "",
     "label": "Stop (Hz)",
@@ -7861,9 +7877,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:8869:793536",
+    "id": "App.tsx:8914:797083",
     "file": "App.tsx",
-    "line": 8869,
+    "line": 8914,
     "kind": "input",
     "section": "",
     "label": "Points",
@@ -7877,9 +7893,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:8869:793792",
+    "id": "App.tsx:8914:797339",
     "file": "App.tsx",
-    "line": 8869,
+    "line": 8914,
     "kind": "input",
     "section": "",
     "label": "Skin effect",
@@ -7893,9 +7909,9 @@
     "inputType": "checkbox"
   },
   {
-    "id": "App.tsx:8869:793963",
+    "id": "App.tsx:8914:797510",
     "file": "App.tsx",
-    "line": 8869,
+    "line": 8914,
     "kind": "input",
     "section": "",
     "label": "Proximity effect",
@@ -7909,9 +7925,9 @@
     "inputType": "checkbox"
   },
   {
-    "id": "App.tsx:8869:794166",
+    "id": "App.tsx:8914:797713",
     "file": "App.tsx",
-    "line": 8869,
+    "line": 8914,
     "kind": "select",
     "section": "",
     "label": "Surface roughness",
@@ -7930,9 +7946,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:8869:794594",
+    "id": "App.tsx:8914:798141",
     "file": "App.tsx",
-    "line": 8869,
+    "line": 8914,
     "kind": "input",
     "section": "",
     "label": "Nodule radius (µm)",
@@ -7946,9 +7962,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:8869:794769",
+    "id": "App.tsx:8914:798316",
     "file": "App.tsx",
-    "line": 8869,
+    "line": 8914,
     "kind": "input",
     "section": "",
     "label": "Surface-area ratio",
@@ -7962,9 +7978,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:8869:794980",
+    "id": "App.tsx:8914:798527",
     "file": "App.tsx",
-    "line": 8869,
+    "line": 8914,
     "kind": "input",
     "section": "",
     "label": "RMS roughness (µm)",
@@ -7978,9 +7994,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:8875:796286",
+    "id": "App.tsx:8920:799833",
     "file": "App.tsx",
-    "line": 8875,
+    "line": 8920,
     "kind": "input",
     "section": "",
     "label": "Filter batch nets",
@@ -7994,9 +8010,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:8875:796534",
+    "id": "App.tsx:8920:800081",
     "file": "App.tsx",
-    "line": 8875,
+    "line": 8920,
     "kind": "button",
     "section": "",
     "label": "All DC",
@@ -8010,9 +8026,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:8875:796696",
+    "id": "App.tsx:8920:800243",
     "file": "App.tsx",
-    "line": 8875,
+    "line": 8920,
     "kind": "button",
     "section": "",
     "label": "All AC",
@@ -8026,9 +8042,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:8875:796858",
+    "id": "App.tsx:8920:800405",
     "file": "App.tsx",
-    "line": 8875,
+    "line": 8920,
     "kind": "button",
     "section": "",
     "label": "All transient",
@@ -8042,9 +8058,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:8875:797034",
+    "id": "App.tsx:8920:800581",
     "file": "App.tsx",
-    "line": 8875,
+    "line": 8920,
     "kind": "button",
     "section": "",
     "label": "Clear",
@@ -8058,9 +8074,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:8875:797690",
+    "id": "App.tsx:8920:801237",
     "file": "App.tsx",
-    "line": 8875,
+    "line": 8920,
     "kind": "button",
     "section": "",
     "label": "Context-dependent control",
@@ -8074,9 +8090,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:8875:797868",
+    "id": "App.tsx:8920:801415",
     "file": "App.tsx",
-    "line": 8875,
+    "line": 8920,
     "kind": "select",
     "section": "",
     "label": "Context-dependent control",
@@ -8095,9 +8111,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:8875:798236",
+    "id": "App.tsx:8920:801783",
     "file": "App.tsx",
-    "line": 8875,
+    "line": 8920,
     "kind": "select",
     "section": "",
     "label": "Context-dependent control",
@@ -8113,9 +8129,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:8881:799996",
+    "id": "App.tsx:8926:803543",
     "file": "App.tsx",
-    "line": 8881,
+    "line": 8926,
     "kind": "input",
     "section": "",
     "label": "Start (Hz)",
@@ -8129,9 +8145,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:8881:800152",
+    "id": "App.tsx:8926:803699",
     "file": "App.tsx",
-    "line": 8881,
+    "line": 8926,
     "kind": "input",
     "section": "",
     "label": "Stop (Hz)",
@@ -8145,9 +8161,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:8881:800303",
+    "id": "App.tsx:8926:803850",
     "file": "App.tsx",
-    "line": 8881,
+    "line": 8926,
     "kind": "input",
     "section": "",
     "label": "Points",
@@ -8161,9 +8177,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:8882:800575",
+    "id": "App.tsx:8927:804122",
     "file": "App.tsx",
-    "line": 8882,
+    "line": 8927,
     "kind": "input",
     "section": "",
     "label": "Analyse interference from nearby conductors",
@@ -8177,9 +8193,9 @@
     "inputType": "checkbox"
   },
   {
-    "id": "App.tsx:8882:800938",
+    "id": "App.tsx:8927:804485",
     "file": "App.tsx",
-    "line": 8882,
+    "line": 8927,
     "kind": "input",
     "section": "",
     "label": "Electric-field coupling",
@@ -8193,9 +8209,9 @@
     "inputType": "checkbox"
   },
   {
-    "id": "App.tsx:8882:801142",
+    "id": "App.tsx:8927:804689",
     "file": "App.tsx",
-    "line": 8882,
+    "line": 8927,
     "kind": "input",
     "section": "",
     "label": "Magnetic-field coupling",
@@ -8209,9 +8225,9 @@
     "inputType": "checkbox"
   },
   {
-    "id": "App.tsx:8882:801346",
+    "id": "App.tsx:8927:804893",
     "file": "App.tsx",
-    "line": 8882,
+    "line": 8927,
     "kind": "input",
     "section": "",
     "label": "Include other layers",
@@ -8225,9 +8241,9 @@
     "inputType": "checkbox"
   },
   {
-    "id": "App.tsx:8882:801556",
+    "id": "App.tsx:8927:805103",
     "file": "App.tsx",
-    "line": 8882,
+    "line": 8927,
     "kind": "select",
     "section": "",
     "label": "Neighbour scope",
@@ -8245,9 +8261,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:8882:801931",
+    "id": "App.tsx:8927:805478",
     "file": "App.tsx",
-    "line": 8882,
+    "line": 8927,
     "kind": "input",
     "section": "",
     "label": "Radius (mm)",
@@ -8261,9 +8277,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:8882:802082",
+    "id": "App.tsx:8927:805629",
     "file": "App.tsx",
-    "line": 8882,
+    "line": 8927,
     "kind": "input",
     "section": "",
     "label": "Traces",
@@ -8277,9 +8293,9 @@
     "inputType": "checkbox"
   },
   {
-    "id": "App.tsx:8882:802269",
+    "id": "App.tsx:8927:805816",
     "file": "App.tsx",
-    "line": 8882,
+    "line": 8927,
     "kind": "input",
     "section": "",
     "label": "Planes",
@@ -8293,9 +8309,9 @@
     "inputType": "checkbox"
   },
   {
-    "id": "App.tsx:8882:802456",
+    "id": "App.tsx:8927:806003",
     "file": "App.tsx",
-    "line": 8882,
+    "line": 8927,
     "kind": "input",
     "section": "",
     "label": "Zones",
@@ -8309,9 +8325,9 @@
     "inputType": "checkbox"
   },
   {
-    "id": "App.tsx:8885:802833",
+    "id": "App.tsx:8930:806380",
     "file": "App.tsx",
-    "line": 8885,
+    "line": 8930,
     "kind": "button",
     "section": "",
     "label": "Context-dependent control",
@@ -8325,9 +8341,9 @@
     "inputType": "button"
   },
   {
-    "id": "App.tsx:8898:806122",
+    "id": "App.tsx:8943:809669",
     "file": "App.tsx",
-    "line": 8898,
+    "line": 8943,
     "kind": "button",
     "section": "",
     "label": "Context-dependent control",
@@ -8341,9 +8357,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:8898:806390",
+    "id": "App.tsx:8943:809937",
     "file": "App.tsx",
-    "line": 8898,
+    "line": 8943,
     "kind": "button",
     "section": "",
     "label": "Validate setup and preview the solver mesh",
@@ -8357,9 +8373,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:8898:806630",
+    "id": "App.tsx:8943:810177",
     "file": "App.tsx",
-    "line": 8898,
+    "line": 8943,
     "kind": "button",
     "section": "",
     "label": "Run the configured mesh convergence study",
@@ -8373,9 +8389,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:8898:806866",
+    "id": "App.tsx:8943:810413",
     "file": "App.tsx",
-    "line": 8898,
+    "line": 8943,
     "kind": "button",
     "section": "",
     "label": "Context-dependent control",
@@ -8389,9 +8405,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:9044:817442",
+    "id": "App.tsx:9089:820989",
     "file": "App.tsx",
-    "line": 9044,
+    "line": 9089,
     "kind": "button",
     "section": "",
     "label": "Context-dependent control",
@@ -8405,9 +8421,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:9045:817538",
+    "id": "App.tsx:9090:821085",
     "file": "App.tsx",
-    "line": 9045,
+    "line": 9090,
     "kind": "button",
     "section": "",
     "label": "Browse",
@@ -8421,9 +8437,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:9045:817685",
+    "id": "App.tsx:9090:821232",
     "file": "App.tsx",
-    "line": 9045,
+    "line": 9090,
     "kind": "button",
     "section": "",
     "label": "Manage",
@@ -8437,9 +8453,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:9045:817855",
+    "id": "App.tsx:9090:821402",
     "file": "App.tsx",
-    "line": 9045,
+    "line": 9090,
     "kind": "input",
     "section": "",
     "label": "Search extensions",
@@ -8453,9 +8469,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:9045:817967",
+    "id": "App.tsx:9090:821514",
     "file": "App.tsx",
-    "line": 9045,
+    "line": 9090,
     "kind": "button",
     "section": "",
     "label": "Refresh",
@@ -8469,9 +8485,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:9047:818370",
+    "id": "App.tsx:9092:821917",
     "file": "App.tsx",
-    "line": 9047,
+    "line": 9092,
     "kind": "input",
     "section": "",
     "label": "Extension package path",
@@ -8485,9 +8501,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:9047:818579",
+    "id": "App.tsx:9092:822126",
     "file": "App.tsx",
-    "line": 9047,
+    "line": 9092,
     "kind": "button",
     "section": "",
     "label": "Choose package",
@@ -8501,9 +8517,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:9047:818721",
+    "id": "App.tsx:9092:822268",
     "file": "App.tsx",
-    "line": 9047,
+    "line": 9092,
     "kind": "button",
     "section": "",
     "label": "Inspect",
@@ -8517,9 +8533,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:9048:819569",
+    "id": "App.tsx:9093:823116",
     "file": "App.tsx",
-    "line": 9048,
+    "line": 9093,
     "kind": "button",
     "section": "",
     "label": "Update extension / Install extension",
@@ -8533,9 +8549,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:9049:820153",
+    "id": "App.tsx:9094:823700",
     "file": "App.tsx",
-    "line": 9049,
+    "line": 9094,
     "kind": "button",
     "section": "",
     "label": "Context-dependent control",
@@ -8549,9 +8565,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:9051:820697",
+    "id": "App.tsx:9096:824244",
     "file": "App.tsx",
-    "line": 9051,
+    "line": 9096,
     "kind": "button",
     "section": "",
     "label": "Context-dependent control",
@@ -8565,9 +8581,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:9054:821600",
+    "id": "App.tsx:9099:825147",
     "file": "App.tsx",
-    "line": 9054,
+    "line": 9099,
     "kind": "input",
     "section": "",
     "label": "Extensions menu",
@@ -8581,9 +8597,9 @@
     "inputType": "checkbox"
   },
   {
-    "id": "App.tsx:9054:821767",
+    "id": "App.tsx:9099:825314",
     "file": "App.tsx",
-    "line": 9054,
+    "line": 9099,
     "kind": "input",
     "section": "",
     "label": "Extensions toolbar",
@@ -8597,9 +8613,9 @@
     "inputType": "checkbox"
   },
   {
-    "id": "App.tsx:9055:822162",
+    "id": "App.tsx:9100:825709",
     "file": "App.tsx",
-    "line": 9055,
+    "line": 9100,
     "kind": "button",
     "section": "",
     "label": "Remove",
@@ -8613,9 +8629,9 @@
     "inputType": "button"
   },
   {
-    "id": "App.tsx:9059:823284",
+    "id": "App.tsx:9104:826831",
     "file": "App.tsx",
-    "line": 9059,
+    "line": 9104,
     "kind": "select",
     "section": "",
     "label": "Analysis mode",
@@ -8634,9 +8650,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:9059:823549",
+    "id": "App.tsx:9104:827096",
     "file": "App.tsx",
-    "line": 9059,
+    "line": 9104,
     "kind": "input",
     "section": "",
     "label": "Nets (comma separated)",
@@ -8650,9 +8666,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:9059:823681",
+    "id": "App.tsx:9104:827228",
     "file": "App.tsx",
-    "line": 9059,
+    "line": 9104,
     "kind": "input",
     "section": "",
     "label": "Target size (mm)",
@@ -8666,9 +8682,9 @@
     "inputType": "number"
   },
   {
-    "id": "App.tsx:9059:823833",
+    "id": "App.tsx:9104:827380",
     "file": "App.tsx",
-    "line": 9059,
+    "line": 9104,
     "kind": "select",
     "section": "",
     "label": "Representation",
@@ -8685,9 +8701,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:9064:825381",
+    "id": "App.tsx:9109:828928",
     "file": "App.tsx",
-    "line": 9064,
+    "line": 9109,
     "kind": "textarea",
     "section": "",
     "label": "Extension options JSON",
@@ -8701,9 +8717,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:9066:825965",
+    "id": "App.tsx:9111:829512",
     "file": "App.tsx",
-    "line": 9066,
+    "line": 9111,
     "kind": "button",
     "section": "",
     "label": "Run",
@@ -8717,9 +8733,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:9067:826593",
+    "id": "App.tsx:9112:830140",
     "file": "App.tsx",
-    "line": 9067,
+    "line": 9112,
     "kind": "select",
     "section": "",
     "label": "EMerge Python preview study",
@@ -8736,9 +8752,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:9070:828753",
+    "id": "App.tsx:9115:832300",
     "file": "App.tsx",
-    "line": 9070,
+    "line": 9115,
     "kind": "button",
     "section": "",
     "label": "Trusting… / Trust for session",
@@ -8752,9 +8768,9 @@
     "inputType": "button"
   },
   {
-    "id": "App.tsx:9074:829373",
+    "id": "App.tsx:9119:832920",
     "file": "App.tsx",
-    "line": 9074,
+    "line": 9119,
     "kind": "button",
     "section": "",
     "label": "Close",
@@ -8768,9 +8784,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:9098:831690",
+    "id": "App.tsx:9143:835237",
     "file": "App.tsx",
-    "line": 9098,
+    "line": 9143,
     "kind": "button",
     "section": "",
     "label": "Context-dependent control",
@@ -8784,9 +8800,9 @@
     "inputType": ""
   },
   {
-    "id": "App.tsx:9098:831885",
+    "id": "App.tsx:9143:835432",
     "file": "App.tsx",
-    "line": 9098,
+    "line": 9143,
     "kind": "button",
     "section": "",
     "label": "Context-dependent control",
@@ -14017,9 +14033,9 @@
     "inputType": "checkbox"
   },
   {
-    "id": "BoardViewport.tsx:5807:329431",
+    "id": "BoardViewport.tsx:5875:332412",
     "file": "BoardViewport.tsx",
-    "line": 5807,
+    "line": 5875,
     "kind": "button",
     "section": "",
     "label": "Restore temperature info",
@@ -14033,9 +14049,9 @@
     "inputType": "button"
   },
   {
-    "id": "BoardViewport.tsx:5809:330331",
+    "id": "BoardViewport.tsx:5877:333312",
     "file": "BoardViewport.tsx",
-    "line": 5809,
+    "line": 5877,
     "kind": "button",
     "section": "",
     "label": "Hide temperature info",
@@ -14049,9 +14065,9 @@
     "inputType": "button"
   },
   {
-    "id": "BoardViewport.tsx:5810:330588",
+    "id": "BoardViewport.tsx:5878:333569",
     "file": "BoardViewport.tsx",
-    "line": 5810,
+    "line": 5878,
     "kind": "button",
     "section": "",
     "label": "Hide internal layers / Inspect internal layers",
@@ -14399,6 +14415,22 @@
     "max": "",
     "step": "",
     "inputType": ""
+  },
+  {
+    "id": "BundledExamplesPanel.tsx:43:1823",
+    "file": "BundledExamplesPanel.tsx",
+    "line": 43,
+    "kind": "button",
+    "section": "",
+    "label": "Opening… / Open",
+    "dynamic": false,
+    "description": "",
+    "options": [],
+    "disabled": "Boolean(busyFile)",
+    "min": "",
+    "max": "",
+    "step": "",
+    "inputType": "button"
   },
   {
     "id": "CapacitorPlacementPanel.tsx:173:16585",
@@ -15201,7 +15233,7 @@
     "inputType": ""
   },
   {
-    "id": "DataTable.tsx:47:3104",
+    "id": "DataTable.tsx:47:3115",
     "file": "DataTable.tsx",
     "line": 47,
     "kind": "input",
@@ -15217,7 +15249,7 @@
     "inputType": "search"
   },
   {
-    "id": "DataTable.tsx:49:3440",
+    "id": "DataTable.tsx:49:3451",
     "file": "DataTable.tsx",
     "line": 49,
     "kind": "button",
@@ -15233,7 +15265,7 @@
     "inputType": "button"
   },
   {
-    "id": "DataTable.tsx:51:3703",
+    "id": "DataTable.tsx:51:3714",
     "file": "DataTable.tsx",
     "line": 51,
     "kind": "button",
@@ -15249,7 +15281,7 @@
     "inputType": "button"
   },
   {
-    "id": "DataTable.tsx:84:6493",
+    "id": "DataTable.tsx:84:6504",
     "file": "DataTable.tsx",
     "line": 84,
     "kind": "button",
@@ -15265,7 +15297,7 @@
     "inputType": "button"
   },
   {
-    "id": "DataTable.tsx:85:6593",
+    "id": "DataTable.tsx:85:6604",
     "file": "DataTable.tsx",
     "line": 85,
     "kind": "button",
@@ -15281,7 +15313,7 @@
     "inputType": "button"
   },
   {
-    "id": "DataTable.tsx:87:6764",
+    "id": "DataTable.tsx:87:6775",
     "file": "DataTable.tsx",
     "line": 87,
     "kind": "button",
@@ -15297,7 +15329,7 @@
     "inputType": "button"
   },
   {
-    "id": "DataTable.tsx:88:6888",
+    "id": "DataTable.tsx:88:6899",
     "file": "DataTable.tsx",
     "line": 88,
     "kind": "button",
@@ -19467,9 +19499,9 @@
     "inputType": "button"
   },
   {
-    "id": "FocusToolDeck.tsx:63:3914",
+    "id": "FocusToolDeck.tsx:66:4267",
     "file": "FocusToolDeck.tsx",
-    "line": 63,
+    "line": 66,
     "kind": "button",
     "section": "",
     "label": "Restore tool panel / Expand tool panel",
@@ -19483,14 +19515,14 @@
     "inputType": "button"
   },
   {
-    "id": "FocusToolDeck.tsx:63:4290",
+    "id": "FocusToolDeck.tsx:66:4664",
     "file": "FocusToolDeck.tsx",
-    "line": 63,
+    "line": 66,
     "kind": "button",
     "section": "",
-    "label": "Hide panel",
+    "label": "Close panel",
     "dynamic": false,
-    "description": "Hide panel and keep its current inputs",
+    "description": "Close panel (keep current inputs)",
     "options": [],
     "disabled": "",
     "min": "",
@@ -19499,14 +19531,14 @@
     "inputType": "button"
   },
   {
-    "id": "FocusToolDeck.tsx:82:7489",
+    "id": "FocusToolDeck.tsx:85:8373",
     "file": "FocusToolDeck.tsx",
-    "line": 82,
+    "line": 85,
     "kind": "button",
     "section": "",
     "label": "Resize tool panel",
     "dynamic": false,
-    "description": "Drag or use arrow keys to resize; double-click to reset",
+    "description": "Drag left edge or use arrow keys to resize; double-click to reset",
     "options": [],
     "disabled": "",
     "min": "",
@@ -25313,9 +25345,9 @@
     "inputType": "button"
   },
   {
-    "id": "ProjectManager.tsx:36:1090",
+    "id": "ProjectManager.tsx:39:1249",
     "file": "ProjectManager.tsx",
-    "line": 36,
+    "line": 39,
     "kind": "button",
     "section": "",
     "label": "Context-dependent control",
@@ -25329,9 +25361,9 @@
     "inputType": "button"
   },
   {
-    "id": "ProjectManager.tsx:62:2880",
+    "id": "ProjectManager.tsx:65:3039",
     "file": "ProjectManager.tsx",
-    "line": 62,
+    "line": 65,
     "kind": "button",
     "section": "",
     "label": "Close Project manager",
@@ -25345,9 +25377,9 @@
     "inputType": "button"
   },
   {
-    "id": "ProjectManager.tsx:78:4177",
+    "id": "ProjectManager.tsx:83:4481",
     "file": "ProjectManager.tsx",
-    "line": 78,
+    "line": 83,
     "kind": "button",
     "section": "",
     "label": "Context-dependent control",
@@ -25361,9 +25393,9 @@
     "inputType": "button"
   },
   {
-    "id": "ProjectManager.tsx:84:4700",
+    "id": "ProjectManager.tsx:89:5004",
     "file": "ProjectManager.tsx",
-    "line": 84,
+    "line": 89,
     "kind": "button",
     "section": "",
     "label": "Close",
@@ -26602,16 +26634,16 @@
     "section": "",
     "label": "Close",
     "dynamic": false,
-    "description": "",
+    "description": "Close",
     "options": [],
     "disabled": "",
     "min": "",
     "max": "",
     "step": "",
-    "inputType": ""
+    "inputType": "button"
   },
   {
-    "id": "ResultVisualizationPanel.tsx:238:16530",
+    "id": "ResultVisualizationPanel.tsx:238:16608",
     "file": "ResultVisualizationPanel.tsx",
     "line": 238,
     "kind": "button",
@@ -26627,7 +26659,7 @@
     "inputType": ""
   },
   {
-    "id": "ResultVisualizationPanel.tsx:260:18020",
+    "id": "ResultVisualizationPanel.tsx:260:18098",
     "file": "ResultVisualizationPanel.tsx",
     "line": 260,
     "kind": "button",
@@ -26643,7 +26675,7 @@
     "inputType": ""
   },
   {
-    "id": "ResultVisualizationPanel.tsx:263:18376",
+    "id": "ResultVisualizationPanel.tsx:263:18454",
     "file": "ResultVisualizationPanel.tsx",
     "line": 263,
     "kind": "button",
@@ -26659,7 +26691,7 @@
     "inputType": ""
   },
   {
-    "id": "ResultVisualizationPanel.tsx:266:18657",
+    "id": "ResultVisualizationPanel.tsx:266:18735",
     "file": "ResultVisualizationPanel.tsx",
     "line": 266,
     "kind": "select",
@@ -26680,7 +26712,7 @@
     "inputType": ""
   },
   {
-    "id": "ResultVisualizationPanel.tsx:270:19263",
+    "id": "ResultVisualizationPanel.tsx:270:19341",
     "file": "ResultVisualizationPanel.tsx",
     "line": 270,
     "kind": "button",
@@ -26696,7 +26728,7 @@
     "inputType": ""
   },
   {
-    "id": "ResultVisualizationPanel.tsx:273:19515",
+    "id": "ResultVisualizationPanel.tsx:273:19593",
     "file": "ResultVisualizationPanel.tsx",
     "line": 273,
     "kind": "input",
@@ -26712,7 +26744,7 @@
     "inputType": "range"
   },
   {
-    "id": "ResultVisualizationPanel.tsx:274:19747",
+    "id": "ResultVisualizationPanel.tsx:274:19825",
     "file": "ResultVisualizationPanel.tsx",
     "line": 274,
     "kind": "button",
@@ -26728,7 +26760,7 @@
     "inputType": ""
   },
   {
-    "id": "ResultVisualizationPanel.tsx:277:20060",
+    "id": "ResultVisualizationPanel.tsx:277:20138",
     "file": "ResultVisualizationPanel.tsx",
     "line": 277,
     "kind": "button",
@@ -26744,7 +26776,7 @@
     "inputType": ""
   },
   {
-    "id": "ResultVisualizationPanel.tsx:280:20439",
+    "id": "ResultVisualizationPanel.tsx:280:20517",
     "file": "ResultVisualizationPanel.tsx",
     "line": 280,
     "kind": "input",
@@ -26760,7 +26792,7 @@
     "inputType": "range"
   },
   {
-    "id": "ResultVisualizationPanel.tsx:281:20669",
+    "id": "ResultVisualizationPanel.tsx:281:20747",
     "file": "ResultVisualizationPanel.tsx",
     "line": 281,
     "kind": "button",
@@ -26776,7 +26808,7 @@
     "inputType": ""
   },
   {
-    "id": "ResultVisualizationPanel.tsx:284:21132",
+    "id": "ResultVisualizationPanel.tsx:284:21210",
     "file": "ResultVisualizationPanel.tsx",
     "line": 284,
     "kind": "button",
@@ -26792,7 +26824,7 @@
     "inputType": ""
   },
   {
-    "id": "ResultVisualizationPanel.tsx:287:21487",
+    "id": "ResultVisualizationPanel.tsx:287:21565",
     "file": "ResultVisualizationPanel.tsx",
     "line": 287,
     "kind": "input",
@@ -26808,7 +26840,7 @@
     "inputType": "range"
   },
   {
-    "id": "ResultVisualizationPanel.tsx:297:22748",
+    "id": "ResultVisualizationPanel.tsx:297:22826",
     "file": "ResultVisualizationPanel.tsx",
     "line": 297,
     "kind": "button",
@@ -26824,7 +26856,7 @@
     "inputType": ""
   },
   {
-    "id": "ResultVisualizationPanel.tsx:298:22939",
+    "id": "ResultVisualizationPanel.tsx:298:23017",
     "file": "ResultVisualizationPanel.tsx",
     "line": 298,
     "kind": "button",
@@ -26840,7 +26872,7 @@
     "inputType": ""
   },
   {
-    "id": "ResultVisualizationPanel.tsx:360:30654",
+    "id": "ResultVisualizationPanel.tsx:360:30732",
     "file": "ResultVisualizationPanel.tsx",
     "line": 360,
     "kind": "button",
@@ -26856,7 +26888,7 @@
     "inputType": ""
   },
   {
-    "id": "ResultVisualizationPanel.tsx:374:32394",
+    "id": "ResultVisualizationPanel.tsx:374:32472",
     "file": "ResultVisualizationPanel.tsx",
     "line": 374,
     "kind": "input",
@@ -26872,7 +26904,7 @@
     "inputType": "range"
   },
   {
-    "id": "ResultVisualizationPanel.tsx:455:41172",
+    "id": "ResultVisualizationPanel.tsx:455:41250",
     "file": "ResultVisualizationPanel.tsx",
     "line": 455,
     "kind": "input",
@@ -26888,7 +26920,7 @@
     "inputType": "number"
   },
   {
-    "id": "ResultVisualizationPanel.tsx:456:41384",
+    "id": "ResultVisualizationPanel.tsx:456:41462",
     "file": "ResultVisualizationPanel.tsx",
     "line": 456,
     "kind": "input",
@@ -26904,7 +26936,7 @@
     "inputType": "number"
   },
   {
-    "id": "ResultVisualizationPanel.tsx:472:43289",
+    "id": "ResultVisualizationPanel.tsx:472:43367",
     "file": "ResultVisualizationPanel.tsx",
     "line": 472,
     "kind": "button",
@@ -26920,7 +26952,7 @@
     "inputType": ""
   },
   {
-    "id": "ResultVisualizationPanel.tsx:482:44708",
+    "id": "ResultVisualizationPanel.tsx:482:44786",
     "file": "ResultVisualizationPanel.tsx",
     "line": 482,
     "kind": "select",
@@ -26941,7 +26973,7 @@
     "inputType": ""
   },
   {
-    "id": "ResultVisualizationPanel.tsx:489:45311",
+    "id": "ResultVisualizationPanel.tsx:489:45389",
     "file": "ResultVisualizationPanel.tsx",
     "line": 489,
     "kind": "button",
@@ -26957,7 +26989,7 @@
     "inputType": ""
   },
   {
-    "id": "ResultVisualizationPanel.tsx:494:46044",
+    "id": "ResultVisualizationPanel.tsx:494:46122",
     "file": "ResultVisualizationPanel.tsx",
     "line": 494,
     "kind": "input",
@@ -26973,7 +27005,7 @@
     "inputType": "number"
   },
   {
-    "id": "ResultVisualizationPanel.tsx:495:46197",
+    "id": "ResultVisualizationPanel.tsx:495:46275",
     "file": "ResultVisualizationPanel.tsx",
     "line": 495,
     "kind": "input",
@@ -26989,7 +27021,7 @@
     "inputType": "number"
   },
   {
-    "id": "ResultVisualizationPanel.tsx:496:46347",
+    "id": "ResultVisualizationPanel.tsx:496:46425",
     "file": "ResultVisualizationPanel.tsx",
     "line": 496,
     "kind": "input",
@@ -27005,7 +27037,7 @@
     "inputType": "number"
   },
   {
-    "id": "ResultVisualizationPanel.tsx:497:46503",
+    "id": "ResultVisualizationPanel.tsx:497:46581",
     "file": "ResultVisualizationPanel.tsx",
     "line": 497,
     "kind": "input",
@@ -27021,7 +27053,7 @@
     "inputType": "number"
   },
   {
-    "id": "ResultVisualizationPanel.tsx:498:46661",
+    "id": "ResultVisualizationPanel.tsx:498:46739",
     "file": "ResultVisualizationPanel.tsx",
     "line": 498,
     "kind": "input",
@@ -27037,7 +27069,7 @@
     "inputType": "number"
   },
   {
-    "id": "ResultVisualizationPanel.tsx:499:46825",
+    "id": "ResultVisualizationPanel.tsx:499:46903",
     "file": "ResultVisualizationPanel.tsx",
     "line": 499,
     "kind": "input",
@@ -27053,7 +27085,7 @@
     "inputType": "number"
   },
   {
-    "id": "ResultVisualizationPanel.tsx:500:46978",
+    "id": "ResultVisualizationPanel.tsx:500:47056",
     "file": "ResultVisualizationPanel.tsx",
     "line": 500,
     "kind": "input",
@@ -27069,7 +27101,7 @@
     "inputType": "number"
   },
   {
-    "id": "ResultVisualizationPanel.tsx:501:47145",
+    "id": "ResultVisualizationPanel.tsx:501:47223",
     "file": "ResultVisualizationPanel.tsx",
     "line": 501,
     "kind": "select",
@@ -27087,7 +27119,7 @@
     "inputType": ""
   },
   {
-    "id": "ResultVisualizationPanel.tsx:506:47607",
+    "id": "ResultVisualizationPanel.tsx:506:47685",
     "file": "ResultVisualizationPanel.tsx",
     "line": 506,
     "kind": "button",
@@ -27103,7 +27135,7 @@
     "inputType": ""
   },
   {
-    "id": "ResultVisualizationPanel.tsx:519:49008",
+    "id": "ResultVisualizationPanel.tsx:519:49086",
     "file": "ResultVisualizationPanel.tsx",
     "line": 519,
     "kind": "button",
@@ -27119,7 +27151,7 @@
     "inputType": ""
   },
   {
-    "id": "ResultVisualizationPanel.tsx:524:49486",
+    "id": "ResultVisualizationPanel.tsx:524:49564",
     "file": "ResultVisualizationPanel.tsx",
     "line": 524,
     "kind": "input",
@@ -27135,7 +27167,7 @@
     "inputType": "checkbox"
   },
   {
-    "id": "ResultVisualizationPanel.tsx:525:49815",
+    "id": "ResultVisualizationPanel.tsx:525:49893",
     "file": "ResultVisualizationPanel.tsx",
     "line": 525,
     "kind": "input",
@@ -27151,7 +27183,7 @@
     "inputType": "checkbox"
   },
   {
-    "id": "ResultVisualizationPanel.tsx:527:49932",
+    "id": "ResultVisualizationPanel.tsx:527:50010",
     "file": "ResultVisualizationPanel.tsx",
     "line": 527,
     "kind": "button",
@@ -27997,16 +28029,16 @@
     "section": "",
     "label": "Close saved thermal results",
     "dynamic": false,
-    "description": "",
+    "description": "Close saved thermal results",
     "options": [],
     "disabled": "",
     "min": "",
     "max": "",
     "step": "",
-    "inputType": ""
+    "inputType": "button"
   },
   {
-    "id": "SavedThermalResults.tsx:69:5274",
+    "id": "SavedThermalResults.tsx:69:5374",
     "file": "SavedThermalResults.tsx",
     "line": 69,
     "kind": "select",
@@ -28022,7 +28054,7 @@
     "inputType": ""
   },
   {
-    "id": "SavedThermalResults.tsx:70:5718",
+    "id": "SavedThermalResults.tsx:70:5818",
     "file": "SavedThermalResults.tsx",
     "line": 70,
     "kind": "button",
@@ -28038,7 +28070,7 @@
     "inputType": ""
   },
   {
-    "id": "SavedThermalResults.tsx:71:5842",
+    "id": "SavedThermalResults.tsx:71:5942",
     "file": "SavedThermalResults.tsx",
     "line": 71,
     "kind": "button",
@@ -28054,7 +28086,7 @@
     "inputType": ""
   },
   {
-    "id": "SavedThermalResults.tsx:77:6702",
+    "id": "SavedThermalResults.tsx:77:6802",
     "file": "SavedThermalResults.tsx",
     "line": 77,
     "kind": "select",
@@ -28072,7 +28104,7 @@
     "inputType": ""
   },
   {
-    "id": "SavedThermalResults.tsx:78:7008",
+    "id": "SavedThermalResults.tsx:78:7108",
     "file": "SavedThermalResults.tsx",
     "line": 78,
     "kind": "button",
@@ -28088,7 +28120,7 @@
     "inputType": ""
   },
   {
-    "id": "SavedThermalResults.tsx:85:8553",
+    "id": "SavedThermalResults.tsx:85:8653",
     "file": "SavedThermalResults.tsx",
     "line": 85,
     "kind": "select",
@@ -28106,7 +28138,7 @@
     "inputType": ""
   },
   {
-    "id": "SavedThermalResults.tsx:86:8890",
+    "id": "SavedThermalResults.tsx:86:8990",
     "file": "SavedThermalResults.tsx",
     "line": 86,
     "kind": "select",
@@ -28124,7 +28156,7 @@
     "inputType": ""
   },
   {
-    "id": "SavedThermalResults.tsx:87:9229",
+    "id": "SavedThermalResults.tsx:87:9329",
     "file": "SavedThermalResults.tsx",
     "line": 87,
     "kind": "button",
@@ -30939,7 +30971,7 @@
     "inputType": "button"
   },
   {
-    "id": "SolverSuitePanel.tsx:30:2587",
+    "id": "SolverSuitePanel.tsx:30:2605",
     "file": "SolverSuitePanel.tsx",
     "line": 30,
     "kind": "button",
@@ -30955,7 +30987,7 @@
     "inputType": "button"
   },
   {
-    "id": "SolverSuitePanel.tsx:30:2745",
+    "id": "SolverSuitePanel.tsx:30:2763",
     "file": "SolverSuitePanel.tsx",
     "line": 30,
     "kind": "button",
@@ -30971,7 +31003,7 @@
     "inputType": "button"
   },
   {
-    "id": "SolverSuitePanel.tsx:33:3471",
+    "id": "SolverSuitePanel.tsx:33:3489",
     "file": "SolverSuitePanel.tsx",
     "line": 33,
     "kind": "button",
@@ -30987,7 +31019,7 @@
     "inputType": "button"
   },
   {
-    "id": "SolverSuitePanel.tsx:35:3704",
+    "id": "SolverSuitePanel.tsx:35:3722",
     "file": "SolverSuitePanel.tsx",
     "line": 35,
     "kind": "input",
@@ -31003,7 +31035,7 @@
     "inputType": "search"
   },
   {
-    "id": "SolverSuitePanel.tsx:36:3925",
+    "id": "SolverSuitePanel.tsx:36:3943",
     "file": "SolverSuitePanel.tsx",
     "line": 36,
     "kind": "select",
@@ -31021,7 +31053,7 @@
     "inputType": ""
   },
   {
-    "id": "SolverSuitePanel.tsx:37:4229",
+    "id": "SolverSuitePanel.tsx:37:4247",
     "file": "SolverSuitePanel.tsx",
     "line": 37,
     "kind": "select",
@@ -31039,7 +31071,7 @@
     "inputType": ""
   },
   {
-    "id": "SolverSuitePanel.tsx:38:4584",
+    "id": "SolverSuitePanel.tsx:38:4602",
     "file": "SolverSuitePanel.tsx",
     "line": 38,
     "kind": "select",
@@ -31057,7 +31089,7 @@
     "inputType": ""
   },
   {
-    "id": "SolverSuitePanel.tsx:42:6181",
+    "id": "SolverSuitePanel.tsx:42:6199",
     "file": "SolverSuitePanel.tsx",
     "line": 42,
     "kind": "button",
@@ -31073,7 +31105,7 @@
     "inputType": "button"
   },
   {
-    "id": "SolverSuitePanel.tsx:44:6520",
+    "id": "SolverSuitePanel.tsx:44:6538",
     "file": "SolverSuitePanel.tsx",
     "line": 44,
     "kind": "button",
@@ -31089,7 +31121,7 @@
     "inputType": "button"
   },
   {
-    "id": "SolverSuitePanel.tsx:52:8087",
+    "id": "SolverSuitePanel.tsx:52:8105",
     "file": "SolverSuitePanel.tsx",
     "line": 52,
     "kind": "button",
@@ -31105,7 +31137,7 @@
     "inputType": "button"
   },
   {
-    "id": "SolverSuitePanel.tsx:52:8357",
+    "id": "SolverSuitePanel.tsx:52:8375",
     "file": "SolverSuitePanel.tsx",
     "line": 52,
     "kind": "button",
@@ -31403,16 +31435,16 @@
     "section": "",
     "label": "Close studies",
     "dynamic": false,
-    "description": "",
+    "description": "Close studies",
     "options": [],
     "disabled": "",
     "min": "",
     "max": "",
     "step": "",
-    "inputType": ""
+    "inputType": "button"
   },
   {
-    "id": "StudyManager.tsx:161:11624",
+    "id": "StudyManager.tsx:161:11686",
     "file": "StudyManager.tsx",
     "line": 161,
     "kind": "input",
@@ -31428,7 +31460,7 @@
     "inputType": "file"
   },
   {
-    "id": "StudyManager.tsx:162:11820",
+    "id": "StudyManager.tsx:162:11882",
     "file": "StudyManager.tsx",
     "line": 162,
     "kind": "input",
@@ -31444,7 +31476,7 @@
     "inputType": "file"
   },
   {
-    "id": "StudyManager.tsx:163:12115",
+    "id": "StudyManager.tsx:163:12177",
     "file": "StudyManager.tsx",
     "line": 163,
     "kind": "button",
@@ -31460,7 +31492,7 @@
     "inputType": ""
   },
   {
-    "id": "StudyManager.tsx:166:12339",
+    "id": "StudyManager.tsx:166:12401",
     "file": "StudyManager.tsx",
     "line": 166,
     "kind": "button",
@@ -31476,7 +31508,7 @@
     "inputType": ""
   },
   {
-    "id": "StudyManager.tsx:167:12575",
+    "id": "StudyManager.tsx:167:12637",
     "file": "StudyManager.tsx",
     "line": 167,
     "kind": "input",
@@ -31492,7 +31524,7 @@
     "inputType": ""
   },
   {
-    "id": "StudyManager.tsx:168:12766",
+    "id": "StudyManager.tsx:168:12828",
     "file": "StudyManager.tsx",
     "line": 168,
     "kind": "input",
@@ -31508,7 +31540,7 @@
     "inputType": "checkbox"
   },
   {
-    "id": "StudyManager.tsx:169:12960",
+    "id": "StudyManager.tsx:169:13022",
     "file": "StudyManager.tsx",
     "line": 169,
     "kind": "button",
@@ -31524,7 +31556,7 @@
     "inputType": ""
   },
   {
-    "id": "StudyManager.tsx:172:13701",
+    "id": "StudyManager.tsx:172:13763",
     "file": "StudyManager.tsx",
     "line": 172,
     "kind": "input",
@@ -31540,7 +31572,7 @@
     "inputType": ""
   },
   {
-    "id": "StudyManager.tsx:172:14064",
+    "id": "StudyManager.tsx:172:14126",
     "file": "StudyManager.tsx",
     "line": 172,
     "kind": "button",
@@ -31556,7 +31588,7 @@
     "inputType": ""
   },
   {
-    "id": "StudyManager.tsx:172:14212",
+    "id": "StudyManager.tsx:172:14274",
     "file": "StudyManager.tsx",
     "line": 172,
     "kind": "button",
@@ -31572,7 +31604,7 @@
     "inputType": ""
   },
   {
-    "id": "StudyManager.tsx:172:14416",
+    "id": "StudyManager.tsx:172:14478",
     "file": "StudyManager.tsx",
     "line": 172,
     "kind": "button",
@@ -31588,7 +31620,7 @@
     "inputType": ""
   },
   {
-    "id": "StudyManager.tsx:173:14612",
+    "id": "StudyManager.tsx:173:14674",
     "file": "StudyManager.tsx",
     "line": 173,
     "kind": "textarea",
@@ -31604,7 +31636,7 @@
     "inputType": ""
   },
   {
-    "id": "StudyManager.tsx:174:14845",
+    "id": "StudyManager.tsx:174:14907",
     "file": "StudyManager.tsx",
     "line": 174,
     "kind": "button",
@@ -31620,7 +31652,7 @@
     "inputType": ""
   },
   {
-    "id": "StudyManager.tsx:174:15066",
+    "id": "StudyManager.tsx:174:15128",
     "file": "StudyManager.tsx",
     "line": 174,
     "kind": "input",
@@ -31636,7 +31668,7 @@
     "inputType": ""
   },
   {
-    "id": "StudyManager.tsx:174:15286",
+    "id": "StudyManager.tsx:174:15348",
     "file": "StudyManager.tsx",
     "line": 174,
     "kind": "button",
@@ -31652,7 +31684,7 @@
     "inputType": ""
   },
   {
-    "id": "StudyManager.tsx:175:15416",
+    "id": "StudyManager.tsx:175:15478",
     "file": "StudyManager.tsx",
     "line": 175,
     "kind": "select",
@@ -31668,7 +31700,7 @@
     "inputType": ""
   },
   {
-    "id": "StudyManager.tsx:175:15685",
+    "id": "StudyManager.tsx:175:15747",
     "file": "StudyManager.tsx",
     "line": 175,
     "kind": "button",
@@ -31684,7 +31716,7 @@
     "inputType": ""
   },
   {
-    "id": "StudyManager.tsx:178:17097",
+    "id": "StudyManager.tsx:178:17159",
     "file": "StudyManager.tsx",
     "line": 178,
     "kind": "button",
@@ -31700,7 +31732,7 @@
     "inputType": ""
   },
   {
-    "id": "StudyManager.tsx:178:17289",
+    "id": "StudyManager.tsx:178:17351",
     "file": "StudyManager.tsx",
     "line": 178,
     "kind": "button",
@@ -31716,7 +31748,7 @@
     "inputType": ""
   },
   {
-    "id": "StudyManager.tsx:182:18008",
+    "id": "StudyManager.tsx:182:18070",
     "file": "StudyManager.tsx",
     "line": 182,
     "kind": "button",
@@ -31732,7 +31764,7 @@
     "inputType": ""
   },
   {
-    "id": "StudyManager.tsx:182:18156",
+    "id": "StudyManager.tsx:182:18218",
     "file": "StudyManager.tsx",
     "line": 182,
     "kind": "button",
@@ -31748,7 +31780,7 @@
     "inputType": ""
   },
   {
-    "id": "StudyManager.tsx:183:18474",
+    "id": "StudyManager.tsx:183:18536",
     "file": "StudyManager.tsx",
     "line": 183,
     "kind": "button",
@@ -31764,7 +31796,7 @@
     "inputType": ""
   },
   {
-    "id": "StudyManager.tsx:185:18751",
+    "id": "StudyManager.tsx:185:18813",
     "file": "StudyManager.tsx",
     "line": 185,
     "kind": "input",
@@ -31780,7 +31812,7 @@
     "inputType": ""
   },
   {
-    "id": "StudyManager.tsx:186:19165",
+    "id": "StudyManager.tsx:186:19227",
     "file": "StudyManager.tsx",
     "line": 186,
     "kind": "input",
@@ -31796,7 +31828,7 @@
     "inputType": ""
   },
   {
-    "id": "StudyManager.tsx:187:19573",
+    "id": "StudyManager.tsx:187:19635",
     "file": "StudyManager.tsx",
     "line": 187,
     "kind": "input",
@@ -31812,7 +31844,7 @@
     "inputType": ""
   },
   {
-    "id": "StudyManager.tsx:188:19837",
+    "id": "StudyManager.tsx:188:19899",
     "file": "StudyManager.tsx",
     "line": 188,
     "kind": "textarea",
@@ -31828,7 +31860,7 @@
     "inputType": ""
   },
   {
-    "id": "StudyManager.tsx:189:20071",
+    "id": "StudyManager.tsx:189:20133",
     "file": "StudyManager.tsx",
     "line": 189,
     "kind": "button",
@@ -31844,7 +31876,7 @@
     "inputType": ""
   },
   {
-    "id": "StudyManager.tsx:189:20187",
+    "id": "StudyManager.tsx:189:20249",
     "file": "StudyManager.tsx",
     "line": 189,
     "kind": "button",
@@ -31860,7 +31892,7 @@
     "inputType": ""
   },
   {
-    "id": "StudyManager.tsx:189:20352",
+    "id": "StudyManager.tsx:189:20414",
     "file": "StudyManager.tsx",
     "line": 189,
     "kind": "button",
@@ -31876,7 +31908,7 @@
     "inputType": ""
   },
   {
-    "id": "StudyManager.tsx:189:20707",
+    "id": "StudyManager.tsx:189:20769",
     "file": "StudyManager.tsx",
     "line": 189,
     "kind": "button",
@@ -31892,7 +31924,7 @@
     "inputType": ""
   },
   {
-    "id": "StudyManager.tsx:192:21352",
+    "id": "StudyManager.tsx:192:21414",
     "file": "StudyManager.tsx",
     "line": 192,
     "kind": "button",
@@ -31908,7 +31940,7 @@
     "inputType": ""
   },
   {
-    "id": "StudyManager.tsx:192:21876",
+    "id": "StudyManager.tsx:192:21938",
     "file": "StudyManager.tsx",
     "line": 192,
     "kind": "button",
@@ -31924,7 +31956,7 @@
     "inputType": ""
   },
   {
-    "id": "StudyManager.tsx:192:22136",
+    "id": "StudyManager.tsx:192:22198",
     "file": "StudyManager.tsx",
     "line": 192,
     "kind": "button",
@@ -31940,7 +31972,7 @@
     "inputType": ""
   },
   {
-    "id": "StudyManager.tsx:192:22372",
+    "id": "StudyManager.tsx:192:22434",
     "file": "StudyManager.tsx",
     "line": 192,
     "kind": "button",
@@ -31956,7 +31988,7 @@
     "inputType": ""
   },
   {
-    "id": "StudyManager.tsx:193:22679",
+    "id": "StudyManager.tsx:193:22741",
     "file": "StudyManager.tsx",
     "line": 193,
     "kind": "select",
@@ -31975,7 +32007,7 @@
     "inputType": ""
   },
   {
-    "id": "StudyManager.tsx:193:22945",
+    "id": "StudyManager.tsx:193:23007",
     "file": "StudyManager.tsx",
     "line": 193,
     "kind": "button",
@@ -31991,7 +32023,7 @@
     "inputType": ""
   },
   {
-    "id": "StudyManager.tsx:193:23533",
+    "id": "StudyManager.tsx:193:23595",
     "file": "StudyManager.tsx",
     "line": 193,
     "kind": "button",
@@ -32007,7 +32039,7 @@
     "inputType": ""
   },
   {
-    "id": "StudyManager.tsx:193:23653",
+    "id": "StudyManager.tsx:193:23715",
     "file": "StudyManager.tsx",
     "line": 193,
     "kind": "button",
@@ -32023,7 +32055,7 @@
     "inputType": ""
   },
   {
-    "id": "StudyManager.tsx:193:24077",
+    "id": "StudyManager.tsx:193:24139",
     "file": "StudyManager.tsx",
     "line": 193,
     "kind": "button",
@@ -32039,7 +32071,7 @@
     "inputType": ""
   },
   {
-    "id": "StudyManager.tsx:194:24586",
+    "id": "StudyManager.tsx:194:24648",
     "file": "StudyManager.tsx",
     "line": 194,
     "kind": "input",
@@ -32055,7 +32087,7 @@
     "inputType": "checkbox"
   },
   {
-    "id": "StudyManager.tsx:196:25697",
+    "id": "StudyManager.tsx:196:25759",
     "file": "StudyManager.tsx",
     "line": 196,
     "kind": "button",
@@ -32071,7 +32103,7 @@
     "inputType": ""
   },
   {
-    "id": "StudyManager.tsx:196:26022",
+    "id": "StudyManager.tsx:196:26084",
     "file": "StudyManager.tsx",
     "line": 196,
     "kind": "select",
@@ -32090,7 +32122,7 @@
     "inputType": ""
   },
   {
-    "id": "StudyManager.tsx:196:26288",
+    "id": "StudyManager.tsx:196:26350",
     "file": "StudyManager.tsx",
     "line": 196,
     "kind": "button",
@@ -32106,7 +32138,7 @@
     "inputType": ""
   },
   {
-    "id": "StudyManager.tsx:196:26671",
+    "id": "StudyManager.tsx:196:26733",
     "file": "StudyManager.tsx",
     "line": 196,
     "kind": "button",
@@ -32122,7 +32154,7 @@
     "inputType": ""
   },
   {
-    "id": "StudyManager.tsx:196:26791",
+    "id": "StudyManager.tsx:196:26853",
     "file": "StudyManager.tsx",
     "line": 196,
     "kind": "button",
@@ -32138,7 +32170,7 @@
     "inputType": ""
   },
   {
-    "id": "StudyManager.tsx:198:27714",
+    "id": "StudyManager.tsx:198:27776",
     "file": "StudyManager.tsx",
     "line": 198,
     "kind": "button",
@@ -32154,7 +32186,7 @@
     "inputType": ""
   },
   {
-    "id": "StudyManager.tsx:198:27776",
+    "id": "StudyManager.tsx:198:27838",
     "file": "StudyManager.tsx",
     "line": 198,
     "kind": "button",
@@ -36616,23 +36648,23 @@
     "inputType": ""
   },
   {
-    "id": "UniversalSettingsModal.tsx:25:1887",
+    "id": "UniversalSettingsModal.tsx:25:1914",
     "file": "UniversalSettingsModal.tsx",
     "line": 25,
     "kind": "button",
     "section": "",
     "label": "Close settings",
     "dynamic": false,
-    "description": "",
+    "description": "Close settings",
     "options": [],
     "disabled": "",
     "min": "",
     "max": "",
     "step": "",
-    "inputType": ""
+    "inputType": "button"
   },
   {
-    "id": "UniversalSettingsModal.tsx:27:2070",
+    "id": "UniversalSettingsModal.tsx:27:2160",
     "file": "UniversalSettingsModal.tsx",
     "line": 27,
     "kind": "button",
@@ -36648,7 +36680,7 @@
     "inputType": ""
   },
   {
-    "id": "UniversalSettingsModal.tsx:30:2331",
+    "id": "UniversalSettingsModal.tsx:30:2421",
     "file": "UniversalSettingsModal.tsx",
     "line": 30,
     "kind": "button",
@@ -36664,7 +36696,7 @@
     "inputType": "button"
   },
   {
-    "id": "UniversalSettingsModal.tsx:31:2477",
+    "id": "UniversalSettingsModal.tsx:31:2567",
     "file": "UniversalSettingsModal.tsx",
     "line": 31,
     "kind": "input",
@@ -36680,7 +36712,7 @@
     "inputType": "checkbox"
   },
   {
-    "id": "UniversalSettingsModal.tsx:32:2662",
+    "id": "UniversalSettingsModal.tsx:32:2752",
     "file": "UniversalSettingsModal.tsx",
     "line": 32,
     "kind": "select",
@@ -36702,7 +36734,7 @@
     "inputType": ""
   },
   {
-    "id": "UniversalSettingsModal.tsx:33:3059",
+    "id": "UniversalSettingsModal.tsx:33:3149",
     "file": "UniversalSettingsModal.tsx",
     "line": 33,
     "kind": "input",
@@ -36718,7 +36750,7 @@
     "inputType": "number"
   },
   {
-    "id": "UniversalSettingsModal.tsx:34:3297",
+    "id": "UniversalSettingsModal.tsx:34:3387",
     "file": "UniversalSettingsModal.tsx",
     "line": 34,
     "kind": "input",
@@ -36734,7 +36766,7 @@
     "inputType": "number"
   },
   {
-    "id": "UniversalSettingsModal.tsx:35:3607",
+    "id": "UniversalSettingsModal.tsx:35:3697",
     "file": "UniversalSettingsModal.tsx",
     "line": 35,
     "kind": "input",
@@ -36750,7 +36782,7 @@
     "inputType": "number"
   },
   {
-    "id": "UniversalSettingsModal.tsx:39:4187",
+    "id": "UniversalSettingsModal.tsx:39:4277",
     "file": "UniversalSettingsModal.tsx",
     "line": 39,
     "kind": "select",
@@ -36770,7 +36802,7 @@
     "inputType": ""
   },
   {
-    "id": "UniversalSettingsModal.tsx:40:4507",
+    "id": "UniversalSettingsModal.tsx:40:4597",
     "file": "UniversalSettingsModal.tsx",
     "line": 40,
     "kind": "select",
@@ -36790,7 +36822,7 @@
     "inputType": ""
   },
   {
-    "id": "UniversalSettingsModal.tsx:41:4811",
+    "id": "UniversalSettingsModal.tsx:41:4901",
     "file": "UniversalSettingsModal.tsx",
     "line": 41,
     "kind": "select",
@@ -36810,7 +36842,7 @@
     "inputType": ""
   },
   {
-    "id": "UniversalSettingsModal.tsx:44:5235",
+    "id": "UniversalSettingsModal.tsx:44:5325",
     "file": "UniversalSettingsModal.tsx",
     "line": 44,
     "kind": "select",
@@ -36829,7 +36861,7 @@
     "inputType": ""
   },
   {
-    "id": "UniversalSettingsModal.tsx:46:5876",
+    "id": "UniversalSettingsModal.tsx:46:5966",
     "file": "UniversalSettingsModal.tsx",
     "line": 46,
     "kind": "input",
@@ -36845,7 +36877,7 @@
     "inputType": "checkbox"
   },
   {
-    "id": "UniversalSettingsModal.tsx:47:6051",
+    "id": "UniversalSettingsModal.tsx:47:6141",
     "file": "UniversalSettingsModal.tsx",
     "line": 47,
     "kind": "select",
@@ -36856,6 +36888,7 @@
     "options": [
       "Graphite + Teal",
       "Light + Teal",
+      "AMOLED (True Black)",
       "High contrast",
       "Follow system"
     ],
@@ -36866,7 +36899,7 @@
     "inputType": ""
   },
   {
-    "id": "UniversalSettingsModal.tsx:48:6415",
+    "id": "UniversalSettingsModal.tsx:48:6677",
     "file": "UniversalSettingsModal.tsx",
     "line": 48,
     "kind": "select",
@@ -36882,7 +36915,7 @@
     "inputType": ""
   },
   {
-    "id": "UniversalSettingsModal.tsx:49:6699",
+    "id": "UniversalSettingsModal.tsx:49:6961",
     "file": "UniversalSettingsModal.tsx",
     "line": 49,
     "kind": "select",
@@ -36902,7 +36935,7 @@
     "inputType": ""
   },
   {
-    "id": "UniversalSettingsModal.tsx:50:7037",
+    "id": "UniversalSettingsModal.tsx:50:7299",
     "file": "UniversalSettingsModal.tsx",
     "line": 50,
     "kind": "input",
@@ -36918,7 +36951,7 @@
     "inputType": "checkbox"
   },
   {
-    "id": "UniversalSettingsModal.tsx:51:7214",
+    "id": "UniversalSettingsModal.tsx:51:7476",
     "file": "UniversalSettingsModal.tsx",
     "line": 51,
     "kind": "select",
@@ -36938,7 +36971,7 @@
     "inputType": ""
   },
   {
-    "id": "UniversalSettingsModal.tsx:52:7544",
+    "id": "UniversalSettingsModal.tsx:52:7806",
     "file": "UniversalSettingsModal.tsx",
     "line": 52,
     "kind": "select",
@@ -36958,7 +36991,7 @@
     "inputType": ""
   },
   {
-    "id": "UniversalSettingsModal.tsx:53:7841",
+    "id": "UniversalSettingsModal.tsx:53:8103",
     "file": "UniversalSettingsModal.tsx",
     "line": 53,
     "kind": "input",
@@ -36974,7 +37007,7 @@
     "inputType": "checkbox"
   },
   {
-    "id": "UniversalSettingsModal.tsx:54:8019",
+    "id": "UniversalSettingsModal.tsx:54:8281",
     "file": "UniversalSettingsModal.tsx",
     "line": 54,
     "kind": "input",
@@ -36990,7 +37023,7 @@
     "inputType": "checkbox"
   },
   {
-    "id": "UniversalSettingsModal.tsx:55:8211",
+    "id": "UniversalSettingsModal.tsx:55:8473",
     "file": "UniversalSettingsModal.tsx",
     "line": 55,
     "kind": "input",
@@ -37006,7 +37039,7 @@
     "inputType": "checkbox"
   },
   {
-    "id": "UniversalSettingsModal.tsx:58:8501",
+    "id": "UniversalSettingsModal.tsx:58:8763",
     "file": "UniversalSettingsModal.tsx",
     "line": 58,
     "kind": "select",
@@ -37022,7 +37055,7 @@
     "inputType": ""
   },
   {
-    "id": "UniversalSettingsModal.tsx:62:9084",
+    "id": "UniversalSettingsModal.tsx:62:9346",
     "file": "UniversalSettingsModal.tsx",
     "line": 62,
     "kind": "input",
@@ -37038,7 +37071,7 @@
     "inputType": ""
   },
   {
-    "id": "UniversalSettingsModal.tsx:66:9517",
+    "id": "UniversalSettingsModal.tsx:66:9779",
     "file": "UniversalSettingsModal.tsx",
     "line": 66,
     "kind": "select",
@@ -37057,7 +37090,7 @@
     "inputType": ""
   },
   {
-    "id": "UniversalSettingsModal.tsx:71:9982",
+    "id": "UniversalSettingsModal.tsx:71:10244",
     "file": "UniversalSettingsModal.tsx",
     "line": 71,
     "kind": "button",
@@ -37073,7 +37106,7 @@
     "inputType": ""
   },
   {
-    "id": "UniversalSettingsModal.tsx:71:10049",
+    "id": "UniversalSettingsModal.tsx:71:10311",
     "file": "UniversalSettingsModal.tsx",
     "line": 71,
     "kind": "button",

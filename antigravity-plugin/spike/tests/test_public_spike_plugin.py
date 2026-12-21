@@ -18,7 +18,7 @@ SPIKE_FORMAT_PACKAGES = PUBLIC_SPIKE_ROOT / "examples" / "packages"
 sys.path.insert(0, str(PLUGIN_ROOT / "server"))
 sys.path.insert(0, str(PUBLIC_SPIKE_ROOT))
 
-from spike_public_mcp import INSPECTOR_MIME, INSPECTOR_URI, PublicSpikeMcpServer  # noqa: E402
+from spike_public_mcp import INSPECTOR_MIME, INSPECTOR_URI, PublicSpikeMcpServer, discover_spike_installation  # noqa: E402
 from python.spike_core.cli_refined import main as cli_refined_main  # noqa: E402
 
 
@@ -43,17 +43,19 @@ class PublicSpikePluginTests(unittest.TestCase):
         return resp
 
     def test_manifest_rules_skills_and_line_budget(self) -> None:
-        allowed = {"name", "displayName", "version", "description", "logo", "suggestedPrompts", "author", "homepage", "repository", "disabled"}
+        allowed = {"$schema", "name", "displayName", "version", "description", "logo", "suggestedPrompts", "author", "homepage", "repository", "disabled"}
         manifest = json.loads((PLUGIN_ROOT / "plugin.json").read_text(encoding="utf-8"))
         self.assertEqual(set(manifest) - allowed, set())
+        self.assertEqual(manifest.get("$schema"), "https://antigravity.google/schemas/v1/plugin.json")
         self.assertEqual(manifest["name"], "spike")
-        self.assertEqual(manifest["version"], "0.5.6")
+        self.assertEqual(manifest["version"], "0.5.7")
         self.assertEqual(len(manifest["suggestedPrompts"]), 3)
         self.assertTrue((PLUGIN_ROOT / manifest["logo"]).is_file())
         rules_text = (PLUGIN_ROOT / "rules" / "AGENTS.md").read_text(encoding="utf-8")
         self.assertLess(len(rules_text.encode("utf-8")), 24_000)
         self.assertFalse(rules_text.startswith("---"))
-        skills = sorted(p.name for p in (PLUGIN_ROOT / "skills").iterdir() if p.is_dir())
+        skills_dir = PLUGIN_ROOT / "skills"
+        skills = sorted(p.name for p in skills_dir.iterdir() if p.is_dir())
         self.assertEqual(skills, [
             "spike-cli-and-packages",
             "spike-elmer-gmsh",
@@ -62,6 +64,11 @@ class PublicSpikePluginTests(unittest.TestCase):
             "spike-pcb-pi-si",
             "spike-quick-suite",
         ])
+        for sk in skills:
+            md = (skills_dir / sk / "SKILL.md").read_text(encoding="utf-8")
+            m = re.search(r"^name:\s*(\S+)\s*$", md, re.M)
+            self.assertIsNotNone(m, f"Missing frontmatter name in {sk}/SKILL.md")
+            self.assertEqual(m.group(1), sk)
         core_files = [
             PUBLIC_SPIKE_ROOT / "python" / "spike_core" / name
             for name in ("cli_refined.py", "mcp_refined_tools.py", "quick_suite_bridge.py", "spike_package_io.py")
@@ -187,6 +194,29 @@ class PublicSpikePluginTests(unittest.TestCase):
         self.assertFalse(qpi["isError"])
         qth = self._rpc(45, "tools/call", {"name": "spike_quick_therm", "arguments": {"mode": "capabilities"}})["result"]
         self.assertFalse(qth["isError"])
+
+    def test_autodetect_and_gmsh_frozen_root(self) -> None:
+        found = discover_spike_installation(cli_install_dir="D:/Applications/SPIKE")
+        if Path("D:/Applications/SPIKE/bundled/spike-worker/spike-worker.exe").is_file():
+            self.assertIsNotNone(found["worker_bin"])
+            self.assertEqual(found["install_dir"], Path("D:/Applications/SPIKE").resolve())
+
+        staged_gmsh = PLUGIN_ROOT.parents[1] / "python" / "spike_core" / "gmsh_extension_runtime.py"
+        if staged_gmsh.is_file():
+            import importlib.util
+            spec = importlib.util.spec_from_file_location("python.spike_core._staged_gmsh_rt", staged_gmsh)
+            assert spec and spec.loader
+            mod = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(mod)
+            prev = os.environ.get("SPIKE_HOME")
+            try:
+                os.environ["SPIKE_HOME"] = str(PUBLIC_SPIKE_ROOT)
+                self.assertEqual(mod._resolve_source_root(), PUBLIC_SPIKE_ROOT)
+            finally:
+                if prev is None:
+                    os.environ.pop("SPIKE_HOME", None)
+                else:
+                    os.environ["SPIKE_HOME"] = prev
 
 
 if __name__ == "__main__":

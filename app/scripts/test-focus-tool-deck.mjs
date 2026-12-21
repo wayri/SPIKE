@@ -35,10 +35,11 @@ try {
   assert.match(active,/aria-label="Resize tool panel"/,"the panel edge exposes a named resize control");
   assert.match(active,/lucide-grip-vertical/,"the resize edge has a visible affordance");
   assert.match(active,/aria-label="Expand tool panel"/,"workspace expansion stays in the panel header");
-  assert.match(active,/aria-label="Hide panel"/,"the panel can be dismissed without using an embedded editor control");
+  assert.match(active,/aria-label="Close panel"/,"the panel exposes a uniform top-right × close control");
   const layout=readFileSync(fileURLToPath(new URL("../src/FocusWorkspace.css",import.meta.url)),"utf8");
   assert.match(layout,/focus-panel-open\s*\{[^}]*grid-template-columns:[^;]*clamp\(280px,[^;]*720px/s,"the dock keeps an editable minimum while bounding its share of the viewport");
-  assert.match(layout,/\.focus-panel-resizer\s*\{[^}]*width:\s*14px;[^}]*transform:\s*translate\(-50%,-50%\)/s,"the resize handle is visible on the panel boundary");
+  assert.match(layout,/\.focus-panel-resizer\s*\{[^}]*cursor:\s*col-resize/s,"the full-height resize handle exposes col-resize on the panel boundary");
+  assert.match(layout,/\.spike-panel-close\s*\{[^}]*width:\s*28px/s,"the shared panel close button keeps uniform 28px sizing");
   assert.match(layout,/\.focus-tool-content\s+:is\(input,select,textarea\):focus-visible\s*\{[^}]*outline:/s,"embedded editors retain an explicit keyboard focus indication");
   console.log("Focus panel admission, bounded width, visible panel controls, one-visible-slot, hidden input retention and manager aliases passed");
 } finally { try { unlinkSync(output); } catch {} }

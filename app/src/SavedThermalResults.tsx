@@ -64,7 +64,7 @@ export default function SavedThermalResults({ entries, initialId, initialSection
   const components = Array.isArray(entry?.result.components) ? entry.result.components : Array.isArray(entry?.result.nodes) ? entry.result.nodes : [];
   const tableRows = components.map(thermalRecord).filter(Boolean);
   return <div className="modal-backdrop saved-thermal-backdrop" role="presentation"><section className="modal saved-thermal-results" role="dialog" aria-modal="true" aria-label="Saved thermal studies and results">
-    <header><div><small>STORED ANALYSIS EVIDENCE</small><h2>Thermal studies and results</h2></div><button aria-label="Close saved thermal results" onClick={onClose}><X size={18} /></button></header>
+    <header><div><small>STORED ANALYSIS EVIDENCE</small><h2>Thermal studies and results</h2></div><button type="button" className="spike-panel-close spike-control--icon" aria-label="Close saved thermal results" title="Close saved thermal results" onClick={onClose}><X size={15} /></button></header>
     <div className="saved-thermal-layout"><aside aria-label="Saved thermal study browser">
       <label>Saved study<select aria-label="Saved thermal study" value={entry?.id ?? ""} onChange={event => setSelectedId(event.target.value)}>{entries.map(item => <option key={item.id} value={item.id}>{item.name}</option>)}</select></label>
       {([['overview', 'Run status and scope'], ['plots', 'Temperature and layers'], ['components', 'Component values'], ['transient', 'Transient animation'], ['inputs', 'Original saved inputs']] as const).map(([id, label]) => <button key={id} aria-current={section === id ? "page" : undefined} onClick={() => setSection(id)}>{label}</button>)}

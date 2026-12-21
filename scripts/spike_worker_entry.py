@@ -24,6 +24,9 @@ def main(argv: list[str] | None = None) -> int:
         from python.spike_core.mcp_server import serve
         serve()
         return 0
+    if arguments and arguments[0] == "--public-mcp":
+        from python.spike_core.public_mcp_bridge import main as public_mcp_main
+        return public_mcp_main(arguments[1:])
     if arguments and arguments[0] == "--local-chat":
         from python.spike_core.local_llm import main
         return main(arguments[1:])

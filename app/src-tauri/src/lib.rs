@@ -1106,6 +1106,122 @@ fn select_workbench_file(
     }))
 }
 
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
+struct BundledExampleEntry {
+    file_name: String,
+    path: String,
+    size_bytes: u64,
+}
+
+fn validate_bundled_example_name(file_name: &str) -> Result<&str, String> {
+    if file_name.is_empty()
+        || file_name.contains('/')
+        || file_name.contains('\\')
+        || file_name.contains("..")
+    {
+        return Err("Invalid bundled example filename".to_string());
+    }
+    let path = Path::new(file_name);
+    if path.components().count() != 1
+        || !path
+            .extension()
+            .and_then(OsStr::to_str)
+            .is_some_and(|ext| ext.eq_ignore_ascii_case("spike"))
+    {
+        return Err("Bundled examples must be single .spike filenames".to_string());
+    }
+    Ok(file_name)
+}
+
+fn resolve_bundled_examples_dir(app: &tauri::AppHandle) -> Option<PathBuf> {
+    let mut candidates = Vec::new();
+    if let Some(path) = std::env::var_os("SPIKE_WORKSPACE") {
+        candidates.push(PathBuf::from(path).join("examples").join("packages"));
+    }
+    if cfg!(debug_assertions) {
+        candidates.push(source_workspace().join("examples").join("packages"));
+    }
+    if let Ok(resource_dir) = app.path().resource_dir() {
+        candidates.push(resource_dir.join("examples").join("packages"));
+    }
+    candidates.into_iter().find_map(|candidate| {
+        let canonical = candidate.canonicalize().ok()?;
+        canonical.is_dir().then_some(canonical)
+    })
+}
+
+#[tauri::command]
+fn list_bundled_examples(app: tauri::AppHandle) -> Result<Vec<BundledExampleEntry>, String> {
+    let Some(examples_dir) = resolve_bundled_examples_dir(&app) else {
+        return Ok(Vec::new());
+    };
+    let mut entries = Vec::new();
+    for entry in fs::read_dir(&examples_dir)
+        .map_err(|error| format!("Unable to read bundled examples directory: {error}"))?
+    {
+        let entry = entry.map_err(|error| error.to_string())?;
+        let path = entry.path();
+        if !path
+            .extension()
+            .and_then(OsStr::to_str)
+            .is_some_and(|ext| ext.eq_ignore_ascii_case("spike"))
+        {
+            continue;
+        }
+        let Ok(canonical) = path.canonicalize() else {
+            continue;
+        };
+        if canonical.parent() != Some(examples_dir.as_path()) {
+            continue;
+        }
+        let Ok(metadata) = fs::metadata(&canonical) else {
+            continue;
+        };
+        if !metadata.is_file() || metadata.len() > MAX_PROJECT_FILE_BYTES {
+            continue;
+        }
+        if let Some(file_name) = canonical.file_name().and_then(OsStr::to_str) {
+            entries.push(BundledExampleEntry {
+                file_name: file_name.to_string(),
+                path: canonical.to_string_lossy().into_owned(),
+                size_bytes: metadata.len(),
+            });
+        }
+    }
+    entries.sort_by(|a, b| a.file_name.cmp(&b.file_name));
+    Ok(entries)
+}
+
+#[tauri::command]
+fn approve_bundled_example(
+    app: tauri::AppHandle,
+    state: tauri::State<'_, ApprovedFileState>,
+    file_name: String,
+) -> Result<BundledExampleEntry, String> {
+    let safe_name = validate_bundled_example_name(&file_name)?;
+    let examples_dir = resolve_bundled_examples_dir(&app)
+        .ok_or_else(|| "Bundled example packages directory was not found".to_string())?;
+    let candidate = examples_dir.join(safe_name);
+    let canonical = candidate
+        .canonicalize()
+        .map_err(|error| format!("Bundled example {safe_name} is unavailable: {error}"))?;
+    if canonical.parent() != Some(examples_dir.as_path()) {
+        return Err("Bundled example path escaped the examples directory".to_string());
+    }
+    let metadata = fs::metadata(&canonical)
+        .map_err(|error| format!("Unable to inspect {safe_name}: {error}"))?;
+    if !metadata.is_file() || metadata.len() > MAX_PROJECT_FILE_BYTES {
+        return Err(format!("Bundled example {safe_name} is not a valid project file"));
+    }
+    let approved = register_approved_path(&state, &canonical)?;
+    Ok(BundledExampleEntry {
+        file_name: safe_name.to_string(),
+        path: approved.to_string_lossy().into_owned(),
+        size_bytes: metadata.len(),
+    })
+}
+
 #[tauri::command]
 fn read_approved_source_file(
     path: String,
@@ -2158,6 +2274,8 @@ pub fn run() {
             select_workbench_file,
             select_schematic_file,
             read_approved_source_file,
+            list_bundled_examples,
+            approve_bundled_example,
             select_project_file,
             read_approved_result_file,
             take_startup_project,
