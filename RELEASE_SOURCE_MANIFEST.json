@@ -223,10 +223,10 @@
     },
     {
       "path": "README.md",
-      "git_blob": "76ee438d75a154b4ebd393f287135abeee50fa1d",
+      "git_blob": "87e3eed0d5f49be969de4fa7592123b7be6809c9",
       "mode": "100644",
-      "bytes": 34243,
-      "sha256": "9d0e01d3ccfd5d70f8428ad74929521c7213f2b5210028bbc8b373c291a55abc"
+      "bytes": 35358,
+      "sha256": "36031037f1a34be9d1fc45006f4a4983278798eec82b62ab523b4d7c004815d9"
     },
     {
       "path": "RELEASE_NOTES.md",
@@ -829,6 +829,41 @@
       "mode": "100644",
       "bytes": 821479,
       "sha256": "4947f1d2f46a5da0e5c90364d3fbc1552024aaa0743bf349256ded46f2275118"
+    },
+    {
+      "path": "app/public/help/v057/01_light_theme_flush_panel.png",
+      "git_blob": "649446b2bb798dd6abd8142793af8a408980e4fd",
+      "mode": "100644",
+      "bytes": 494295,
+      "sha256": "c904adb7767db08930225bf5a55573b30fa5857ac3f03bd845804b5a44239788"
+    },
+    {
+      "path": "app/public/help/v057/02_dark_theme_flush_panel.png",
+      "git_blob": "c1c4d4ce0e7e3bdce005c9ee44a4fe514218f2f9",
+      "mode": "100644",
+      "bytes": 465149,
+      "sha256": "9f84ea06b1dea51c025bea9fcecf3e4ee860018f031b14d432bc7589450f0576"
+    },
+    {
+      "path": "app/public/help/v057/03_amoled_theme_true_black.png",
+      "git_blob": "25851c478ca7c603b7b78259fe422fadae51444d",
+      "mode": "100644",
+      "bytes": 462255,
+      "sha256": "052d37f9bd07992f3216600a9b7ee1a7eee266b9df8ca86587cf7d209d8cee8a"
+    },
+    {
+      "path": "app/public/help/v057/04_bundled_examples_launcher.png",
+      "git_blob": "51bdf452501e595819a300c954a6fc99a5cac1e4",
+      "mode": "100644",
+      "bytes": 105356,
+      "sha256": "2b48e30bb39a3ac4f74c8dd3c90fb6ebfaf306478cd21c9fddc19e54d0a8371b"
+    },
+    {
+      "path": "app/public/help/v057/spike-themes-examples-demo.gif",
+      "git_blob": "82b16a613302a90575b3b00c203f85a20388dcdb",
+      "mode": "100644",
+      "bytes": 457361,
+      "sha256": "54d505846da698080a828832d1fa8fccaab0903571c51dc5780c852cde9f948a"
     },
     {
       "path": "app/public/help/workspace-3d.png",

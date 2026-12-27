@@ -31,6 +31,40 @@ SPIKE is an open-source, local-first PCB multiphysics simulation workbench built
 connector/harness analysis, native **`.spike` v3** packages, a **headless CLI**, and a
 **Model Context Protocol (MCP)** server.
 
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="app/public/help/v055/spike-workflow-demo.gif" alt="End-to-end PCB import, 3D orbit, Ctrl+K search, Multi-Board Auto-Link and EMerge 3.0 gallery" width="100%">
+      <br><sub><em>End-to-end PCB import, 3D orbit, <code>Ctrl+K</code> search, Multi-Board Auto-Link &amp; EMerge 3.0 gallery</em></sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="app/public/help/v057/spike-themes-examples-demo.gif" alt="Live Light, Dark, and true-black AMOLED 3D viewport, infinite horizon grid, resizable dock and 1-click .spike examples" width="100%">
+      <br><sub><em>Live Light / Dark / true-black AMOLED 3D viewport, infinite horizon grid, resizable dock &amp; 1-click <code>.spike</code> examples</em></sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="app/public/help/v057/03_amoled_theme_true_black.png" alt="AMOLED true-black 3D viewport and infinite horizon grid" width="100%">
+      <br><sub><em>AMOLED true-black 3D viewport &amp; infinite horizon grid</em></sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="app/public/help/v057/01_light_theme_flush_panel.png" alt="Light mode workspace, flush resizable panel and layer stack" width="100%">
+      <br><sub><em>Light mode workspace, flush resizable panel &amp; layer stack</em></sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="app/public/help/v057/04_bundled_examples_launcher.png" alt="6 bundled .spike v3 base examples openable in one click" width="100%">
+      <br><sub><em>6 bundled <code>.spike</code> v3 base examples openable in one click</em></sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="app/public/help/v055/spike-v055-multiboard-autolink.jpg" alt="Multi-Board Auto-Link connector and pin matching on mezzanine_power_si.spike" width="100%">
+      <br><sub><em>Multi-Board Auto-Link connector/pin matching (<code>mezzanine_power_si.spike</code>)</em></sub>
+    </td>
+  </tr>
+</table>
+<p align="center"><sub>Actual local Chromium UI captures with no solver executed during capture (see <a href="app/public/help/v055/manifest.json">capture manifest</a>).</sub></p>
+
 > [!WARNING]
 > **0.5.7 is an experimental engineering preview. Knowledgeable human numerical
 > and firmware review remains pending.** It is not a qualified, safety-assured,
@@ -116,11 +150,6 @@ citations and clean-room licensing: [examples/public_benchmarks/LICENSE.md](exam
 
 ## Current UI and navigation
 
-<p align="center">
-  <img src="app/public/help/v055/spike-workflow-demo.gif" alt="SPIKE 0.5.x end-to-end UI workflow capture: clean shell, ESP32 2D/3D import, orbit, menu, Ctrl+K search, SelectSearchLayer, Multi-board Auto-Link, and EMerge 3.0 gallery" width="900">
-</p>
-<p align="center"><em>9-frame animated workflow capture sequenced from real Chromium renders (no solver executed during capture; see <a href="app/public/help/v055/manifest.json">capture manifest</a>).</em></p>
-
 ![SPIKE navigation map showing the two command rows, contextual panels, and study loop](app/public/help/ui-current/navigation-map.svg)
 
 Clean mode keeps a global header plus document and assembly tabs. Open a domain
@@ -130,15 +159,10 @@ The [visual navigation guide](docs/UI_NAVIGATION.md) maps section ownership, men
 depth, keyboard navigation, and the import → setup → mesh → solve → results → save
 loop.
 
-| 3D Board Viewport + HUD | `Ctrl+K` Universal Command Search |
+| `Ctrl+K` Universal Command Search | Searchable Dropdown (`SelectSearchLayer`) |
 | --- | --- |
-| ![Live ESP32 3D viewport capture with floating ViewportHudPill](app/public/help/v055/spike-v055-viewport.jpg) | ![Ctrl+K universal search popup filtering PI actions](app/public/help/v055/spike-v055-universal-search.jpg) |
-| Public `iot-esp-eth-ind.kicad_pcb` imported with stand-in 3D bodies; no solver run. | Search suggestions only; no command or analysis was executed. |
-
-| Searchable Dropdown (`SelectSearchLayer`) | Multi-Board Auto-Link (`mezzanine_power_si.spike`) |
-| --- | --- |
-| ![SelectSearchLayer dropdown with 1px rounded borders and inset category pills](app/public/help/v055/spike-v055-select-search-crop.png) | ![Multi-Board Auto-Link proposals showing 94% match, Board-to-Board Mate, GND ok, and 10 pin pairs](app/public/help/v055/spike-v055-multiboard-autolink.jpg) |
-| Uniform 1px rounded borders and inset vertical category pills (`SelectSearchLayer.tsx` mounted in the desktop shell). | Unlinked connectors hydrated from `mezzanine_power_si.spike` after clicking **Auto-Link Boards** (`94%` local match, `4` exact + `6` normalized aliases). |
+| ![Ctrl+K universal search popup filtering PI actions](app/public/help/v055/spike-v055-universal-search.jpg) | ![SelectSearchLayer dropdown with 1px rounded borders and inset category pills](app/public/help/v055/spike-v055-select-search-crop.png) |
+| Search suggestions only; no command or analysis was executed. | Uniform 1px rounded borders and inset vertical category pills (`SelectSearchLayer.tsx` mounted in the desktop shell). |
 
 | EMerge 3.0 Examples Gallery (`examples/emerge/gui_workflow/`) |
 | --- |
@@ -147,8 +171,8 @@ loop.
 
 These are actual local **browser UI captures** (not mockups or new solver runs)
 recorded with SHA-256 digests and honest provenance notes in the
-[capture manifest](app/public/help/v055/manifest.json). Graphite/Light workspace
-appearance and Graphite/Light/AMOLED viewport appearance are separate preferences.
+[capture manifest](app/public/help/v055/manifest.json). Graphite/Light/AMOLED
+workspace and viewport appearance are independently configurable.
 
 The upgraded viewport (`ViewportVizController`, `elmerMultiFieldScene`,
 `ScientificColorbar`, `ViewportHudPill`) displays supplied cells, points,
