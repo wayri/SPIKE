@@ -21,7 +21,7 @@
   <img alt="Optional external engines" src="https://img.shields.io/badge/engines-Gmsh_5_%7C_Elmer_%7C_EMerge_3_%7C_Optycal-64748b?style=flat-square">
 </p>
 
-**Quick Links:** [Getting Started](docs/GETTING_STARTED.md) · [Antigravity Plugin](antigravity-plugin/spike/README.md) · [Headless CLI](docs/HEADLESS_AUTOMATION.md) · [Solver Status](docs/SOLVER_STATUS.md) · [Releases](https://github.com/wayri/SPIKE/releases)
+**Quick Links:** [Getting Started](docs/GETTING_STARTED.md) · [Validation](VALIDATION.md) · [Solver Status](docs/SOLVER_STATUS.md) · [Roadmap](ROADMAP.md) · [Headless CLI](docs/HEADLESS_AUTOMATION.md) · [Antigravity Plugin](antigravity-plugin/spike/README.md) · [Releases](https://github.com/wayri/SPIKE/releases)
 
 SPIKE is an open-source, local-first PCB multiphysics simulation workbench built for
 **KiCad** and **ODB++** designs — covering **power integrity (PI / DC IR drop / PDN)**,
@@ -70,8 +70,25 @@ connector/harness analysis, native **`.spike` v3** packages, a **headless CLI**,
 > and firmware review remains pending.** It is not a qualified, safety-assured,
 > or production engineering release. Publication does not qualify any method,
 > model, package, or result. Read the [release notes](RELEASE_NOTES.md),
-> [solver evidence](docs/SOLVER_STATUS.md), and
-> [third-party notices](THIRD_PARTY_NOTICES.md) before relying on an analysis.
+> [validation harness](VALIDATION.md), [solver status](docs/SOLVER_STATUS.md),
+> and [third-party notices](THIRD_PARTY_NOTICES.md) before relying on an analysis.
+
+## Module maturity & architecture
+
+SPIKE separates usable core workflows, separately installed external engines, and research/experimental tracks:
+
+| Tier | Modules & workflows | Boundary |
+| --- | --- | --- |
+| **Usable core (preview)** | KiCad / ODB++ import (`SpiDeR`), `.spike` v3 package verification, DC IR drop / PEEC / PDN, RLGC & Touchstone SI, Multi-Board Auto-Link, 3D viewport, headless CLI, `110`-tool stdio MCP server | Deterministic local execution; explicit diagnostics and conservation checks (`production_qualified: false`). |
+| **Opt-in external engines** | **Gmsh 5.0.0 / 4.15.2** (OCC meshing), **Elmer FEM** (steady thermal / multiphysics), **EMerge 3.0.10** (planar RF/antenna FEM), **Optycal 0.2.0** (PEC structural scattering), **ngspice**, **OpenFOAM**, **FreeCAD** | User-installed external subprocesses only; never redistributed inside SPIKE installers. |
+| **Experimental / research** | Dense 10–12L filled-plane scaling, full-board `PI01-S02` finite-contact qualification, 3D enclosure CHT/airflow, reactive RLGC endpoints | Tracked in [ROADMAP.md](ROADMAP.md) and [docs/SOLVER_STATUS.md](docs/SOLVER_STATUS.md). |
+
+### Architecture & validation
+
+- **Verification harness:** Run the local analytical thermal, PI evidence, and hybrid DC terminal conservation checks documented in [VALIDATION.md](VALIDATION.md) (`14` pytest checks / `11` subtests verified locally on `v0.5.7`).
+- **Evidence corpus:** Per-solver limits, dated validation records, and reproducible gallery scripts live in [docs/SOLVER_STATUS.md](docs/SOLVER_STATUS.md), [docs/NUMERICAL_METHOD_EVIDENCE.md](docs/NUMERICAL_METHOD_EVIDENCE.md), [docs/ANALYSIS_GALLERY.md](docs/ANALYSIS_GALLERY.md), and [docs/validation/](docs/validation/).
+- **Cross-platform CI & packages:** Desktop builds, checksums, and automated test suites run on Windows, Linux, and macOS via [GitHub Actions](https://github.com/wayri/SPIKE/actions); six manifest-verified `.spike` v3 example packages ship under [examples/packages/](examples/packages/).
+- **Planned & open work:** Speculative and in-progress tracks are maintained in [ROADMAP.md](ROADMAP.md).
 
 ## What's new in 0.5.x
 
