@@ -28,6 +28,7 @@ remains pending.
   (no copyleft binaries bundled). All new workflows carry
   `model_status: "experimental"` and `production_qualified: false`.
 - Bumped package/UI/Tauri/Cargo/Python/CMake/plugin versions to `0.5.8`.
+- **Cross-platform release artifacts:** publishes Windows x64 `.exe` installer, Linux x86_64 `.flatpak` bundle (`org.spike.integrity`), and macOS `.dmg` packages with SHA-256 checksums.
 
 ## SPIKE desktop 0.5.7 — AMOLED theme, horizon grid, bundled examples & Marketplace OOBE plugin
 
