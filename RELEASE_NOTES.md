@@ -1,5 +1,34 @@
 # SPIKE Release Notes
 
+## SPIKE desktop 0.5.8 — Full ElmerFEM Multiphysics & Gmsh 5.0.0 CAD Suite
+
+**Channel:** engineering preview (unsigned source preparation; not production
+or physics-signoff qualified). Knowledgeable human numerical and firmware review
+remains pending.
+
+- **Expanded opt-in ElmerFEM 26.2 multiphysics suite (`11` workflows):** added
+  `thermal` (with radiation and contact `heat_gap`), `transient_thermal`,
+  `elasticity` (with pressure/traction loads and `vonMises`), `modal`
+  eigenanalysis, `thermoelastic`, `electrothermal` Joule heating,
+  `electrostatics`, `magnetostatics` (with 3-component `B`), `eddy_current`,
+  `navier_stokes_cht`, and `acoustics` (Helmholtz); added P2 TET10 (`510`/`306`)
+  and `VTK_QUADRATIC_TETRA` decoding plus an opt-in `ElmerGrid.exe` MSH-to-Elmer
+  bridge.
+- **Upgraded opt-in Gmsh 5.0.0 CAD & meshing adapter:** added `pdel3d`/`hxt`/
+  Delaunay meshing, P2 TET10 output, multi-solid STEP CAD `gmsh-mesh-step`,
+  adaptive curvature and `Distance`/`Threshold` sizing, 3D
+  `extrudeBoundaryLayer`, MSH 2.2/4.2 export, and expanded mesh quality metrics.
+- **CLI, MCP & plugin integration:** added first-class `spike gmsh` and
+  `spike elmer` CLI subcommands, `< 1 MiB` bounded MCP tools
+  (`spike_gmsh_mesh_step`, `spike_elmer_multiphysics`), updated the
+  `spike-elmer-gmsh` plugin skill, and verified Thermal, PI/PDN, SI/S-parameter,
+  and EMerge EM workflows.
+- **License boundary & honesty note:** SPIKE core remains **Apache-2.0**. Gmsh,
+  Elmer FEM, and EMerge are strictly opt-in, user-installed external processes
+  (no copyleft binaries bundled). All new workflows carry
+  `model_status: "experimental"` and `production_qualified: false`.
+- Bumped package/UI/Tauri/Cargo/Python/CMake/plugin versions to `0.5.8`.
+
 ## SPIKE desktop 0.5.7 — AMOLED theme, horizon grid, bundled examples & Marketplace OOBE plugin
 
 **Channel:** engineering preview (unsigned source preparation; not production

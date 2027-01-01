@@ -70,6 +70,14 @@ def spike_runtime_root() -> Path:
     return (app_root() / "runtime" / "external").resolve()
 
 
+def external_solvers_root() -> Path | None:
+    """Return the configured SPIKE_EXTERNAL_SOLVERS_ROOT directory, if set."""
+    configured = os.environ.get("SPIKE_EXTERNAL_SOLVERS_ROOT", "").strip()
+    if configured:
+        return Path(configured).expanduser().resolve()
+    return None
+
+
 def registered_engine_path(engine_id: str) -> str:
     try:
         from .solver_state import registered_solver_path
@@ -120,6 +128,15 @@ def gmsh_runtime_candidates() -> List[dict]:
     if runtime_base.is_dir():
         for match in sorted(runtime_base.glob("gmsh*"), reverse=True):
             add("runtime_pool", match)
+    ext_root = external_solvers_root()
+    if ext_root is not None:
+        for sub in ("gmsh", "gmsh-5.0.0", "gmsh-5.0", "gmsh-4.15.2"):
+            add("env:SPIKE_EXTERNAL_SOLVERS_ROOT", ext_root / sub)
+        if ext_root.is_dir():
+            for match in sorted(ext_root.glob("gmsh*"), reverse=True):
+                add("env:SPIKE_EXTERNAL_SOLVERS_ROOT", match)
+    if os.name == "nt":
+        add("external_solvers_fallback", Path("D:/external-solvers/gmsh-5.0.0"))
     which_gmsh = shutil.which("gmsh") or shutil.which("gmsh.exe")
     if which_gmsh:
         add("path", Path(which_gmsh).resolve().parent.parent)
@@ -162,6 +179,22 @@ def elmer_runtime_candidates() -> List[Path]:
             for name in names:
                 add_path(match / name)
                 add_path(match / "bin" / name)
+    ext_root = external_solvers_root()
+    if ext_root is not None:
+        for sub in ("ElmerFEM", "elmer"):
+            for name in names:
+                add_path(ext_root / sub / name)
+                add_path(ext_root / sub / "bin" / name)
+        if ext_root.is_dir():
+            for match in sorted(ext_root.glob("[Ee]lmer*"), reverse=True):
+                for name in names:
+                    add_path(match / name)
+                    add_path(match / "bin" / name)
+    if os.name == "nt":
+        fallback = Path("D:/external-solvers/ElmerFEM")
+        for name in names:
+            add_path(fallback / name)
+            add_path(fallback / "bin" / name)
     for name in names:
         found = shutil.which(name)
         if found:
@@ -180,6 +213,7 @@ def openems_python() -> str:
 __all__ = [
     "app_root",
     "elmer_runtime_candidates",
+    "external_solvers_root",
     "gmsh_runtime_candidates",
     "openems_install_root",
     "openems_python",

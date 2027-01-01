@@ -34,6 +34,21 @@ ALGORITHM_3D_MAP = {
     "pdel3d": 11,   # Gmsh 5.0.0 default parallel Delaunay (falls back if runtime < 5.0)
 }
 
+ALLOWED_MSH_VERSIONS = (2.2, 4.1, 4.2)
+
+
+def normalize_msh_version(value: Any) -> float:
+    """Validate and normalize a Gmsh MSH format version (2.2, 4.1, or 4.2)."""
+    if isinstance(value, bool):
+        raise ValueError("msh_version must be 2.2, 4.1, or 4.2")
+    try:
+        version = round(float(value), 1)
+    except (TypeError, ValueError) as exc:
+        raise ValueError(f"Unsupported MSH version: {value!r}") from exc
+    if version not in ALLOWED_MSH_VERSIONS:
+        raise ValueError(f"Unsupported MSH version: {value!r}; expected one of {ALLOWED_MSH_VERSIONS}")
+    return version
+
 
 def _sha256(path: Path) -> str:
     h = hashlib.sha256()
@@ -146,9 +161,10 @@ def build_gmsh5_options(
     h_min_m: float = 1e-4,
     h_max_m: float = 1e-2,
     threads: int = 4,
-    msh_version: float | None = None,
+    msh_version: float | str | None = None,
     binary: bool = True,
     hybrid_hex_dominant: bool = False,
+    mesh_size_from_curvature: int | None = None,
 ) -> dict[str, Any]:
     """Build deterministic Gmsh options defaulting to pdel3d + MSH 4.2 when 5.0.0 is active."""
     if algorithm_3d is None or msh_version is None:
@@ -161,25 +177,33 @@ def build_gmsh5_options(
         algorithm_3d = "rtree3d"
     if algorithm_3d not in ALGORITHM_3D_MAP:
         raise ValueError(f"Unsupported 3D algorithm: {algorithm_3d!r}")
-    if element_order not in (1, 2):
+    if isinstance(element_order, bool) or element_order not in (1, 2):
         raise ValueError("element_order must be 1 or 2")
-    if threads < 1:
+    if isinstance(threads, bool) or threads < 1:
         raise ValueError("threads must be >= 1")
+    normalized_msh = normalize_msh_version(msh_version)
+    if float(h_min_m) <= 0 or float(h_max_m) < float(h_min_m):
+        raise ValueError("Expected 0 < h_min_m <= h_max_m")
 
     h_curv = h_max_m
     if sagitta_tol_m is not None and reference_curvature_inv_m is not None:
         raise ValueError("curvature-deviation sizing requires an external sizing provider")
 
-    return {
+    options: dict[str, Any] = {
         "General.NumThreads": int(threads),
         "General.Terminal": 0,
         "Mesh.Algorithm3D": ALGORITHM_3D_MAP[algorithm_3d],
         "Mesh.ElementOrder": int(element_order),
         "Mesh.MeshSizeMin": float(h_min_m),
         "Mesh.MeshSizeMax": float(h_curv),
-        "Mesh.MshFileVersion": float(msh_version),
+        "Mesh.MshFileVersion": normalized_msh,
         "Mesh.Binary": 1 if binary else 0,
         "Mesh.SaveAll": 0,
         "Mesh.SaveElementTagType": 1,
         "hybrid_hex_dominant": bool(hybrid_hex_dominant),
     }
+    if mesh_size_from_curvature is not None:
+        if isinstance(mesh_size_from_curvature, bool) or int(mesh_size_from_curvature) < 0:
+            raise ValueError("mesh_size_from_curvature must be a non-negative integer")
+        options["Mesh.MeshSizeFromCurvature"] = int(mesh_size_from_curvature)
+    return options

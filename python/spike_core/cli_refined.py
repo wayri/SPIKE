@@ -67,8 +67,63 @@ EXTERNAL_ENGINES: tuple[dict[str, Any], ...] = (
 )
 
 ENGINE_BY_ID: dict[str, dict[str, Any]] = {entry["id"]: entry for entry in EXTERNAL_ENGINES}
+ELMER_PHYSICS_MODES: tuple[str, ...] = (
+    "thermal",
+    "transient_thermal",
+    "elasticity",
+    "modal",
+    "thermoelastic",
+    "electrothermal",
+    "electrostatics",
+    "magnetostatics",
+    "eddy_current",
+    "navier_stokes_cht",
+    "acoustics",
+)
+ELMER_PHYSICS_DESCRIPTIONS: dict[str, str] = {
+    "thermal": "Steady-state heat conduction with volumetric sources and Robin convection.",
+    "transient_thermal": "Time-dependent heat conduction (requires extended transient SIF compiler).",
+    "elasticity": "Linear static structural mechanics.",
+    "modal": "Eigenmode / natural frequency structural analysis (requires extended modal SIF compiler).",
+    "thermoelastic": "One-way or coupled thermal-stress structural analysis.",
+    "electrothermal": "Coupled Joule heating and thermal conduction (requires extended electrothermal SIF compiler).",
+    "electrostatics": "Electrostatic scalar potential and electric field analysis.",
+    "magnetostatics": "Magnetostatic vector/scalar potential and magnetic flux analysis.",
+    "eddy_current": "Harmonic eddy-current / induction heating analysis (requires extended eddy-current SIF compiler).",
+    "navier_stokes_cht": "Conjugate heat transfer / Navier-Stokes flow coupling (requires extended CHT SIF compiler).",
+    "acoustics": "Helmholtz / acoustic wave analysis (requires extended acoustics SIF compiler).",
+}
 QUICK_COMMANDS = frozenset({"quick-pi", "quick-therm", "quick-emerge", "quick-si", "quick-trace-z0", "quick-multiboard"})
-REFINED_COMMANDS = frozenset({"package", "engine", "antenna", "thermal-elmer", "batch"}) | QUICK_COMMANDS
+REFINED_COMMANDS = frozenset({"package", "engine", "antenna", "gmsh", "elmer", "thermal-elmer", "batch"}) | QUICK_COMMANDS
+
+
+def elmer_physics_catalog() -> dict[str, Any]:
+    """Return all 11 ElmerFEM physics modes annotated with live adapter compilation support."""
+    try:
+        from python.spike_core.elmer.thermal_case import SUPPORTED_PHYSICS as adapter_supported
+    except ImportError:
+        adapter_supported = ("thermal", "elasticity", "electrostatics", "magnetostatics", "thermoelastic")
+    supported_set = frozenset(adapter_supported)
+    modes = [
+        {
+            "physics": mode,
+            "description": ELMER_PHYSICS_DESCRIPTIONS[mode],
+            "adapter_implemented": mode in supported_set,
+            "model_status": "experimental" if mode in supported_set else "unsupported",
+            "production_qualified": False,
+        }
+        for mode in ELMER_PHYSICS_MODES
+    ]
+    return {
+        "contract": "spike/elmer-physics-catalog/v1",
+        "extension_id": "spike.elmer-suite",
+        "mode_count": len(modes),
+        "adapter_supported_physics": list(adapter_supported),
+        "modes": modes,
+        "opt_in_required": True,
+        "model_status": "experimental",
+        "production_qualified": False,
+    }
 
 
 def _load_package_io() -> Any:
@@ -221,7 +276,31 @@ def register_refined_subparsers(subparsers: argparse._SubParsersAction[Any]) -> 
         ap.add_argument("--out-spike", type=Path, default=None)
         ap.add_argument("--spike-profile", choices=("portable_project", "result_bundle"), default="portable_project")
 
-    # 4. thermal-elmer
+    # 4. gmsh
+    gm = subparsers.add_parser("gmsh", help="Probe or run opt-in Gmsh 5.0.0 PCB, STEP, and assembly meshing workflows.")
+    gm.add_argument("--action", choices=("probe", "prepare-pcb", "mesh-pcb", "mesh-step", "mesh-assembly"), default="probe")
+    gm.add_argument("--input", type=Path, default=None, help="Input JSON request or STEP geometry path.")
+    gm.add_argument("--order", type=int, choices=(1, 2), default=1, help="Tetrahedral element order (1=TET4, 2=TET10).")
+    gm.add_argument("--algo", choices=("delaunay", "hxt", "pdel3d"), default="pdel3d", help="3D meshing algorithm.")
+    gm.add_argument("--export-msh", type=Path, default=None, help="Optional .msh export path.")
+    gm.add_argument("--out-spike", type=Path, default=None)
+    gm.add_argument("--spike-profile", choices=("portable_project", "result_bundle"), default="portable_project")
+
+    # 5. elmer (first-class) + legacy thermal-elmer alias
+    el = subparsers.add_parser("elmer", help="Probe, list physics modes, prepare, or run opt-in Elmer FEM studies.")
+    el.add_argument(
+        "--action",
+        choices=("probe", "list-physics", "thermal-prepare", "thermal-run", "multiphysics-prepare", "multiphysics-run"),
+        default="probe",
+    )
+    el.add_argument("--input", type=Path, default=None, help="Input JSON case/study request.")
+    el.add_argument("--opt-in", action="store_true", help="Explicitly opt in to executing external ElmerSolver.")
+    el.add_argument("--expected-executable-sha256", default="", help="Required 64-hex SHA-256 pin for run actions.")
+    el.add_argument("--timeout-seconds", type=int, default=60)
+    el.add_argument("--out-spike", type=Path, default=None)
+    el.add_argument("--spike-profile", choices=("portable_project", "result_bundle"), default="portable_project")
+
+    # 5b. thermal-elmer (legacy alias kept intact)
     te = subparsers.add_parser("thermal-elmer", help="Probe, prepare, or run opt-in Elmer FEM thermal studies.")
     te.add_argument("--action", choices=("probe", "prepare", "run"), default="probe")
     te.add_argument("--request", type=Path, default=None)
@@ -303,6 +382,106 @@ def dispatch_refined(args: argparse.Namespace, *, repo_root: Path | None = None)
             out["spike_package"] = pkg_io.maybe_write_cli_spike_package(
                 args,
                 name=f"{args.antenna_engine}-{args.action}",
+                design=req["design"],
+                results={"contract": "spike/results-index/v1", "latest_result": out},
+            )
+        return out, 0
+
+    if cmd == "gmsh":
+        action = args.action
+        if action == "probe":
+            return _invoke_engine_action("spike.gmsh-suite", "gmsh-probe", None, repo_root=repo_root), 0
+        if args.input is None:
+            raise ValueError(f"gmsh --action {action} requires --input <json|step>.")
+        if action == "mesh-step":
+            input_path = args.input.resolve()
+            if input_path.suffix.lower() == ".json":
+                req = _read_json_object(input_path)
+            else:
+                req = {"step_path": str(input_path)}
+            mesh_opts = dict(req.get("mesh_options") or {})
+            mesh_opts.setdefault("order", int(args.order))
+            mesh_opts.setdefault("algo", str(args.algo))
+            if args.export_msh is not None:
+                mesh_opts["export_msh_path"] = str(args.export_msh.resolve())
+            req["mesh_options"] = mesh_opts
+            root = _repo_root(repo_root)
+            registry = _extension_registry(root)
+            try:
+                envelope = registry.invoke("spike.gmsh-suite", "gmsh-mesh-step", {"parameters": {"request": req}})
+                return {
+                    "contract": "spike/cli-engine-result/v1",
+                    "extension_id": "spike.gmsh-suite",
+                    "contribution_id": "gmsh-mesh-step",
+                    "envelope": envelope,
+                    "solved": False,
+                    "model_status": "experimental",
+                    "production_qualified": False,
+                }, 0
+            except Exception as exc:
+                return {
+                    "contract": "spike/cli-engine-result/v1",
+                    "extension_id": "spike.gmsh-suite",
+                    "contribution_id": "gmsh-mesh-step",
+                    "status": "unsupported",
+                    "model_status": "unsupported",
+                    "solved": False,
+                    "production_qualified": False,
+                    "request_summary": {
+                        "order": mesh_opts["order"],
+                        "algo": mesh_opts["algo"],
+                        "export_msh_path": mesh_opts.get("export_msh_path", ""),
+                    },
+                    "reason": f"gmsh-mesh-step is not yet registered in spike.gmsh-suite: {exc}",
+                }, 0
+        req = _read_json_object(args.input)
+        mesh_opts = dict(req.get("mesh_options") or {})
+        mesh_opts.setdefault("order", int(args.order))
+        mesh_opts.setdefault("algo", str(args.algo))
+        if args.export_msh is not None:
+            mesh_opts["export_msh_path"] = str(args.export_msh.resolve())
+        req["mesh_options"] = mesh_opts
+        contrib = f"gmsh-{action}"
+        out = _invoke_engine_action("spike.gmsh-suite", contrib, req, repo_root=repo_root)
+        if getattr(args, "out_spike", None) and isinstance(req.get("design"), dict):
+            out["spike_package"] = pkg_io.maybe_write_cli_spike_package(
+                args,
+                name=f"gmsh-{action}",
+                design=req["design"],
+                results={"contract": "spike/results-index/v1", "latest_result": out},
+            )
+        return out, 0
+
+    if cmd == "elmer":
+        action = args.action
+        if action == "list-physics":
+            return elmer_physics_catalog(), 0
+        if action == "probe":
+            return _invoke_engine_action("spike.elmer-suite", "elmer-probe", None, repo_root=repo_root), 0
+        if args.input is None:
+            raise ValueError(f"elmer --action {action} requires --input <json>.")
+        req = _read_json_object(args.input)
+        contrib = f"elmer-{action}"
+        params: dict[str, Any] = {"request": req}
+        if action.endswith("-run"):
+            params["opt_in"] = bool(args.opt_in)
+            params["expected_executable_sha256"] = str(args.expected_executable_sha256 or "")
+            params["timeout_seconds"] = int(args.timeout_seconds)
+        root = _repo_root(repo_root)
+        registry = _extension_registry(root)
+        envelope = registry.invoke("spike.elmer-suite", contrib, {"parameters": params})
+        out = {
+            "contract": "spike/cli-engine-result/v1",
+            "extension_id": "spike.elmer-suite",
+            "contribution_id": contrib,
+            "envelope": envelope,
+            "model_status": "experimental",
+            "production_qualified": False,
+        }
+        if getattr(args, "out_spike", None) and isinstance(req.get("design"), dict):
+            out["spike_package"] = pkg_io.maybe_write_cli_spike_package(
+                args,
+                name=f"elmer-{action}",
                 design=req["design"],
                 results={"contract": "spike/results-index/v1", "latest_result": out},
             )

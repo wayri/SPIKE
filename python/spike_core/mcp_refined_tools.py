@@ -15,7 +15,31 @@ import sys
 from typing import Any, Mapping
 from urllib.parse import unquote
 
-from .cli_refined import EXTERNAL_ENGINES, ENGINE_BY_ID, probe_external_engines
+from .cli_refined import (
+    ENGINE_BY_ID,
+    EXTERNAL_ENGINES,
+    probe_external_engines,
+)
+from .mcp_elmer_gmsh_tools import (
+    MAX_MCP_RESULT_BYTES,
+    _bound_mcp_payload,
+    elmer_gmsh_tool_descriptors,
+    handle_elmer_gmsh_tool,
+)
+try:
+    from .librarian_mcp import handle_librarian_tool, librarian_tool_descriptors
+except ModuleNotFoundError:
+    def librarian_tool_descriptors() -> list[dict[str, Any]]:
+        return []
+
+    def handle_librarian_tool(
+        name: str,
+        arguments: Mapping[str, Any],
+        *,
+        repo_root: Path,
+        allowed_roots: tuple[Path, ...],
+    ) -> dict[str, Any] | None:
+        return None
 
 PACKAGE_URI_PREFIX = "spike://package/"
 ENGINES_URI = "spike://engines"
@@ -194,52 +218,7 @@ def refined_tool_descriptors() -> list[dict[str, Any]]:
             },
             "annotations": {"readOnlyHint": True, "destructiveHint": False, "openWorldHint": False},
         },
-        {
-            "name": "spike_gmsh_probe",
-            "title": "SPIKE Probe Gmsh 5.0.0 Runtime",
-            "description": "Probe the opt-in Gmsh 5.0.0 (or legacy 4.15.2) isolated mesher extension.",
-            "inputSchema": {"type": "object", "properties": {}, "additionalProperties": False},
-            "annotations": {"readOnlyHint": True, "destructiveHint": False, "openWorldHint": False},
-        },
-        {
-            "name": "spike_gmsh_mesh_pcb",
-            "title": "SPIKE Gmsh PCB Volume Mesh",
-            "description": "Invoke spike.gmsh-suite (`gmsh-prepare-pcb`, `gmsh-mesh-pcb`, or `gmsh-mesh-assembly`). Geometry generation never marks a solve valid.",
-            "inputSchema": {
-                "type": "object",
-                "properties": {
-                    "operation": {"type": "string", "enum": ["gmsh-prepare-pcb", "gmsh-mesh-pcb", "gmsh-mesh-assembly"], "default": "gmsh-prepare-pcb"},
-                    "parameters": {"type": "object"},
-                    **out_spike_props,
-                },
-                "required": ["parameters"],
-                "additionalProperties": False,
-            },
-            "annotations": {"readOnlyHint": False, "destructiveHint": False, "openWorldHint": False},
-        },
-        {
-            "name": "spike_elmer_probe",
-            "title": "SPIKE Probe Elmer FEM Runtime",
-            "description": "Probe the opt-in Elmer FEM extension availability.",
-            "inputSchema": {"type": "object", "properties": {}, "additionalProperties": False},
-            "annotations": {"readOnlyHint": True, "destructiveHint": False, "openWorldHint": False},
-        },
-        {
-            "name": "spike_elmer_thermal",
-            "title": "SPIKE Elmer FEM Thermal Study",
-            "description": "Prepare or run an opt-in Elmer FEM steady thermal or multiphysics study via spike.elmer-suite.",
-            "inputSchema": {
-                "type": "object",
-                "properties": {
-                    "operation": {"type": "string", "enum": ["elmer-thermal-prepare", "elmer-thermal-run", "elmer-multiphysics-prepare", "elmer-multiphysics-run"], "default": "elmer-thermal-prepare"},
-                    "parameters": {"type": "object"},
-                    **out_spike_props,
-                },
-                "required": ["parameters"],
-                "additionalProperties": False,
-            },
-            "annotations": {"readOnlyHint": False, "destructiveHint": False, "openWorldHint": False},
-        },
+        *elmer_gmsh_tool_descriptors(out_spike_props),
         {
             "name": "spike_emerge_probe",
             "title": "SPIKE Probe EMerge 3.0.10 Runtime",
@@ -409,6 +388,7 @@ def refined_tool_descriptors() -> list[dict[str, Any]]:
             },
             "annotations": {"readOnlyHint": False, "destructiveHint": False, "openWorldHint": False},
         },
+        *librarian_tool_descriptors(),
     ]
 
 
@@ -425,6 +405,9 @@ def handle_refined_tool(
     """Execute one refined tool; returns ``None`` if ``name`` is not a refined tool."""
     if name not in REFINED_TOOL_NAMES:
         return None
+    lib_res = handle_librarian_tool(name, arguments, repo_root=repo_root, allowed_roots=allowed_roots)
+    if lib_res is not None:
+        return lib_res
     pkg_io = _load_package_io()
     args = dict(arguments)
     _guard_out_spike(args, allowed_roots)
@@ -461,9 +444,19 @@ def handle_refined_tool(
     if name == "spike_engine_probe":
         return probe_external_engines(str(args.get("engine", "all")), repo_root=repo_root)
 
+    em_gm_res = handle_elmer_gmsh_tool(
+        name,
+        args,
+        repo_root=repo_root,
+        allowed_roots=allowed_roots,
+        pkg_io=pkg_io,
+        guard_read_path=_guard_read_path,
+        ext_registry=_ext_registry,
+    )
+    if em_gm_res is not None:
+        return em_gm_res
+
     probe_map = {
-        "spike_gmsh_probe": "gmsh",
-        "spike_elmer_probe": "elmer",
         "spike_emerge_probe": "emerge",
         "spike_optycal_probe": "optycal",
     }
@@ -471,8 +464,6 @@ def handle_refined_tool(
         return probe_external_engines(probe_map[name], repo_root=repo_root)
 
     ext_dispatch = {
-        "spike_gmsh_mesh_pcb": ("spike.gmsh-suite", "gmsh-prepare-pcb"),
-        "spike_elmer_thermal": ("spike.elmer-suite", "elmer-thermal-prepare"),
         "spike_emerge_antenna": ("spike.emerge-suite", "emerge-preview"),
         "spike_optycal_radiation": ("spike.optycal-suite", "optycal-preview"),
     }

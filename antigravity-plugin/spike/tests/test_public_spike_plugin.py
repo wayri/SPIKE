@@ -48,7 +48,7 @@ class PublicSpikePluginTests(unittest.TestCase):
         self.assertEqual(set(manifest) - allowed, set())
         self.assertEqual(manifest.get("$schema"), "https://antigravity.google/schemas/v1/plugin.json")
         self.assertEqual(manifest["name"], "spike")
-        self.assertEqual(manifest["version"], "0.5.7")
+        self.assertEqual(manifest["version"], "0.5.8")
         self.assertEqual(len(manifest["suggestedPrompts"]), 3)
         self.assertTrue((PLUGIN_ROOT / manifest["logo"]).is_file())
         rules_text = (PLUGIN_ROOT / "rules" / "AGENTS.md").read_text(encoding="utf-8")
@@ -60,6 +60,7 @@ class PublicSpikePluginTests(unittest.TestCase):
             "spike-cli-and-packages",
             "spike-elmer-gmsh",
             "spike-emerge-optycal",
+            "spike-librarian-manager",
             "spike-multiboard-autolink",
             "spike-pcb-pi-si",
             "spike-quick-suite",
@@ -93,6 +94,9 @@ class PublicSpikePluginTests(unittest.TestCase):
             "spike_emerge_probe", "spike_emerge_antenna",
             "spike_optycal_probe", "spike_optycal_radiation",
             "spike_multiboard_autolink_discover", "spike_multiboard_autolink_solve",
+            "spike_librarian_audit", "spike_librarian_search", "spike_librarian_derive",
+            "spike_librarian_stage", "spike_librarian_admit",
+            "spike_librarian_bom_gaps", "spike_librarian_import_s2p", "spike_librarian_scan_kicad",
             "spike_open_inspector", "spike_app_list_packages", "spike_app_inspect_package", "spike_app_probe_engines",
         ):
             self.assertIn(req, names)
