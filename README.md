@@ -7,7 +7,7 @@
 <p align="center"><strong>Local-first PCB multiphysics from single board to coupled multi-board assembly: PI, SI, thermal, EM/RF, antennas, meshing, CLI, and MCP.</strong></p>
 
 <p align="center">
-  <a href="https://github.com/wayri/SPIKE/releases/tag/v0.5.7"><img height="32" alt="Release 0.5.7" src="https://img.shields.io/badge/release-0.5.7-16a6a1?style=for-the-badge"></a>
+  <a href="https://github.com/wayri/SPIKE/releases/tag/v0.5.8"><img height="32" alt="Release 0.5.8" src="https://img.shields.io/badge/release-0.5.8-16a6a1?style=for-the-badge"></a>
   <a href="https://github.com/wayri/SPIKE/actions"><img height="32" alt="Cross-platform CI" src="https://img.shields.io/badge/CI-Windows_Linux_macOS-238636?style=for-the-badge"></a>
   <a href="https://github.com/wayri/SPIKE/releases"><img height="32" alt="GitHub release asset downloads" src="https://img.shields.io/github/downloads/wayri/SPIKE/total?style=for-the-badge&amp;label=release%20downloads&amp;color=16a6a1"></a>
   <a href="https://discord.gg/UCmeR9ypzQ"><img height="32" alt="Discord community" src="https://img.shields.io/badge/community-Discord-5865F2?style=for-the-badge&amp;logo=discord&amp;logoColor=white"></a>
@@ -16,9 +16,9 @@
 
 <p align="center">
   <img alt="KiCad and ODB++ import" src="https://img.shields.io/badge/ECAD-KiCad_%7C_ODB%2B%2B-314CB0?style=flat-square">
-  <img alt="Model Context Protocol server" src="https://img.shields.io/badge/MCP-110_tools_(stdio)-0f766e?style=flat-square">
+  <img alt="Model Context Protocol server" src="https://img.shields.io/badge/MCP-120_tools_(stdio)-0f766e?style=flat-square">
   <img alt="Native project format" src="https://img.shields.io/badge/project_format-.spike_v3-334155?style=flat-square">
-  <img alt="Optional external engines" src="https://img.shields.io/badge/engines-Gmsh_5_%7C_Elmer_%7C_EMerge_3_%7C_Optycal-64748b?style=flat-square">
+  <img alt="Optional external engines" src="https://img.shields.io/badge/engines-Gmsh_5.0.0_%7C_Elmer_26.2_%7C_EMerge_3_%7C_Optycal-64748b?style=flat-square">
 </p>
 
 **Quick Links:** [Getting Started](docs/GETTING_STARTED.md) · [Validation](VALIDATION.md) · [Solver Status](docs/SOLVER_STATUS.md) · [Roadmap](ROADMAP.md) · [Headless CLI](docs/HEADLESS_AUTOMATION.md) · [Antigravity Plugin](antigravity-plugin/spike/README.md) · [Releases](https://github.com/wayri/SPIKE/releases)
@@ -27,9 +27,9 @@ SPIKE is an open-source, local-first PCB multiphysics simulation workbench built
 **KiCad** and **ODB++** designs — covering **power integrity (PI / DC IR drop / PDN)**,
 **signal integrity (SI / S-parameters / crosstalk / TDR)**, **thermal and airflow cooling**,
 **antenna & RF simulation** with **EMerge 3.0** and **Optycal** structural interference,
-**Gmsh 5.0.0** tetrahedral meshing, **Elmer FEM** multiphysics, **multi-board Auto-Link**
-connector/harness analysis, native **`.spike` v3** packages, a **headless CLI**, and a
-**Model Context Protocol (MCP)** server.
+**Gmsh 5.0.0** CAD/PCB tetrahedral meshing, **Elmer FEM 26.2** 11-physics multiphysics,
+**multi-board Auto-Link** connector/harness analysis, native **`.spike` v3** packages,
+a **headless CLI**, and a **Model Context Protocol (MCP)** server.
 
 <table>
   <tr>
@@ -66,7 +66,7 @@ connector/harness analysis, native **`.spike` v3** packages, a **headless CLI**,
 <p align="center"><sub>Actual local Chromium UI captures with no solver executed during capture (see <a href="app/public/help/v055/manifest.json">capture manifest</a>).</sub></p>
 
 > [!WARNING]
-> **0.5.7 is an experimental engineering preview. Knowledgeable human numerical
+> **0.5.8 is an experimental engineering preview. Knowledgeable human numerical
 > and firmware review remains pending.** It is not a qualified, safety-assured,
 > or production engineering release. Publication does not qualify any method,
 > model, package, or result. Read the [release notes](RELEASE_NOTES.md),
@@ -79,8 +79,8 @@ SPIKE separates usable core workflows, separately installed external engines, an
 
 | Tier | Modules & workflows | Boundary |
 | --- | --- | --- |
-| **Usable core (preview)** | KiCad / ODB++ import (`SpiDeR`), `.spike` v3 package verification, DC IR drop / PEEC / PDN, RLGC & Touchstone SI, Multi-Board Auto-Link, 3D viewport, headless CLI, `110`-tool stdio MCP server | Deterministic local execution; explicit diagnostics and conservation checks (`production_qualified: false`). |
-| **Opt-in external engines** | **Gmsh 5.0.0 / 4.15.2** (OCC meshing), **Elmer FEM** (steady thermal / multiphysics), **EMerge 3.0.10** (planar RF/antenna FEM), **Optycal 0.2.0** (PEC structural scattering), **ngspice**, **OpenFOAM**, **FreeCAD** | User-installed external subprocesses only; never redistributed inside SPIKE installers. |
+| **Usable core (preview)** | KiCad / ODB++ import (`SpiDeR`), `.spike` v3 package verification, DC IR drop / PEEC / PDN, RLGC & Touchstone SI, Multi-Board Auto-Link, 3D viewport, headless CLI, `120`-tool stdio MCP server | Deterministic local execution; explicit diagnostics and conservation checks (`production_qualified: false`). |
+| **Opt-in external engines** | **Gmsh 5.0.0 / 4.15.2** (OCC PCB & multi-solid STEP meshing, `pdel3d`/`hxt`, P2 TET10, 3D boundary layers, MSH 2.2/4.2), **Elmer FEM 26.2** (11-physics multiphysics + P2 TET10 + `ElmerGrid.exe` bridge), **EMerge 3.0.10** (planar RF/antenna FEM), **Optycal 0.2.0** (PEC structural scattering), **ngspice**, **OpenFOAM**, **FreeCAD** | User-installed external subprocesses only; never redistributed inside SPIKE installers. |
 | **Experimental / research** | Dense 10–12L filled-plane scaling, full-board `PI01-S02` finite-contact qualification, 3D enclosure CHT/airflow, reactive RLGC endpoints | Tracked in [ROADMAP.md](ROADMAP.md) and [docs/SOLVER_STATUS.md](docs/SOLVER_STATUS.md). |
 
 ### Architecture & validation
@@ -94,12 +94,14 @@ SPIKE separates usable core workflows, separately installed external engines, an
 
 Granular per-patch release history lives in [RELEASE_NOTES.md](RELEASE_NOTES.md). Major capabilities and refinements across the `0.5.x` line:
 
-- **Elmer FEM & Gmsh 5.0.0 opt-in multiphysics:** SHA-256-pinned external `ElmerSolver` adapter (steady thermal, linear elasticity, electrostatics, magnetostatics, SIF/VTU, `Density` + `q / rho` volumetric heat-source fix) backed by `vtu_field_bridge`, `field_artifact_v2`, and dual-profile **Gmsh 5.0.0 / 4.15.2** OCC meshing (`pdel3d`, `rtree3d`, MSH 4.2, offline `gmsh-probe-v2`).
+- **v0.5.8 — Opt-in ElmerFEM 26.2 11-physics multiphysics suite:** SHA-256-pinned external `ElmerSolver` adapter supporting `thermal` (with radiation and contact `heat_gap`), `transient_thermal`, `elasticity` (with pressure/traction loads and `vonMises`), `modal` eigenanalysis, `thermoelastic`, `electrothermal` Joule heating, `electrostatics`, `magnetostatics` (`B`), `eddy_current`, `navier_stokes_cht`, and `acoustics` (Helmholtz), plus P2 TET10 (`510`/`306`) and `VTK_QUADRATIC_TETRA` decoding, an opt-in `ElmerGrid.exe` MSH-to-Elmer bridge, `vtu_field_bridge`, and `field_artifact_v2` (all workflows tagged `model_status: "experimental"`, `production_qualified: false`).
+- **v0.5.8 — Opt-in Gmsh 5.0.0 CAD & PCB meshing suite:** dual-profile **Gmsh 5.0.0 / 4.15.2** OCC meshing (`pdel3d`/`hxt`/Delaunay, `rtree3d`), multi-solid STEP CAD meshing (`gmsh-mesh-step`), P2 TET10 elements, adaptive curvature & `Distance`/`Threshold` sizing, 3D boundary layers (`extrudeBoundaryLayer`), MSH 2.2/4.2 export, mesh quality metrics, and offline `gmsh-probe-v2`.
+- **v0.5.8 — `spike gmsh` / `spike elmer` CLI & bounded MCP tools:** added first-class `spike gmsh` and `spike elmer` CLI subcommands, `< 1 MiB` bounded MCP tools (`spike_gmsh_mesh_step`, `spike_elmer_multiphysics`), and updated the `spike-elmer-gmsh` Antigravity plugin skill.
 - **EMerge 3.0 & Optycal 0.2.0 structural interference:** updated `emerge_suite` (`emerge.read.FileBasedPCB` + fallback, Windows `python3.dll` handling, Gerber import UI, `EMergeExamples` gallery, `EMPrincipalPolarPlot`) and `optycal_suite` for one-way PEC STEP structural scattering.
 - **Upgraded 3D viewport & UI polish:** `ViewportVizController`, `elmerMultiFieldScene`, `fieldAppearanceControls` (CAD-over-field + 6-plane/box clipping), `ScientificColorbar`, `ViewportHudPill`, `commandHistory` / `commandRegistry`, `SelectSearchLayer.css` dropdown fix, and expanded Apache-2.0 icon set (`226` exports).
 - **Multi-board Auto-Link & connector/harness workflow:** deterministic `multiboard_autolink` discovery, pin/net relation builder, CLI (`multiboard-autolink`, `multiboard-link`, `multiboard-pi-si`), MCP tools, and one-click **Auto-Link Boards** / batch Apply UI (`AssemblyConnectorLinks`, `ConnectorGraphEditor`).
 - **Native `.spike` v3 packages & curated public benchmarks:** `spike_package_io` round-trip verification and `6` directly desktop-openable `.spike` v3 archives under [examples/packages/](examples/packages/) covering mezzanine/harness PI+SI, Balanis patch, patch-on-mast interference, USB-PD buck thermal/PI, and ESP32 airflow/thermal.
-- **Public SPIKE Antigravity Plugin, refined CLI/MCP & Quick Suite matrix:** bundled Apache-2.0 [antigravity-plugin/spike/](antigravity-plugin/spike/README.md) with an offline `458 kB` inspector (`ui://spike/inspector.html`), `6` skills, `4` guided MCP prompts, `110` allowlisted MCP stdio tools (`89` core + `21` refined), refined CLI subcommands (`package`, `engine`, `antenna`, `thermal-elmer`, `batch`, `quick-*`), and the [WayriCAD Quick Suite capability matrix](docs/WAYRICAD_QUICK_SUITE_CAPABILITY_MATRIX.md).
+- **Public SPIKE Antigravity Plugin, refined CLI/MCP & Quick Suite matrix:** bundled Apache-2.0 [antigravity-plugin/spike/](antigravity-plugin/spike/README.md) with an offline `458 kB` inspector (`ui://spike/inspector.html`), `6` skills, `4` guided MCP prompts, `120` allowlisted MCP stdio tools (`89` core + `31` refined), refined CLI subcommands (`package`, `engine`, `antenna`, `gmsh`, `elmer`, `thermal-elmer`, `batch`, `quick-*`), and the [WayriCAD Quick Suite capability matrix](docs/WAYRICAD_QUICK_SUITE_CAPABILITY_MATRIX.md).
 - **Filled-GND-plane DC IR & SI scaling improvements:** exact connected-region cell aggregation (`filled_cell_regions.py`), spatial-indexed active-edge clipping (`query_indexed_edges`), and coalesced track-endpoint splits (`track_junctions.py`) verified on real ZSWatch Dock/Watch and ESP32-ETH-IND boards to `~1e-17` residual *(dense 10–12L `67k`-pt planes remain an active optimization target)*.
 - **AMOLED true-black theme, infinite horizon grid & bundled examples launcher:** true-black AMOLED workspace/table polish, infinite horizon viewport grid (`infiniteHorizonGrid.ts`), flush resizable `FocusToolDeck` panel, and bundled `.spike` v3 showcase launcher (`BundledExamplesPanel.tsx` + `examples/packages` packaged in desktop builds).
 - **Getting Started & Marketplace-ready Antigravity plugin:** added [docs/GETTING_STARTED.md](docs/GETTING_STARTED.md), `$schema`-validated `antigravity-plugin/spike/plugin.json`, pure-stdlib auto-discovery launcher (`spike_runtime_discovery.py`) delegating to frozen `spike-worker --public-mcp` (`public_mcp_bridge.py`), and frozen `SPIKE_HOME` source-root resolution for Gmsh.
@@ -109,25 +111,25 @@ Granular per-patch release history lives in [RELEASE_NOTES.md](RELEASE_NOTES.md)
 
 | Start here | Explore | Reference | Participate |
 | --- | --- | --- | --- |
-| [Download v0.5.7](#download-v057) | [Interface](#current-ui-and-navigation) | [Capabilities](#pcb-analysis-capabilities) | [Report an issue](https://github.com/wayri/SPIKE/issues) |
+| [Download v0.5.8](#download-v058) | [Interface](#current-ui-and-navigation) | [Capabilities](#pcb-analysis-capabilities) | [Report an issue](https://github.com/wayri/SPIKE/issues) |
 | [First workflow](#start-a-study) | [Analysis gallery](#analysis-gallery) | [Solver modules](#solver-modules-and-the-solver-suite) | [Contribute](CONTRIBUTING.md) |
 | [ESP32 walkthrough](docs/ESP32_QUICKSTART.md) | [`.spike` examples & benchmarks](#runnable-spike-v3-examples-and-public-benchmarks) | [CLI and MCP](#cli-mcp-and-documentation) | [Discord](https://discord.gg/UCmeR9ypzQ) |
 | [Release notes](RELEASE_NOTES.md) | [Headroom and limits](#part-limits-and-operating-headroom) | [Extensions](#extensions) | [License](#license) |
 
-## Download v0.5.7
+## Download v0.5.8
 
 Download the experimental preview package for your platform from
-[SPIKE releases](https://github.com/wayri/SPIKE/releases/tag/v0.5.7) and verify
+[SPIKE releases](https://github.com/wayri/SPIKE/releases/tag/v0.5.8) and verify
 its adjacent `.sha256` checksum. *(Verify the latest workflow run in [Actions](https://github.com/wayri/SPIKE/actions/workflows/release.yml) for publication status.)* Asset availability and CI
 success are packaging evidence, not numerical qualification or supported-platform
 acceptance.
 
 | Platform | Experimental package | SHA-256 |
 | --- | --- | --- |
-| Windows x64 | [**Download EXE**](https://github.com/wayri/SPIKE/releases/download/v0.5.7/SPIKE_0.5.7_x64-setup.exe) | [checksum](https://github.com/wayri/SPIKE/releases/download/v0.5.7/SPIKE_0.5.7_x64-setup.exe.sha256) |
-| Linux x86_64 | [**Download Flatpak**](https://github.com/wayri/SPIKE/releases/download/v0.5.7/SPIKE_0.5.7_linux-x86_64_EXPERIMENTAL.flatpak) | [checksum](https://github.com/wayri/SPIKE/releases/download/v0.5.7/SPIKE_0.5.7_linux-x86_64_EXPERIMENTAL.flatpak.sha256) |
-| macOS Apple silicon | [**Download DMG**](https://github.com/wayri/SPIKE/releases/download/v0.5.7/SPIKE_0.5.7_macos-arm64_EXPERIMENTAL.dmg) | [checksum](https://github.com/wayri/SPIKE/releases/download/v0.5.7/SPIKE_0.5.7_macos-arm64_EXPERIMENTAL.dmg.sha256) |
-| macOS Intel | [**Download DMG**](https://github.com/wayri/SPIKE/releases/download/v0.5.7/SPIKE_0.5.7_macos-x86_64_EXPERIMENTAL.dmg) | [checksum](https://github.com/wayri/SPIKE/releases/download/v0.5.7/SPIKE_0.5.7_macos-x86_64_EXPERIMENTAL.dmg.sha256) |
+| Windows x64 | [**Download EXE**](https://github.com/wayri/SPIKE/releases/download/v0.5.8/SPIKE_0.5.8_x64-setup.exe) | [checksum](https://github.com/wayri/SPIKE/releases/download/v0.5.8/SPIKE_0.5.8_x64-setup.exe.sha256) |
+| Linux x86_64 | [**Download Flatpak**](https://github.com/wayri/SPIKE/releases/download/v0.5.8/SPIKE_0.5.8_linux-x86_64_EXPERIMENTAL.flatpak) | [checksum](https://github.com/wayri/SPIKE/releases/download/v0.5.8/SPIKE_0.5.8_linux-x86_64_EXPERIMENTAL.flatpak.sha256) |
+| macOS Apple silicon | [**Download DMG**](https://github.com/wayri/SPIKE/releases/download/v0.5.8/SPIKE_0.5.8_macos-arm64_EXPERIMENTAL.dmg) | [checksum](https://github.com/wayri/SPIKE/releases/download/v0.5.8/SPIKE_0.5.8_macos-arm64_EXPERIMENTAL.dmg.sha256) |
+| macOS Intel | [**Download DMG**](https://github.com/wayri/SPIKE/releases/download/v0.5.8/SPIKE_0.5.8_macos-x86_64_EXPERIMENTAL.dmg) | [checksum](https://github.com/wayri/SPIKE/releases/download/v0.5.8/SPIKE_0.5.8_macos-x86_64_EXPERIMENTAL.dmg.sha256) |
 
 See [platform installation and CLI commands](docs/PLATFORM_PACKAGES.md).
 
@@ -224,13 +226,13 @@ units, hashes, model status, and limitations.
 | Board and project | Import KiCad PCB and ODB++ data into `SpiDeR`; inspect 2D layers and assembled 3D; save versioned `.spike` (`v3`) projects with study cases. | Some KiCad/ODB++ features or 3D models may be omitted or substituted. Review each import report. |
 | Power integrity and circuits | DC voltage-drop (IR drop), PEEC, PDN, power-tree, and linear/circuit workflows with explicit sources, loads, returns, and mesh. | Simplified conductor/return models apply; pin mapping and converter behavior must be supplied explicitly. |
 | Signal integrity | Loaded RLGC or Touchstone channels with explicit ports and terminations; S-parameters, reflection, TDR/TDT, eyes, and NEXT/FEXT where returned. | Port networks contain no spatial E/H fields. Nonlinear IBIS-AMI and protocol compliance are out of scope. |
-| Thermal and Elmer FEM | Object-node, 2D board-plate, layered steady/transient models, and opt-in external **Elmer FEM** steady thermal/multiphysics (`SIF`/`VTU`). | Cooling presets prescribe HTC rather than solving airflow; Elmer requires a separately installed runtime. |
+| Thermal and Elmer FEM | Object-node, 2D board-plate, layered steady/transient models, and opt-in external **Elmer FEM 26.2** 11-physics multiphysics (`thermal` + radiation/contact, `transient_thermal`, `elasticity` + `vonMises`, `modal`, `thermoelastic`, `electrothermal`, `electrostatics`, `magnetostatics` `B`, `eddy_current`, `navier_stokes_cht`, `acoustics`) with P2 TET10 and `ElmerGrid.exe` bridge. | Cooling presets prescribe HTC rather than solving airflow; Elmer requires a separately installed runtime (`model_status: "experimental"`, `production_qualified: false`). |
 | EM, antennas, and structural scattering | **EMerge 3.0.10** planar SI/radiation FEM plus **Optycal 0.2.0** one-way PEC STEP structural interference; display S-parameters, cuts, and relative patterns. | Simplified substrate/surface-PEC models; Optycal PO omits shadowing, diffraction, and multiple scattering. Normalized patterns are not absolute gain. |
-| Meshing | Native PCB/volume meshing plus opt-in dual-profile **Gmsh 5.0.0 / 4.15.2** OCC tetrahedral meshing (`pdel3d`, `rtree3d`, MSH 4.2). | Geometry-only mesh preparation; meshing never implies solver convergence or physics qualification. |
+| Meshing | Native PCB/volume meshing plus opt-in dual-profile **Gmsh 5.0.0 / 4.15.2** OCC PCB and multi-solid STEP CAD meshing (`gmsh-mesh-step`, `pdel3d`/`hxt`, P2 TET10, 3D boundary layers, MSH 2.2/4.2 export, quality metrics). | Geometry-only mesh preparation; meshing never implies solver convergence or physics qualification. |
 | CFD and CHT | Bounded native laminar cavity/channel references, retained-solid thermal routes, and separately admitted OpenFOAM external adapter. | Isothermal airflow is not CHT. Reference cases do not qualify arbitrary enclosures or turbulence. |
 | Multi-board Auto-Link and harnesses | **Auto-Link Boards** discovery, connector/pin relation builder, core harness DC/SI/MTL models, and coupled inter-board PI/SI/thermal networks. | Explicit R/L and contact resistances are required; Auto-Link flags ambiguous >2-endpoint matches for review. |
 | Visualization and reports | 2D/3D result layers, `ScientificColorbar`, 6-plane/box clipping, returned-value probes, study comparison, and provenance-bound reports. | Only quantities returned by the selected analysis can be plotted or probed. |
-| Automation (CLI, MCP & plugin) | Local worker, headless CLI (`package`, `engine`, `antenna`, `thermal-elmer`, `batch`, `quick-*`, `--out-spike`), extension/solver managers, **110-tool stdio MCP server** (`scripts/spike_mcp.py`), and [Antigravity plugin](antigravity-plugin/spike/README.md). | External toolchains remain optional; MCP allows only explicitly registered SPIKE tools. |
+| Automation (CLI, MCP & plugin) | Local worker, headless CLI (`package`, `engine`, `antenna`, `gmsh`, `elmer`, `thermal-elmer`, `batch`, `quick-*`, `--out-spike`), extension/solver managers, **120-tool stdio MCP server** (`scripts/spike_mcp.py`), and [Antigravity plugin](antigravity-plugin/spike/README.md). | External toolchains remain optional; MCP allows only explicitly registered SPIKE tools and bounds payloads `< 1 MiB`. |
 
 ### Part limits and operating headroom
 
@@ -258,10 +260,10 @@ dependencies, runtime readiness, and the appropriate setup workflow.
 | --- | --- | --- |
 | PI | DC PI, 2.5D PI, PI Transient, 3D DC conduction, PDN and filters | Reduced networks, quasi-static PEEC, supported transients, bounded solid DC, and explicit circuits. |
 | SI | Networks, channels, eye and protocol screens | Sampled networks, supported line/channel models, and deterministic screens. |
-| Thermal and coupling | Board/solid thermal, Elmer FEM (opt-in), assembly electrothermal, PWM electrothermal | Explicit heat models and mapped loss/temperature feedback. |
-| CFD and CHT | 2D CFD, channel airflow, admitted external OpenFOAM cooling/CHT adapter | Bounded native references and separately installed engines; isothermal CFD and CHT remain distinct. |
-| EM and antennas | EMerge 3.0.10 SI/radiation, Optycal 0.2.0 PEC scattering, 2D magnetic FEM, lumped EM machines | Bounded external RF/antenna workflows and native quasi-static/magnetic models. |
-| Meshing | Native PCB/focus meshing, Gmsh 5.0.0 / 4.15.2 OCC tetrahedral meshing | Geometry-only mesh preparation; meshing does not imply physics qualification. |
+| Thermal and coupling | Board/solid thermal, Elmer FEM 26.2 (opt-in 11-physics), assembly electrothermal, PWM electrothermal | Explicit heat models and mapped loss/temperature feedback. |
+| CFD and CHT | 2D CFD, channel airflow, Elmer `navier_stokes_cht` (opt-in), admitted external OpenFOAM cooling/CHT adapter | Bounded native references and separately installed engines; isothermal CFD and CHT remain distinct. |
+| EM and antennas | EMerge 3.0.10 SI/radiation, Optycal 0.2.0 PEC scattering, Elmer `magnetostatics`/`eddy_current` (opt-in), 2D magnetic FEM, lumped EM machines | Bounded external RF/antenna workflows and native quasi-static/magnetic models. |
+| Meshing | Native PCB/focus meshing, Gmsh 5.0.0 / 4.15.2 OCC PCB & multi-solid STEP meshing (`pdel3d`/`hxt`, P2 TET10, 3D boundary layers) | Geometry-only mesh preparation; meshing does not imply physics qualification. |
 | Circuits | Circuit MNA, adaptive transient, I/Q device models, SMPS stability | Supported structured routes; some authoring lives in separate Studio or CLI tools. |
 | Mechanics and MCAD | 3D structural, thermoelastic, geometry/FreeCAD adapters | Bounded static mechanics, same-mesh coupling, and geometry exchange. |
 | Assemblies and execution | Multi-board Auto-Link, core harness models, scalar co-simulation, parallel workers | Explicit interconnect and coupling contracts; parallel jobs do not automatically couple physics. |
@@ -281,8 +283,8 @@ dependencies, runtime readiness, and the appropriate setup workflow.
 
 | Extension | Capability | Dependency and limitation |
 | --- | --- | --- |
-| [Elmer FEM Suite](extensions/elmer_suite/README.md) | Opt-in SHA-256-pinned steady thermal and multiphysics (`SIF`/`VTU`). | Separately installed external `ElmerSolver`. |
-| [Gmsh OCC Mesher](extensions/gmsh_suite/README.md) | Dual `4.15.2` / `5.0.0` opt-in tetrahedral PCB/assembly meshing (`gmsh-probe-v2`). | Separately installed external Gmsh runtime. |
+| [Elmer FEM Suite](extensions/elmer_suite/README.md) | Opt-in SHA-256-pinned Elmer FEM 26.2 11-physics multiphysics (`thermal` + radiation/contact, `transient_thermal`, `elasticity` + `vonMises`, `modal`, `thermoelastic`, `electrothermal`, `electrostatics`, `magnetostatics`, `eddy_current`, `navier_stokes_cht`, `acoustics`), P2 TET10, `ElmerGrid.exe` bridge, `SIF`/`VTU`. | Separately installed external `ElmerSolver` / `ElmerGrid`. |
+| [Gmsh OCC Mesher](extensions/gmsh_suite/README.md) | Dual `5.0.0` / `4.15.2` opt-in OCC PCB, assembly, and multi-solid STEP CAD meshing (`gmsh-mesh-step`, `pdel3d`/`hxt`, P2 TET10, 3D boundary layers, MSH 2.2/4.2 export, quality metrics, `gmsh-probe-v2`). | Separately installed external Gmsh runtime. |
 | [EMerge Suite](extensions/emerge_suite/README.md) | Simplified selected-net S-parameters, Gerber import, and relative radiation patterns. | Separate compatible `EMerge 3.0.10` runtime; rectangular bounds, one dielectric, surface PEC. |
 | [Optycal Suite](extensions/optycal_suite/spike-extension.json) | One-way PEC STEP structural scattering from an EMerge far-zone source. | Separate `Optycal 0.2.0` runtime; omits shadowing, diffraction, multiple scattering. |
 | [ODB++ Import](docs/ODB_AND_HARNESS_EXTENSIONS.md) | Experimental board-job import with quality diagnostics. | Unsupported symbols, compositing, and panel repeats are reported; retain the source archive. |
@@ -310,15 +312,18 @@ python -B -m python.spike_cli multiboard-autolink `
   --designs  examples/multiboard/mezzanine_power_si/mezzanine_designs.json `
   --apply
 
-# Refined v3 package, engine probe, antenna, Elmer & Quick Suite commands
+# Refined v3 package, engine probe, antenna, Gmsh 5, Elmer 26.2 & Quick Suite commands
 python -B -m python.spike_cli package verify examples/packages/mezzanine_power_si.spike --require-results
 python -B -m python.spike_cli engine probe --engine all
+python -B -m python.spike_cli gmsh --action probe
+python -B -m python.spike_cli gmsh --action mesh-step --input assembly.step --order 2 --algo pdel3d --export-msh assembly.msh
+python -B -m python.spike_cli elmer --action list-physics
 python -B -m python.spike_cli antenna emerge --action probe
 python -B -m python.spike_cli thermal-elmer --action probe
 python -B -m python.spike_cli quick-trace-z0 --topology microstrip --width-mm 2.9 --height-mm 1.53 --er 4.5
 ```
 
-### MCP server quickstart (`110` allowlisted stdio tools)
+### MCP server quickstart (`120` allowlisted stdio tools)
 
 ```json
 {
@@ -336,11 +341,13 @@ Key MCP tools include `spike_capabilities`, `spike_list_solvers`,
 `spike_load_design`, `spike_preflight_analysis`, `spike_run_preflighted_analysis`,
 `spike_run_si_workflow`, `spike_package_inspect`, `spike_package_verify`,
 `spike_package_create`, `spike_engine_catalog`, `spike_engine_probe`,
-`spike_gmsh_probe`, `spike_elmer_thermal`, `spike_emerge_antenna`,
-`spike_optycal_radiation`, `spike_multiboard_autolink`,
+`spike_gmsh_probe`, `spike_gmsh_mesh_pcb`, `spike_gmsh_mesh_step`,
+`spike_elmer_probe`, `spike_elmer_thermal`, `spike_elmer_multiphysics`,
+`spike_emerge_antenna`, `spike_optycal_radiation`, `spike_multiboard_autolink`,
 `spike_multiboard_autolink_discover`, `spike_multiboard_autolink_solve`,
 `spike_quick_pi`, `spike_quick_therm`, `spike_quick_emerge`, `spike_quick_si`,
-`spike_quick_trace_z0`, and `spike_quick_multiboard` — plus guided prompts
+`spike_quick_trace_z0`, and `spike_quick_multiboard` (with `< 1 MiB` bounded
+tool results) — plus guided prompts
 (`pi-ir-audit`, `antenna-structural-interference`, `multiboard-autolink-power-si`,
 `thermal-airflow-study`) and dynamic `spike://engines`, `spike://examples`, and
 `spike://package/<path>` resources. See [Local LLM and MCP](docs/LOCAL_LLM_MCP.md),
@@ -401,7 +408,7 @@ installers; users install them separately as isolated external subprocesses:
 | Optional external engine | Upstream license (user-installed subprocess) |
 | --- | --- |
 | **Gmsh 5.0.0** (4.15.2 fallback) | PyPI wheel `AGPL-3.0-or-later`; standalone SDK `GPL-2.0-or-later` |
-| **Elmer FEM** | `GPL-2.0-or-later` / `LGPL-2.1` |
+| **Elmer FEM 26.2** | `GPL-2.0-or-later` / `LGPL-2.1` |
 | **EMerge 3.0.10** | `GPL-2.0-or-later` (runtime environment may pull `AGPL-3.0-or-later` / Intel MKL) |
 | **Optycal 0.2.0** | `MIT` |
 

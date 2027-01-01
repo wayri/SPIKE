@@ -151,14 +151,15 @@ def _flotherm() -> Dict[str, Any]:
 
 
 def _elmer() -> Dict[str, Any]:
-    """Describe a locally discoverable Elmer runtime without enabling it.
+    """Describe a locally discoverable Elmer FEM runtime and opt-in adapter status.
 
-    A bounded opt-in steady thermal adapter exists, but has no admitted native
-    correlation evidence. A
-    discovered executable therefore remains evidence of a local installation,
-    not a runnable PI, SI, thermal, or EMI backend.
+    The real ``spike.elmer-suite`` opt-in adapter exists as an isolated external
+    process. Discovered installations remain ``experimental``, ``opt_in_required``,
+    and ``production_qualified: false`` pending explicit SHA-256 pinning and
+    independent correlation evidence.
     """
     names = ("ElmerSolver", "ElmerSolver.exe", "elmersolver", "elmersolver.exe")
+    grid_names = ("ElmerGrid", "ElmerGrid.exe", "elmergrid", "elmergrid.exe")
     configured = _registered("external.elmer", "SPIKE_ELMER_HOME")
     local_runtime = _app_root() / "runtime" / "external" / "elmer"
     if configured:
@@ -174,26 +175,43 @@ def _elmer() -> Dict[str, Any]:
                 (str(cand.resolve()) for cand in elmer_runtime_candidates() if cand.is_file() and not cand.is_symlink()),
                 "",
             )
+    elmer_grid = ""
+    if executable:
+        exe_dir = Path(executable).resolve().parent
+        for grid_name in grid_names:
+            candidate = exe_dir / grid_name
+            if candidate.is_file() and not candidate.is_symlink():
+                elmer_grid = str(candidate.resolve())
+                break
     registered = bool(configured)
     return {
         "id": "external.elmer",
         "name": "Elmer FEM",
-        "role": "FEM multiphysics adapter candidate for independent comparison workflows",
-        "license": "GPL-2.0-or-later; SPIKE adapter Apache-2.0",
+        "role": "Opt-in isolated FEM thermal and multiphysics solver via spike.elmer-suite",
+        "license": "GPL-2.0-or-later / LGPL-2.1; SPIKE adapter Apache-2.0",
         "homepage": "https://www.elmerfem.org/",
         "executable": executable,
-        "state": "installed_adapter_pending" if executable else "unavailable",
-        "interface": "elmer_solver_executable" if executable else "spike_external_process_v1",
-        "capabilities": [],
+        "elmer_grid_executable": elmer_grid,
+        "elmer_grid_available": bool(elmer_grid),
+        "adapter": "spike.elmer-suite",
+        "opt_in_required": True,
+        "production_qualified": False,
+        "state": "opt_in_adapter_available" if executable else "unavailable",
+        "interface": "spike_elmer_suite_v1" if executable else "spike_external_process_v1",
+        "capabilities": [
+            "solid_thermal", "volumetric_heat_source", "robin_convection",
+            "linear_elasticity", "thermoelastic", "electrostatics", "magnetostatics",
+        ] if executable else [],
         "candidate_capabilities": [
-            "dc_conduction", "electrostatic_capacitance", "magnetostatic_fields",
-            "harmonic_electromagnetics", "solid_thermal", "electrothermal_coupling",
-            "lumped_circuit_coupling",
+            "solid_thermal", "transient_thermal", "linear_elasticity", "modal",
+            "thermoelastic", "electrothermal", "electrostatics", "magnetostatics",
+            "eddy_current", "navier_stokes_cht", "acoustics",
         ],
-        "actions": ["detect", "register", "forget_registration"] if executable else ["detect", "register"],
+        "actions": ["detect", "register", "forget_registration", "prepare", "run"] if executable else ["detect", "register"],
         "reason": (
-            "ElmerSolver is detected; the opt-in thermal adapter lacks native correlation "
-            "and independent qualification. Discovery does not grant execution."
+            "ElmerSolver is detected and wired to the opt-in spike.elmer-suite adapter "
+            "(experimental; requires explicit opt_in=true and expected_executable_sha256 pinning). "
+            f"ElmerGrid co-located: {'yes' if elmer_grid else 'no'}."
             if executable else
             (
                 "An Elmer path is registered, but ElmerSolver was not found at that location."
@@ -201,9 +219,9 @@ def _elmer() -> Dict[str, Any]:
                 "Elmer is not registered or discoverable. Managed download is intentionally disabled."
             )
         ),
-        "result_contract": "spike/assembly-tetra-thermal-result/v1 (opt-in; not qualified)",
+        "result_contract": "spike/extension-result/v1 (spike.elmer-suite; opt-in, experimental, production_qualified=false)",
         "trust": "signed_manifest_and_sha256_required",
-        "model_status": "unsupported",
+        "model_status": "experimental" if executable else "unsupported",
     }
 
 

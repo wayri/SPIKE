@@ -8,8 +8,54 @@ checked after meshing: they are NOT OS memory limits or production qualification
 """
 from __future__ import annotations
 
-import itertools
 import math
+from pathlib import Path
+
+from extensions.gmsh_suite.profile_v2 import (
+    ALGORITHM_3D_MAP,
+    ALLOWED_MSH_VERSIONS,
+    build_gmsh5_options,
+    normalize_msh_version,
+)
+from .gmsh_step_mesher import (
+    MAX_STEP_BYTES,
+    _STEP_ALLOWED_KEYS,
+    _compute_bl_heights,
+    _configure_step_refinement_fields,
+    _percentile,
+    _sha256_file,
+    _vec_cross,
+    _vec_dot,
+    _vec_norm,
+    _vec_sub,
+    compute_tet_quality_metrics,
+    mesh_step_cad,
+    validate_step_mesh_request,
+)
+
+__all__ = [
+    'ALLOWED_MSH_VERSIONS',
+    'MAX_STEP_BYTES',
+    'OccMeshingError',
+    '_STEP_ALLOWED_KEYS',
+    'build_occ_mesh',
+    'compute_tet_quality_metrics',
+    'mesh_step_cad',
+    'validate_request',
+    'validate_step_mesh_request',
+]
+
+_REQUIRED_MESH_KEYS = ('min_size_mm', 'max_size_mm', 'max_cells', 'max_vertices')
+_OPTIONAL_MESH_KEYS = (
+    'algorithm_3d',
+    'element_order',
+    'msh_version',
+    'export_msh_path',
+    'threads',
+    'binary',
+    'mesh_size_from_curvature',
+)
+
 
 class OccMeshingError(ValueError):
     """Invalid geometry, ambiguous ownership, or failed mesh acceptance."""
@@ -50,7 +96,7 @@ def validate_request(request, *, max_cells=100000, max_vertices=100000):
         return
     if isinstance(request, dict) and request.get('contract') == 'spike/gmsh-occ-step/v1':
         from .assembly_thermal_cad import validate_step_job
-        validate_step_job(request, max_cells=max_cells, max_vertices=max_vertices)
+        validate_step_job(request)
         return
     _require(isinstance(request, dict), 'Request must be an object.')
     focused = request.get('contract') == 'spike/gmsh-occ-mesh/v2'
@@ -96,10 +142,14 @@ def validate_request(request, *, max_cells=100000, max_vertices=100000):
         _require(_number(shape['z_max_mm'])-_number(shape['z_min_mm']) >= 1e-6, 'Invalid solid thickness.')
     _require(total_points <= point_limit, 'Total polygon vertex budget exceeded.')
     options = request['mesh']
-    _keys(options, ('min_size_mm', 'max_size_mm', 'max_cells', 'max_vertices'))
+    _require(isinstance(options, dict), 'Unexpected contract fields.')
+    _require(set(_REQUIRED_MESH_KEYS) <= set(options) and
+             not (set(options) - set(_REQUIRED_MESH_KEYS) - set(_OPTIONAL_MESH_KEYS)),
+             'Unexpected contract fields.')
     _require(1e-6 <= _number(options['min_size_mm']) <= _number(options['max_size_mm']), 'Invalid mesh size.')
     for key, ceiling in (('max_cells', max_cells), ('max_vertices', max_vertices)):
         _require(type(options[key]) is int and 4 <= options[key] <= ceiling, 'Invalid output budget.')
+    _validate_optional_mesh_options(options)
     if focused:
         metadata = request['object_metadata']
         _require(isinstance(metadata, dict) and set(metadata) == names,
@@ -119,6 +169,91 @@ def validate_request(request, *, max_cells=100000, max_vertices=100000):
             thickness = (options['max_size_mm']-region['target_size_mm'])/region['growth_rate']
             _require(math.isfinite(thickness) and thickness <= 1e6,
                      'Focus transition thickness exceeds the bounded CAD coordinate range.')
+
+
+def _validate_optional_mesh_options(options):
+    if 'algorithm_3d' in options:
+        algo = options['algorithm_3d']
+        _require(isinstance(algo, str) and algo in ALGORITHM_3D_MAP,
+                 f'Unsupported algorithm_3d: {algo!r}')
+    if 'element_order' in options:
+        order = options['element_order']
+        _require(type(order) is int and order in (1, 2), 'element_order must be 1 or 2.')
+    if 'msh_version' in options and options['msh_version'] is not None:
+        try:
+            normalize_msh_version(options['msh_version'])
+        except ValueError as error:
+            raise OccMeshingError(str(error)) from error
+    if 'export_msh_path' in options and options['export_msh_path'] is not None:
+        export_path = options['export_msh_path']
+        _require(isinstance(export_path, str) and 0 < len(export_path.strip()) <= 4096,
+                 'export_msh_path must be a non-empty string path.')
+        p = Path(export_path)
+        _require(not p.is_symlink(), 'export_msh_path must not be a symlink.')
+    if 'threads' in options:
+        _require(type(options['threads']) is int and 1 <= options['threads'] <= 256,
+                 'threads must be an integer between 1 and 256.')
+    if 'binary' in options:
+        _require(type(options['binary']) is bool, 'binary must be boolean.')
+    if 'mesh_size_from_curvature' in options:
+        _require(type(options['mesh_size_from_curvature']) is int and
+                 0 <= options['mesh_size_from_curvature'] <= 1024,
+                 'mesh_size_from_curvature must be an integer between 0 and 1024.')
+
+
+def _swap_tet10_orientation(indices):
+    """Swap corners 0 and 1 of a Gmsh TET10 while preserving mid-edge correspondence."""
+    swapped = list(indices)
+    swapped[0], swapped[1] = swapped[1], swapped[0]
+    swapped[5], swapped[6] = swapped[6], swapped[5]
+    swapped[7], swapped[9] = swapped[9], swapped[7]
+    return swapped
+
+
+def _apply_profile_options(
+    gmsh,
+    *,
+    algorithm_3d,
+    element_order,
+    h_min,
+    h_max,
+    threads,
+    msh_version,
+    binary,
+    mesh_size_from_curvature,
+    preserve_save_all=False,
+):
+    """Apply deterministic Gmsh options produced by profile_v2.build_gmsh5_options."""
+    options = build_gmsh5_options(
+        algorithm_3d=algorithm_3d,
+        element_order=element_order,
+        h_min_m=h_min,
+        h_max_m=h_max,
+        threads=threads,
+        msh_version=msh_version,
+        binary=binary,
+        mesh_size_from_curvature=mesh_size_from_curvature,
+    )
+    for key, value in options.items():
+        if key == 'hybrid_hex_dominant':
+            continue
+        if preserve_save_all and key == 'Mesh.SaveAll':
+            continue
+        gmsh.option.setNumber(key, value)
+    return options
+
+
+def _export_msh_file(gmsh, export_msh_path, *, msh_version, binary):
+    """Write native Gmsh .msh file for ElmerGrid / OpenFOAM interoperability."""
+    target = Path(export_msh_path)
+    _require(not target.is_symlink(), 'export_msh_path must not be a symlink.')
+    target.parent.mkdir(parents=True, exist_ok=True)
+    gmsh.option.setNumber('Mesh.MshFileVersion', normalize_msh_version(msh_version))
+    gmsh.option.setNumber('Mesh.Binary', 1 if binary else 0)
+    gmsh.write(str(target))
+    _require(target.is_file() and target.stat().st_size > 0,
+             f'Gmsh failed to export non-empty mesh file: {target}')
+    return str(target.resolve())
 
 
 def _focus_fields(gmsh, plan, coarse_size):
@@ -196,12 +331,25 @@ def build_occ_mesh(gmsh, request):
     joint = request['contract'] == 'spike/gmsh-occ-assembly/v1'
     if request['contract'] == 'spike/gmsh-occ-step/v1' or joint:
         gmsh.option.setString('Geometry.OCCTargetUnit', 'MM')
-    for key, value in {'General.NumThreads': 1, 'General.Terminal': 0,
-                       'Mesh.Algorithm3D': 1, 'Mesh.ElementOrder': 1,
-                       'Mesh.MeshSizeMin': request['mesh']['min_size_mm'],
-                       'Mesh.MeshSizeMax': request['mesh']['max_size_mm'],
-                       'Mesh.MeshSizeFromCurvature': 16}.items():
-        gmsh.option.setNumber(key, value)
+    mesh_opts = request['mesh']
+    algorithm_3d = mesh_opts.get('algorithm_3d', 'delaunay')
+    element_order = int(mesh_opts.get('element_order', 1))
+    msh_version = normalize_msh_version(mesh_opts.get('msh_version', 4.1))
+    threads = int(mesh_opts.get('threads', 1))
+    binary = bool(mesh_opts.get('binary', False))
+    curvature = int(mesh_opts.get('mesh_size_from_curvature', 16))
+    _apply_profile_options(
+        gmsh,
+        algorithm_3d=algorithm_3d,
+        element_order=element_order,
+        h_min=mesh_opts['min_size_mm'],
+        h_max=mesh_opts['max_size_mm'],
+        threads=threads,
+        msh_version=msh_version,
+        binary=binary,
+        mesh_size_from_curvature=curvature,
+        preserve_save_all=True,
+    )
     solids, occ = request['solids'], gmsh.model.occ
     initial = [(3, _solid(occ, solid['shape'], gmsh.model, apply_transform=not joint)) for solid in solids]
     if joint:
@@ -250,28 +398,37 @@ def build_occ_mesh(gmsh, request):
     points = [list(map(float, coordinates[i:i+3])) for i in range(0, len(coordinates), 3)]
     node_map = {int(tag): index for index, tag in enumerate(tags)}
     _require(all(math.isfinite(x) for point in points for x in point), 'Nonfinite mesh coordinates.')
-    cells, faces, volumes, qualities = [], {}, {}, []
+    expected_tet_kind = 11 if element_order == 2 else 4
+    expected_tet_stride = 10 if element_order == 2 else 4
+    expected_tri_kind = 9 if element_order == 2 else 2
+    expected_tri_stride = 6 if element_order == 2 else 3
+    cells, faces, volumes, raw_tets = [], {}, {}, []
+    high_order_tets = []
+    num_inverted = 0
     for tag, own in sorted(ownership.items()):
         types, element_tags, node_lists = gmsh.model.mesh.getElements(3, tag)
         volumes[tag] = 0.0
         for kind, ids, nodes in zip(types, element_tags, node_lists):
-            _require(int(kind) == 4, 'Only first-order tetrahedra are admitted.')
+            _require(int(kind) == expected_tet_kind,
+                     f'Expected element kind {expected_tet_kind} for order {element_order}, got {int(kind)}.')
             _require(len(cells)+len(ids) <= request['mesh']['max_cells'], 'Cell output budget exceeded.')
             for offset, element in enumerate(ids):
-                indices = [node_map[int(n)] for n in nodes[4*offset:4*offset+4]]
+                full_indices = [node_map[int(n)] for n in nodes[expected_tet_stride*offset:expected_tet_stride*(offset+1)]]
+                indices = full_indices[:4]
                 determinant = _det(points, indices)
                 if determinant < 0:
+                    num_inverted += 1
                     indices[0], indices[1] = indices[1], indices[0]
+                    if element_order == 2:
+                        full_indices = _swap_tet10_orientation(full_indices)
                     determinant = -determinant
                 _require(math.isfinite(determinant) and determinant > 0, 'Degenerate tetrahedron.')
                 volume = determinant/6
                 _require(volume > 0 and math.isfinite(volume), 'Unrepresentable tetrahedron volume.')
                 volumes[tag] += volume
-                edge_sum = sum(sum((points[i][axis]-points[j][axis])**2 for axis in range(3))
-                               for i,j in itertools.combinations(indices, 2))
-                quality = 12*(determinant/2)**(2/3)/edge_sum
-                _require(math.isfinite(quality) and quality > 0, 'Invalid cell quality.')
-                qualities.append(quality)
+                raw_tets.append(indices)
+                if element_order == 2:
+                    high_order_tets.append(full_indices)
                 cell = {'id': str(int(element)), 'kind': 'tetrahedron', 'vertices': indices,
                         'material_id': own['material_id'], 'source_object_ids': own['source_object_ids']}
                 cell_index = len(cells)
@@ -286,14 +443,19 @@ def build_occ_mesh(gmsh, request):
     mesh_covered = {source for cell in cells for source in cell['source_object_ids']}
     _require(mesh_covered == covered, 'Source coverage was lost during tetrahedral meshing.')
     surface_tags = {}
+    high_order_tris = []
     for _, surface in gmsh.model.getEntities(2):
         types, _, node_lists = gmsh.model.mesh.getElements(2, surface)
         for kind, nodes in zip(types, node_lists):
-            _require(int(kind) == 2, 'Only linear surface triangles are admitted.')
-            for offset in range(0, len(nodes), 3):
-                key = tuple(sorted(node_map[int(n)] for n in nodes[offset:offset+3]))
+            _require(int(kind) == expected_tri_kind,
+                     f'Expected boundary triangle kind {expected_tri_kind} for order {element_order}, got {int(kind)}.')
+            for offset in range(0, len(nodes), expected_tri_stride):
+                full_tri = [node_map[int(n)] for n in nodes[offset:offset+expected_tri_stride]]
+                key = tuple(sorted(full_tri[:3]))
                 _require(key not in surface_tags, 'Duplicate geometric interface triangle.')
                 surface_tags[key] = surface
+                if element_order == 2:
+                    high_order_tris.append(full_tri)
     boundary, interfaces = [], []
     for key, adjacent in faces.items():
         _require(1 <= len(adjacent) <= 2, 'Nonmanifold tetrahedral face.')
@@ -320,17 +482,50 @@ def build_occ_mesh(gmsh, request):
     from .tetra_mesh_refinement import _validate
     _validate(mesh, [{'vertices': face['vertices'], 'label': 'surface_' + str(face['cad_surface_tag'])}
                      for face in boundary], request['mesh']['max_cells'], request['mesh']['max_vertices'])
+    cad_volume_mm3 = sum(v['cad_volume_mm3'] for v in ownership.values())
+    mesh_volume_mm3 = sum(volumes.values())
+    quality_metrics = compute_tet_quality_metrics(
+        points,
+        raw_tets,
+        cad_volume_m3=cad_volume_mm3 * 1e-9,
+        element_order=element_order,
+        volume_scale_to_m3=1e-9,
+        num_inverted_override=num_inverted,
+    )
+    _require(math.isfinite(quality_metrics['minimum_mean_ratio_quality']) and
+             quality_metrics['minimum_mean_ratio_quality'] > 0, 'Invalid cell quality.')
+    metrics = {
+        'cad_volume_mm3': cad_volume_mm3,
+        'tetrahedron_volume_mm3': mesh_volume_mm3,
+        'source_cad_volumes_mm3': source_volumes,
+        'fragment_mesh_volumes_mm3': {str(k): v for k, v in volumes.items()},
+        **quality_metrics,
+    }
+    exported_path = None
+    if mesh_opts.get('export_msh_path'):
+        exported_path = _export_msh_file(
+            gmsh,
+            mesh_opts['export_msh_path'],
+            msh_version=msh_version,
+            binary=binary,
+        )
     result = {'contract': 'spike/gmsh-occ-mesh-result/v2' if focused else 'spike/gmsh-occ-mesh-result/v1',
             'status': 'completed', 'mesh': mesh,
             'boundary_triangles': [face['vertices'] for face in boundary], 'boundary_faces': boundary,
             'interface_faces': interfaces, 'fragment_ownership': {str(k): v for k,v in ownership.items()},
-            'metrics': {'cad_volume_mm3': sum(v['cad_volume_mm3'] for v in ownership.values()),
-                        'tetrahedron_volume_mm3': sum(volumes.values()),
-                        'minimum_mean_ratio_quality': min(qualities),
-                        'source_cad_volumes_mm3': source_volumes,
-                        'fragment_mesh_volumes_mm3': {str(k): v for k,v in volumes.items()}},
+            'metrics': metrics,
+            'algorithm_3d': algorithm_3d,
+            'element_order': element_order,
+            'msh_version': msh_version,
             'production_qualified': False,
-            'scope': 'planar_polygon_prisms_and_analytic_tubes_first_order_tetrahedra'}
+            'scope': ('planar_polygon_prisms_and_analytic_tubes_second_order_tetrahedra'
+                      if element_order == 2 else
+                      'planar_polygon_prisms_and_analytic_tubes_first_order_tetrahedra')}
+    if element_order == 2:
+        result['high_order_tetrahedra'] = high_order_tets
+        result['high_order_triangles'] = high_order_tris
+    if exported_path is not None:
+        result['export_msh_path'] = exported_path
     if request['contract'] == 'spike/gmsh-occ-step/v1':
         result['scope'] = 'single_closed_step_solid_first_order_tetrahedra'
     if joint:

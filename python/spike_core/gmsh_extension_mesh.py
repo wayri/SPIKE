@@ -12,10 +12,46 @@ from .runtime_locations import spike_scratch_root
 from .tetra_mesh_refinement import _validate
 
 CONTRACT = 'spike/gmsh-mesh/v1'
+STEP_CONTRACT = 'spike/gmsh-step-mesh/v1'
 MAX_BYTES = 8 * 1024**2
 MAX_BULK_BYTES = 512 * 1024**2
 MAX_BULK_CELLS = 2_000_000
 MAX_BULK_VERTICES = 1_000_000
+
+_REQUIRED_QUALITY_KEYS = (
+    'num_nodes',
+    'num_tets',
+    'element_order',
+    'num_inverted',
+    'minimum_mean_ratio_quality',
+    'mean_ratio_p05',
+    'aspect_ratio_max',
+    'min_dihedral_deg',
+    'max_dihedral_deg',
+    'cad_volume_m3',
+    'mesh_volume_m3',
+    'volume_rel_error',
+)
+
+
+def step_mesh_result(generated, *, runtime_provenance=None):
+    """Wrap a multi-solid STEP CAD mesh result with strict honest status flags."""
+    if not isinstance(generated, dict) or generated.get('status') != 'completed':
+        raise ValueError('GMSH_STEP_MESH_STATE: expected completed STEP mesh generation output')
+    metrics = generated.get('metrics')
+    if not isinstance(metrics, dict) or any(key not in metrics for key in _REQUIRED_QUALITY_KEYS):
+        missing = [key for key in _REQUIRED_QUALITY_KEYS if not isinstance(metrics, dict) or key not in metrics]
+        raise ValueError(f'GMSH_STEP_MESH_METRICS: missing quality diagnostics: {missing}')
+    result = copy.deepcopy(generated)
+    result['contract'] = STEP_CONTRACT
+    result['status'] = 'completed'
+    result['solved'] = False
+    result['model_status'] = 'experimental'
+    result['production_qualified'] = False
+    result['units'] = 'm'
+    if runtime_provenance is not None:
+        result['runtime_provenance'] = copy.deepcopy(runtime_provenance)
+    return result
 
 
 def admit_gmsh_mesh(raw, binding, *, extension_id='spike.gmsh-suite'):

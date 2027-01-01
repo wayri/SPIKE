@@ -15,12 +15,17 @@ from python.spike_core.elmer.thermal_case import (
     SUPPORTED_PHYSICS,
     compile_case,
     compile_multiphysics_case,
+    list_supported_physics,
 )
 from python.spike_core.elmer.thermal_runtime import (
+    convert_gmsh_msh_to_elmer_mesh,
+    probe_elmer_grid,
     probe_runtime,
     run_elmer_multiphysics,
     run_elmer_thermal,
 )
+
+__all__ = ["SUPPORTED_PHYSICS", "list_supported_physics", "execute", "main"]
 
 
 def execute(request: dict) -> dict:
@@ -36,6 +41,7 @@ def execute(request: dict) -> dict:
         if params:
             raise ValueError("ELMER_EXTENSION: probe takes no parameters.")
         runtime = probe_runtime()
+        elmer_grid = probe_elmer_grid()
         return {
             "contract": "spike/extension-result/v1",
             "status": "completed",
@@ -43,8 +49,32 @@ def execute(request: dict) -> dict:
             "data": {
                 "engine": "elmer",
                 "runtime": runtime,
+                "elmer_grid": elmer_grid,
                 "supported_physics": list(SUPPORTED_PHYSICS),
+                "physics_catalog": list_supported_physics(),
                 "solved": False,
+                "production_qualified": False,
+            },
+        }
+
+    if contribution == "elmer-grid-convert":
+        result = convert_gmsh_msh_to_elmer_mesh(
+            params["msh_path"],
+            params["out_dir"],
+            opt_in=bool(params.get("opt_in", False)),
+            expected_executable_sha256=str(params.get("expected_executable_sha256", "")),
+            timeout_seconds=int(params.get("timeout_seconds", 120)),
+            memory_limit_mb=int(params.get("memory_limit_mb", 2048)),
+        )
+        return {
+            "contract": "spike/extension-result/v1",
+            "status": "completed" if result.get("status") != "unsupported" else "completed_with_warnings",
+            "title": "ElmerGrid Gmsh mesh conversion",
+            "data": {
+                "engine": "elmer",
+                "operation": "grid_convert",
+                "solved": False,
+                "result": result,
                 "production_qualified": False,
             },
         }

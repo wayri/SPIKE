@@ -1,4 +1,4 @@
-# SPIKE Antigravity Plugin (Public `wayri/SPIKE` v0.5.7)
+# SPIKE Antigravity Plugin (Public `wayri/SPIKE` v0.5.8)
 
 Apache-2.0 Antigravity plugin for [wayri/SPIKE](https://github.com/wayri/SPIKE) — **out-of-the-box portable** with zero manual Python dependency setup when Public SPIKE is installed.
 
